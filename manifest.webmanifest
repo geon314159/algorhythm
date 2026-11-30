@@ -1,0 +1,24 @@
+{
+  "name": "ALGORHYTHM",
+  "short_name": "알고리듬",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eee9df",
+  "theme_color": "#305f79",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-icon.webp",
+      "sizes": "320x320",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
