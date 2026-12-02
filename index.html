@@ -1674,6 +1674,44 @@ body.music-open #app{scrollbar-gutter:stable}
 #app .bk-policy-setting-summary span{color:var(--muted);line-height:1.5}
 @media(max-width:600px){#app .bk-policy-grid{grid-template-columns:1fr}}
 
+
+/* Full-width project rows with a two-track area and a quiet, unbranded record placeholder. */
+#app #content #projectGrid,#app #content .my-project-grid{grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
+#app #content .project-wide-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.25fr);align-items:stretch;gap:14px;padding:16px}
+#app .project-wide-card .project-card-info{min-width:0;display:flex;flex-direction:column;gap:8px}
+#app .project-wide-card .project-card-info>.tile-top{margin:0}
+#app .project-wide-card .project-card-info>h3{margin:0;font-size:20px}
+#app .project-wide-card .project-card-info>.team-info-section{margin:0;gap:9px}
+#app .project-wide-card .project-card-tracks{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+#app .project-wide-card .project-card-tracks>.mini-track,#app #content .my-project-grid .project-wide-card .mini-track:last-child{margin:0;padding:12px;min-width:0}
+#app .project-wide-card .mini-people{grid-template-columns:minmax(0,1fr);gap:0}
+#app .project-wide-card .mini-people>.session-chip:nth-child(2){border-top:1px solid var(--line)}
+#app .project-wide-card .mini-people>.session-chip:first-child{border-top:0}
+#app .project-wide-card>.tile-footer{grid-column:1;grid-row:2;margin:0;padding-top:10px;align-self:end}
+#app .project-wide-card:has(>.tile-footer)>.project-card-tracks{grid-column:2;grid-row:1/span 2}
+#app .project-description-label{font-weight:600;color:var(--muted)}
+#app .project-empty-track{display:grid;place-items:center;min-width:0;min-height:160px;background:var(--quiet-surface,var(--alg-bg-f5f5f7,#f5f5f7));border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--muted);pointer-events:none}
+#app .project-empty-track svg{width:clamp(82px,12vw,150px);height:auto;max-width:70%;opacity:.32}
+#app .project-empty-track .lp-disc{fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:1.2}
+#app .project-empty-track .lp-grooves{stroke:currentColor;stroke-width:.8;stroke-opacity:.65}
+#app .project-empty-track .lp-label{fill:currentColor;fill-opacity:.32;stroke:currentColor;stroke-width:1}
+#app .project-empty-track .lp-hole{fill:var(--quiet-surface,var(--surface));stroke:currentColor;stroke-width:.7}
+#app .project-detail-tracks{align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .project-detail-tracks>.panel{margin:0}
+#app .project-detail-tracks>.project-empty-track{border-radius:var(--radius);min-height:210px}
+#app .project-detail-tracks>.project-empty-track svg{width:clamp(110px,17vw,210px)}
+@media(max-width:1160px){
+ #app #content .project-wide-card{grid-template-columns:minmax(0,1fr)}
+ #app .project-wide-card:has(>.tile-footer)>.project-card-tracks{grid-column:auto;grid-row:auto}
+ #app .project-wide-card>.tile-footer{grid-column:auto;grid-row:auto}
+}
+@media(max-width:600px){
+ #app #content .project-wide-card{padding:12px;gap:10px}
+ #app .project-wide-card .project-card-tracks,#app .project-detail-tracks{grid-template-columns:minmax(0,1fr)}
+ #app .project-empty-track,#app .project-detail-tracks>.project-empty-track{min-height:100px}
+ #app .project-empty-track svg,#app .project-detail-tracks>.project-empty-track svg{width:76px}
+}
+
 /* Shared small LP feedback for all write operations, including top-layer forms. */
 /* Use the original blue/cream logo for compact loading; match the surrounding UI surface. */
 #busy[data-vinyl-theme]{background:var(--surface,#fff);border-color:var(--line)}
@@ -3036,6 +3074,10 @@ WFhAj+gH88GnTCuAxz5BAQUvkSD3mOgl5qSDZ4SBQQWyAmXhGDwdYaiFDIyindYPG1+DnvMOzAjFGZ6Q
  rep("L('팀별 2시간. 미정으로 저장하면 해당 주부터 고정 시간이 삭제됩니다.','Two hours per team. Saving as Not set removes the slot from the effective week.')","L('팀별 '+bkDuration(bkLimits().regular.minutes)+'. 미정으로 저장하면 해당 주부터 고정 시간이 삭제됩니다.',bkDuration(bkLimits().regular.minutes)+' per team. Saving as Not set removes the slot from the effective week.')");
  rep("p.start+120","p.start+bkLimits().regular.minutes");
  rep("grid.appendChild(section);\n const c=concertData()","grid.appendChild(section);grid.appendChild(bkSettingsCard());\n const c=concertData()");
+ rep("function projectCard(p,options=null){const all=p.songs.flatMap(s=>s.slots),filled=all.filter(t=>t.memberId).length,open=p.status===statuses[0];return `<article class=\"tile project-tile\"><div class=\"tile-top\"><span class=\"tag ${open?'':'closed'}\">${open?'모집 중':'활동 중'}</span><span class=\"small-label\">${p.songs.length}곡 · ${filled}/${all.length} 세션</span></div><h3>${esc(title(p))}</h3><div class=\"team-info-section\"><div class=\"subline\">팀장 <b>${profileName(p.leaderId)}</b></div><p class=\"${options?.inline?'my-project-description':'blurb'}\">${p.description?esc(p.description):uiEsc('프로젝트 소개가 아직 없습니다.')}</p><div class=\"progress\"><i style=\"width:${all.length?100*filled/all.length:0}%\"></i></div></div>${p.songs.map((s,i)=>`<div class=\"mini-track\">${teamTrackHeading(s,i)}<div class=\"mini-people\">${sortedSlots(s.slots).map(t=>`<span class=\"session-chip ${t.memberId?'':'vacant'}\" data-role=\"${esc(t.role)}\"><span>${displayRole(t.role)}</span><b>${t.memberId?profileName(t.memberId):'모집 중'}</b></span>`).join('')}</div></div>`).join('')}${options?.inline?'':`<div class=\"tile-footer\"><button class=\"primary small\" data-detail=\"${esc(p.id)}\">상세 · 참여</button><span class=\"spacer\"></span>${canEdit(p)?`<button class=\"small\" data-edit=\"${esc(p.id)}\">수정</button>`:''}</div>`}</article>`}","function projectEmptyTrack(){return `<div class=\"project-empty-track\" aria-hidden=\"true\"><svg viewBox=\"0 0 120 120\" focusable=\"false\"><circle cx=\"60\" cy=\"60\" r=\"54\" class=\"lp-disc\"/><g class=\"lp-grooves\" fill=\"none\"><circle cx=\"60\" cy=\"60\" r=\"47\"/><circle cx=\"60\" cy=\"60\" r=\"40\"/><circle cx=\"60\" cy=\"60\" r=\"33\"/><circle cx=\"60\" cy=\"60\" r=\"26\"/></g><circle cx=\"60\" cy=\"60\" r=\"19\" class=\"lp-label\"/><circle cx=\"60\" cy=\"60\" r=\"3\" class=\"lp-hole\"/></svg></div>`;}\nfunction projectDescription(p,cls){return `<p class=\"${cls}\"><span class=\"project-description-label\">${albumText('설명:','Description:')}</span> ${p.description?esc(p.description):uiEsc('프로젝트 소개가 아직 없습니다.')}</p>`;}\nfunction projectCard(p,options=null){const all=p.songs.flatMap(s=>s.slots),filled=all.filter(t=>t.memberId).length,open=p.status===statuses[0];return `<article class=\"tile project-tile project-wide-card\"><div class=\"project-card-info\"><div class=\"tile-top\"><span class=\"tag ${open?'':'closed'}\">${open?'모집 중':'활동 중'}</span><span class=\"small-label\">${p.songs.length}곡 · ${filled}/${all.length} 세션</span></div><h3>${esc(title(p))}</h3><div class=\"team-info-section\"><div class=\"subline\">팀장 <b>${profileName(p.leaderId)}</b></div>${projectDescription(p,options?.inline?'my-project-description':'blurb')}</div></div><div class=\"project-card-tracks\">${p.songs.map((s,i)=>`<div class=\"mini-track\">${teamTrackHeading(s,i)}<div class=\"mini-people\">${sortedSlots(s.slots).map(t=>`<span class=\"session-chip ${t.memberId?'':'vacant'}\" data-role=\"${esc(t.role)}\"><span>${displayRole(t.role)}</span><b>${t.memberId?profileName(t.memberId):'모집 중'}</b></span>`).join('')}</div></div>`).join('')}${p.songs.length===1?projectEmptyTrack():''}</div>${options?.inline?'':`<div class=\"tile-footer\"><button class=\"primary small\" data-detail=\"${esc(p.id)}\">상세 · 참여</button><span class=\"spacer\"></span>${canEdit(p)?`<button class=\"small\" data-edit=\"${esc(p.id)}\">수정</button>`:''}</div>`}</article>`}");
+ rep("function renderDetail(p){const all=p.songs.flatMap(s=>s.slots),filled=all.filter(t=>t.memberId).length;const ps=canEdit(p);$('content').localizedHTML=`<button class=\"back\" id=\"backProjects\">목록으로 돌아가기</button><section class=\"detail-hero project-detail-hero\"><div class=\"row\">${statusTag(p.status)}<span class=\"spacer\"></span><span class=\"small-label\">${esc(p.semester)} · ${p.songs.length}/2곡</span></div><h1>${esc(title(p))}</h1><div class=\"team-info-section\"><p class=\"project-detail-meta\">팀장 ${profileName(p.leaderId)} · 세션 ${filled}/${all.length}</p><p class=\"full-description\">${p.description?esc(p.description):uiEsc('프로젝트 소개가 아직 없습니다.')}</p><div class=\"progress\" role=\"progressbar\" aria-label=\"${albumText('세션 모집 현황','Session recruitment progress')}\" aria-valuemin=\"0\" aria-valuemax=\"${Math.max(1,all.length)}\" aria-valuenow=\"${filled}\"><i style=\"width:${all.length?100*filled/all.length:0}%\"></i></div></div>${ps?`<div class=\"row project-detail-actions\"><button class=\"primary\" data-edit=\"${esc(p.id)}\">프로젝트 이름 · 정보 수정</button><button class=\"danger\" data-delete=\"${esc(p.id)}\">프로젝트 삭제</button></div>`:''}</section><div class=\"detail-grid\">${p.songs.map((s,i)=>`<section class=\"panel team-track-panel\">${teamTrackHeading(s,i,true)}<div class=\"detail-slots\">${sortedSlots(s.slots).map(t=>slotHtml(p,s,t)).join('')}</div></section>`).join('')}</div>`;$('backProjects').onclick=()=>{detail=null;render()};bindProjectActions()}","function renderDetail(p){const all=p.songs.flatMap(s=>s.slots),filled=all.filter(t=>t.memberId).length;const ps=canEdit(p);$('content').localizedHTML=`<button class=\"back\" id=\"backProjects\">목록으로 돌아가기</button><section class=\"detail-hero project-detail-hero\"><div class=\"row\">${statusTag(p.status)}<span class=\"spacer\"></span><span class=\"small-label\">${p.songs.length}/2곡</span></div><h1>${esc(title(p))}</h1><div class=\"team-info-section\"><p class=\"project-detail-meta\">팀장 ${profileName(p.leaderId)} · 세션 ${filled}/${all.length}</p>${projectDescription(p,'full-description')}</div>${ps?`<div class=\"row project-detail-actions\"><button class=\"primary\" data-edit=\"${esc(p.id)}\">프로젝트 이름 · 정보 수정</button><button class=\"danger\" data-delete=\"${esc(p.id)}\">프로젝트 삭제</button></div>`:''}</section><div class=\"detail-grid project-detail-tracks\">${p.songs.map((s,i)=>`<section class=\"panel team-track-panel\">${teamTrackHeading(s,i,true)}<div class=\"detail-slots\">${sortedSlots(s.slots).map(t=>slotHtml(p,s,t)).join('')}</div></section>`).join('')}${p.songs.length===1?projectEmptyTrack():''}</div>`;$('backProjects').onclick=()=>{detail=null;render()};bindProjectActions()}");
+ rep("<span>프로젝트</span><b>${ps.length}/2${ps.length?' · '+ps.map(p=>esc(title(p))).join(' · '):''}</b>","<span>${albumText('프로젝트','Projects')} (${ps.length}/2)</span><b>${ps.length?ps.map(p=>esc(title(p))).join(' · '):'—'}</b>");
+ rep("<span>내 참여 <b>${n}/2</b></span>","<span>${albumText('내 프로젝트','My projects')} (${n}/2)</span>");
  return src;
 })(new TextDecoder('utf-8',{fatal:true}).decode(plain));
       source.remove();
