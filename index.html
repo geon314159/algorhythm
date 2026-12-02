@@ -2765,6 +2765,8 @@ WFhAj+gH88GnTCuAxz5BAQUvkSD3mOgl5qSDZ4SBQQWyAmXhGDwdYaiFDIyindYPG1+DnvMOzAjFGZ6Q
  rep("q.map(x=>markdownInline(x)).join('<br>')","q.map(x=>markdownInline(x)).join(' ')");
  rep("&lt;br&gt; 입력으로 줄바꿈 · Markdown 지원:","줄바꿈은 &lt;br&gt; 입력으로만 적용 · Markdown 지원:");
  rep("Type &lt;br&gt; for a line break · Markdown:","Use &lt;br&gt; for line breaks · Markdown:");
+ rep("function noticeContentHtml(n){","function noticeBodyForViewer(body){const me=data?.me;const active=!!me&&!data.guest&&!me.admin&&!me.readOnly&&!me.restricted&&!!me.memberId;if(!active)return body;return String(body??'').replace(/^[ \\t]*(?:\\*\\*활동[ \\t]*회원[ \\t]*전용\\*\\*|__활동[ \\t]*회원[ \\t]*전용__)[ \\t]*(?:(?:<br\\s*\\/?>|[\\r\\n])+[ \\t]*|$)/i,'');}\nfunction noticeContentHtml(n){");
+ rep("renderNoticeMarkdown(n.body)","renderNoticeMarkdown(noticeBodyForViewer(n.body))");
  return src;
 })(new TextDecoder('utf-8',{fatal:true}).decode(plain));
       source.remove();
