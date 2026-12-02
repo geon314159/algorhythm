@@ -1783,6 +1783,20 @@ body.music-open #app{scrollbar-gutter:stable}
 #app #content .team-editor .actions{gap:8px;padding-top:14px}
 @media(max-width:560px){#app #content .team-editor{padding:14px}#app #content .team-editor :is(.team-edit-block,.editor-song){padding:12px}#app #content .team-editor .editor-song .fieldgrid{grid-template-columns:minmax(0,1fr)}#app #content .project-wide-card .project-card-info>.team-name{font-size:21px}#app #content .project-detail-hero h1{font-size:24px}}
 
+
+/* Booking rules and contextual limit controls. */
+#app .bk-policy-notice .bk-policy-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+#app .bk-policy-notice .bk-policy-grid>section{align-content:start;gap:5px;min-height:0}
+#app .bk-month-toolbar>.bk-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+#app .bk-month-toolbar>.bk-toolbar-actions:empty{display:none}
+#app .bk-month-toolbar .bk-toolbar-actions>button{min-height:42px;white-space:nowrap}
+@media(max-width:760px){#app .bk-policy-notice .bk-policy-grid{grid-template-columns:minmax(0,1fr)}#app .bk-month-toolbar>.bk-toolbar-actions{gap:6px}#app .bk-month-toolbar .bk-toolbar-actions>button{min-height:36px}}
+/* Project name and recruitment text use theme ink; song titles use the brand accent. */
+#app #content .project-wide-card .project-card-info>.team-name,#app #content .project-detail-hero h1{color:var(--ink)}
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-title,#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a{color:var(--brand)}
+#app #content :is(.project-wide-card,.project-detail-hero) .tag:not(.closed),#app #content .project-wide-card .session-chip.vacant b,#app #content .team-track-panel .slot .name .muted{color:var(--ink)}
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a:is(:hover,:focus-visible){color:var(--brand);text-decoration-thickness:2px}
+
 /* Shared small LP feedback for all write operations, including top-layer forms. */
 /* Use the original blue/cream logo for compact loading; match the surrounding UI surface. */
 #busy[data-vinyl-theme]{background:var(--surface,#fff);border-color:var(--line)}
@@ -3173,6 +3187,12 @@ WFhAj+gH88GnTCuAxz5BAQUvkSD3mOgl5qSDZ4SBQQWyAmXhGDwdYaiFDIyindYPG1+DnvMOzAjFGZ6Q
  rep("<div class=\"sectionLabel\">SETLIST</div>","<div class=\"sectionLabel\">${albumText('연주곡','Songs')}</div>");
  rep("<p class=\"${cls}\"><span class=\"project-description-label\">","<p class=\"${cls}\" ${cls==='full-description'?'':`title=\"${esc(p.description||'')}\"`}><span class=\"project-description-label\">");
  rep("btn('프로젝트 개설',`id=\"new\"","btn(albumText('프로젝트 팀 생성','Create project team'),`id=\"new\"");
+ rep("function bkPolicyContent(){const L=bookingL;return `<h3>${L('합주실 예약 및 이용 안내','Room booking & use')}</h3><div class=\"bk-policy-grid\">${['regular','project'].map(k=>`<section><strong>${k==='regular'?L('정규 팀 예약','Regular team booking'):L('프로젝트 팀 예약','Project team booking')}</strong><span>${esc(bkLimitText(k))}</span></section>`).join('')}</div><p>${L('예약이 없는 시간에는 활동 회원 누구나 예약 없이 자유롭게 동방에서 연습할 수 있습니다.','All active members may practice in the room without a booking during unreserved times.')}</p>`;}","function bkPolicyContent(){const L=bookingL;return `<h3>${L('합주실 예약 및 이용 안내','Room booking & use')}</h3><div class=\"bk-policy-grid\">${['regular','project'].map(k=>`<section><strong>${k==='regular'?L('정규 팀 예약','Regular team booking'):L('프로젝트 팀 예약','Project team booking')}</strong><span>${esc(bkLimitText(k))}</span></section>`).join('')}<section><strong>${L('자유 연습 (미예약 시간)','Open practice (unreserved times)')}</strong><span>${L('활동 회원 누구나 별도 예약 없이 자유롭게 이용 가능','All active members may practice without a booking.')}</span></section></div>`;}");
+ rep("L('오늘부터 예약 가능 마지막 날짜까지','Today through the last available date.')","L('오늘부터 두 달 뒤의 말일까지','Today through the end of the month two months ahead.')");
+ rep("grid.appendChild(section);grid.appendChild(bkSettingsCard());","grid.appendChild(section);");
+ rep("${bkCanWrite()?`<button class=\"primary\" id=\"bkCreate\">${bookingL('예약하기','New booking')}</button>`:''}","<div class=\"bk-toolbar-actions\">${data.me.admin&&bkCanWrite()?`<button type=\"button\" id=\"bkLimitsEdit\">${bookingL('예약 한도 설정','Booking limits')}</button>`:''}${bkCanWrite()?`<button class=\"primary\" id=\"bkCreate\">${bookingL('예약하기','New booking')}</button>`:''}</div>");
+ rep(" if($('bkCreate'))$('bkCreate').onclick=()=>bkCreate("," if($('bkLimitsEdit'))$('bkLimitsEdit').onclick=()=>bkSettingsDialog();\n if($('bkCreate'))$('bkCreate').onclick=()=>bkCreate(");
+ rep("function bkSettingsCard(){const L=bookingL,section=document.createElement('section');section.className='panel bk-policy-settings';section.innerHTML=`<h2>${L('합주실 예약 한도','Room booking limits')}</h2><div class=\"bk-policy-setting-summary\">${['regular','project'].map(k=>`<p><strong>${k==='regular'?L('정규 팀','Regular team'):L('프로젝트 팀','Project team')}</strong><span>${esc(bkLimitText(k))}</span></p>`).join('')}</div><div class=\"row\"><span class=\"spacer\"></span><button type=\"button\" class=\"operation-action\">${L('한도 설정','Edit limits')}</button></div>`;section.querySelector('button').onclick=()=>bkSettingsDialog();return section;}","");
  return src;
 })(new TextDecoder('utf-8',{fatal:true}).decode(plain));
       source.remove();
