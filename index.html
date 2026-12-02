@@ -1527,6 +1527,16 @@ body.music-open #app{scrollbar-gutter:stable}
 #app .album-stage .album-year-control button.album-playback[hidden],#app .album-stage .album-year-control select[hidden]{display:none!important}
 @media(max-width:768px){#app .album-stage .album-year-control button.album-playback{--square-control-size:28px}#app .album-stage .album-year-control select{height:28px;min-height:28px}}
 
+
+/* Uniform alignment and column separators in the team preference table. */
+#app .assignment-table,#app .assignment-table th,#app .assignment-table td{text-align:center;vertical-align:middle}
+#app .assignment-table thead th:not(:last-child),#app .assignment-table tbody tr[data-assignment-row]>*:not(:last-child){border-right:1px solid var(--line)}
+#app .assignment-table thead th:first-child,#app .assignment-table tbody tr[data-assignment-row]>th[scope="row"]{border-right:2px solid var(--control-border,var(--line));box-shadow:none}
+#app .assignment-table .assignment-genre-list{justify-content:center}
+#app .assignment-table .assignment-session-title{position:static;left:auto;width:100%;max-width:100%;justify-content:center;text-align:center}
+#app .assignment-table .assignment-person,#app .assignment-table .assignment-status,#app .assignment-table .assignment-text,#app .assignment-table .assignment-songs{text-align:center}
+#app .assignment-table-head h2{margin:0}
+
 /* Shared small LP feedback for all write operations, including top-layer forms. */
 /* Use the original blue/cream logo for compact loading; match the surrounding UI surface. */
 #busy[data-vinyl-theme]{background:var(--surface,#fff);border-color:var(--line)}
@@ -2837,6 +2847,7 @@ WFhAj+gH88GnTCuAxz5BAQUvkSD3mOgl5qSDZ4SBQQWyAmXhGDwdYaiFDIyindYPG1+DnvMOzAjFGZ6Q
  rep("</select></div>${resultBar('member')}","</select></div></div>${resultBar('member')}");
  rep("function noticeContentHtml(n){if(n?.membersOnly)return `<p class=\"notice-members-only\">${albumText('활동 회원만 열람할 수 있는 공지입니다.','This notice is available to active members only.')}</p>`;return noticeHasContent(n)?`${n.title?`<h3 class=\"notice-title\">${esc(n.title)}</h3>`:''}${n.date?`<span class=\"club-date\">${esc(n.date)}</span>`:''}${n.body?`<div class=\"club-body notice-markdown\">${renderNoticeMarkdown(noticeBodyForViewer(n.body))}</div>`:''}`:`<p class=\"muted notice-empty\">${data?.guest&&!data.publicReady?'':albumText('등록된 공지 없음','No notices yet.')}</p>`;}","function noticeContentHtml(n){\n if(n?.membersOnly)return `<p class=\"notice-members-only\">${albumText('활동 회원만 열람할 수 있는 공지입니다.','This notice is available to active members only.')}</p>`;\n if(!noticeHasContent(n))return `<p class=\"muted notice-empty\">${data?.guest&&!data.publicReady?'':albumText('등록된 공지 없음','No notices yet.')}</p>`;\n const visibility=data?.me?.admin?`<span class=\"notice-visibility-label\">${n.visibility==='members'?albumText('활동 회원 전용','Active members only'):albumText('전체 공개','Public')}</span>`:'';\n const head=visibility||n.title||n.date?`<div class=\"notice-summary-card\">${visibility}${n.title?`<h3 class=\"notice-title\">${esc(n.title)}</h3>`:''}${n.date?`<span class=\"club-date\">${esc(n.date)}</span>`:''}</div>`:'';\n const body=n.body?renderNoticeMarkdown(noticeBodyForViewer(n.body)):'';\n return head+(body?`<div class=\"club-body notice-markdown notice-body-section\">${body}</div>`:'');\n}");
  rep("(data.me.admin&&noticeHasContent(n)?`<span class=\"notice-visibility-label\">${n.visibility==='members'?albumText('활동 회원 전용','Active members only'):albumText('전체 공개','Public')}</span>`:'')+noticeContentHtml(n)","noticeContentHtml(n)");
+ rep("<p class=\"muted\">${esc(data.config.semester)}${data.me.admin?' · '+(view.published?L('활동 회원 공개 중','Published to active members'):L('관리자만 열람','Admin only')):''}</p>","");
  return src;
 })(new TextDecoder('utf-8',{fatal:true}).decode(plain));
       source.remove();
