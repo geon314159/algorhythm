@@ -1377,12 +1377,12 @@ html .album-year-control select{background-image:url("data:image/svg+xml,%3Csvg 
 #app .club-notice .notice-visibility-label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin:0 34px 8px 0;line-height:1.4}
 
 /* Loading choreography: cue the tonearm, then rotate the disc continuously. */
-@keyframes algCueArm{0%{transform:rotate(-30deg)}85%{transform:rotate(2deg)}100%{transform:rotate(0deg)}}
-.turntable-loader .record-arm{transform-box:view-box;transform-origin:84.1667% 12.5%;animation:algCueArm 260ms cubic-bezier(.22,.75,.2,1) both}
-#bootScreen .turntable-loader .record-arm{animation-duration:480ms}
-.turntable-loader .boot-record{animation-delay:260ms!important;animation-fill-mode:backwards!important}
-#bootScreen .turntable-loader .boot-record{animation-delay:480ms!important}
-@media(prefers-reduced-motion:reduce){.turntable-loader .record-arm{animation-duration:120ms}#bootScreen .turntable-loader .record-arm{animation-duration:250ms}.turntable-loader .boot-record{animation-delay:120ms!important}#bootScreen .turntable-loader .boot-record{animation-delay:250ms!important}}
+@keyframes algCueArm{0%{transform:rotate(-30deg)}100%{transform:rotate(0deg)}}
+.turntable-loader .record-arm{transform-box:view-box;transform-origin:84.1667% 12.5%;animation:algCueArm 650ms cubic-bezier(.42,0,.28,1) both}
+#bootScreen .turntable-loader .record-arm{animation-duration:1100ms}
+.turntable-loader .boot-record{animation-delay:650ms!important;animation-fill-mode:backwards!important}
+#bootScreen .turntable-loader .boot-record{animation-delay:1100ms!important}
+@media(prefers-reduced-motion:reduce){.turntable-loader .record-arm{animation-duration:180ms}#bootScreen .turntable-loader .record-arm{animation-duration:400ms}.turntable-loader .boot-record{animation-delay:180ms!important}#bootScreen .turntable-loader .boot-record{animation-delay:400ms!important}}
 #app .club-notice .notice-members-only{margin:0;color:var(--muted);font-weight:600;line-height:1.6;word-break:keep-all}
 
 /* Match the home notice heading to the adjacent performance video heading. */
@@ -1408,11 +1408,11 @@ function spinRecord(record){
  if(record._algSpin&&record._algSpin.playState!=='idle')return;
  const arm=record.parentElement?.querySelector('.record-arm');
  const slow=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- const full=!!record.closest('#bootScreen'),delay=full?(slow?250:480):(slow?120:260);
+ const full=!!record.closest('#bootScreen'),delay=full?(slow?400:1100):(slow?180:650);
  try{
   if(arm&&typeof arm.animate==='function'){
    arm.style.setProperty('animation','none','important');
-   arm.animate([{transform:'rotate(-30deg)'},{transform:'rotate(2deg)',offset:.85},{transform:'rotate(0deg)'}],{duration:delay,easing:'cubic-bezier(.22,.75,.2,1)',fill:'both'});
+   arm.animate([{transform:'rotate(-30deg)'},{transform:'rotate(0deg)'}],{duration:delay,easing:'cubic-bezier(.42,0,.28,1)',fill:'both'});
   }
   const animation=record.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{delay,duration:slow?12000:6000,iterations:Infinity,easing:'linear',fill:'backwards'});
   animation.id='alg-vinyl-spin';
