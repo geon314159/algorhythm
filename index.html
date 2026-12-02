@@ -1641,7 +1641,7 @@ body.music-open #app{scrollbar-gutter:stable}
 #app .team-track-index{font-size:11px;font-weight:650;letter-spacing:.06em;color:var(--muted)}
 #app .team-track-title{font-size:15px;font-weight:680;line-height:1.45;margin:0;overflow-wrap:anywhere;min-width:0}
 #app .team-track-panel .team-track-title{font-size:20px}
-#app .team-track-title a{color:var(--ink);font-weight:inherit;text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:4px;text-decoration-thickness:1px}
+#app .team-track-title a{color:var(--ink);font-weight:inherit;text-decoration:none}
 #app .team-track-title a:hover,#app .team-track-title a:focus-visible{color:var(--brand)}
 #app .regular-track .team-track-head{border-bottom:0;margin:0;padding:8px 0}
 #app .regular-track+.regular-track{border-top:1px solid var(--line)}
@@ -1681,7 +1681,7 @@ body.music-open #app{scrollbar-gutter:stable}
 #app .project-wide-card .project-card-info{min-width:0;display:flex;flex-direction:column;gap:8px}
 #app .project-wide-card .project-card-info>.tile-top{margin:0}
 #app .project-wide-card .project-card-info>h3{margin:0;font-size:20px}
-#app .project-wide-card .project-card-info>.team-info-section{margin:0;gap:9px}
+#app .project-wide-card .project-card-info>.team-info-section{margin:8px 0 0;gap:9px}
 #app .project-wide-card .project-card-tracks{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
 #app .project-wide-card .project-card-tracks>.mini-track,#app #content .my-project-grid .project-wide-card .mini-track:last-child{margin:0;padding:12px;min-width:0}
 #app .project-wide-card .mini-people{grid-template-columns:minmax(0,1fr);gap:0}
@@ -1738,7 +1738,7 @@ body.music-open #app{scrollbar-gutter:stable}
 #app .regular-setlist-row{display:grid;grid-template-columns:23px minmax(0,1fr);align-items:center;gap:6px;font-size:12px;line-height:1.4;min-width:0;min-height:24px}
 #app .regular-setlist-number{color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
 #app .regular-setlist-row>a,#app .regular-setlist-row>span:not(.regular-setlist-number){display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400;color:var(--ink)}
-#app .regular-setlist-row>a{text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:2px}
+#app .regular-setlist-row>a{text-decoration:none}
 #app .regular-setlist-row>a:hover{color:var(--brand)}
 #app .regular-setlist-empty{font-size:12px;line-height:24px;margin:0}
 #app #content .project-detail-hero h1{font-size:24px;line-height:1.35;letter-spacing:-.4px;margin:9px 0 0}
@@ -1795,13 +1795,13 @@ body.music-open #app{scrollbar-gutter:stable}
 #app #content .project-wide-card .project-card-info>.team-name,#app #content .project-detail-hero h1{color:var(--ink)}
 #app #content :is(.project-wide-card,.team-track-panel) .team-track-title,#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a{color:var(--brand)}
 #app #content :is(.project-wide-card,.project-detail-hero) .tag:not(.closed),#app #content .project-wide-card .session-chip.vacant b,#app #content .team-track-panel .slot .name .muted{color:var(--ink)}
-#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a:is(:hover,:focus-visible){color:var(--brand);text-decoration-thickness:2px}
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a:is(:hover,:focus-visible){color:var(--brand);text-decoration:none}
 
 
 /* Shared team metadata and color hierarchy across regular and project cards. */
 #app #content .regular-tile>.team-name{color:var(--ink)}
 #app #content .regular-tile .regular-setlist-row>a,#app #content .regular-tile .regular-setlist-row>span:not(.regular-setlist-number){color:var(--brand)}
-#app #content .regular-tile .regular-setlist-row>a:is(:hover,:focus-visible){color:var(--brand);text-decoration-thickness:2px}
+#app #content .regular-tile .regular-setlist-row>a:is(:hover,:focus-visible){color:var(--brand);text-decoration:none}
 #app #content .regular-tile .people .profile-link{color:var(--brand)}
 #app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-info-section{gap:0}
 #app #content .regular-tile>.team-info-section{height:94px;min-height:94px;padding:9px 12px;grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;align-items:stretch}
