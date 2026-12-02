@@ -1537,6 +1537,13 @@ body.music-open #app{scrollbar-gutter:stable}
 #app .assignment-table .assignment-person,#app .assignment-table .assignment-status,#app .assignment-table .assignment-text,#app .assignment-table .assignment-songs{text-align:center}
 #app .assignment-table-head h2{margin:0}
 
+
+/* Consolidated concert administration controls in the event card. */
+#app .concert-hero .concert-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+#app .concert-hero .concert-hero-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-left:auto;min-width:0;max-width:100%}
+#app .concert-hero .concert-hero-actions button{min-height:36px;padding:8px 12px;font-size:12px;white-space:normal}
+@media(max-width:560px){#app .concert-hero .concert-hero-actions{gap:6px}#app .concert-hero .concert-hero-actions button{padding:6px 9px;font-size:11px}}
+
 /* Shared small LP feedback for all write operations, including top-layer forms. */
 /* Use the original blue/cream logo for compact loading; match the surrounding UI surface. */
 #busy[data-vinyl-theme]{background:var(--surface,#fff);border-color:var(--line)}
@@ -2848,6 +2855,11 @@ WFhAj+gH88GnTCuAxz5BAQUvkSD3mOgl5qSDZ4SBQQWyAmXhGDwdYaiFDIyindYPG1+DnvMOzAjFGZ6Q
  rep("function noticeContentHtml(n){if(n?.membersOnly)return `<p class=\"notice-members-only\">${albumText('활동 회원만 열람할 수 있는 공지입니다.','This notice is available to active members only.')}</p>`;return noticeHasContent(n)?`${n.title?`<h3 class=\"notice-title\">${esc(n.title)}</h3>`:''}${n.date?`<span class=\"club-date\">${esc(n.date)}</span>`:''}${n.body?`<div class=\"club-body notice-markdown\">${renderNoticeMarkdown(noticeBodyForViewer(n.body))}</div>`:''}`:`<p class=\"muted notice-empty\">${data?.guest&&!data.publicReady?'':albumText('등록된 공지 없음','No notices yet.')}</p>`;}","function noticeContentHtml(n){\n if(n?.membersOnly)return `<p class=\"notice-members-only\">${albumText('활동 회원만 열람할 수 있는 공지입니다.','This notice is available to active members only.')}</p>`;\n if(!noticeHasContent(n))return `<p class=\"muted notice-empty\">${data?.guest&&!data.publicReady?'':albumText('등록된 공지 없음','No notices yet.')}</p>`;\n const visibility=data?.me?.admin?`<span class=\"notice-visibility-label\">${n.visibility==='members'?albumText('활동 회원 전용','Active members only'):albumText('전체 공개','Public')}</span>`:'';\n const head=visibility||n.title||n.date?`<div class=\"notice-summary-card\">${visibility}${n.title?`<h3 class=\"notice-title\">${esc(n.title)}</h3>`:''}${n.date?`<span class=\"club-date\">${esc(n.date)}</span>`:''}</div>`:'';\n const body=n.body?renderNoticeMarkdown(noticeBodyForViewer(n.body)):'';\n return head+(body?`<div class=\"club-body notice-markdown notice-body-section\">${body}</div>`:'');\n}");
  rep("(data.me.admin&&noticeHasContent(n)?`<span class=\"notice-visibility-label\">${n.visibility==='members'?albumText('활동 회원 전용','Active members only'):albumText('전체 공개','Public')}</span>`:'')+noticeContentHtml(n)","noticeContentHtml(n)");
  rep("<p class=\"muted\">${esc(data.config.semester)}${data.me.admin?' · '+(view.published?L('활동 회원 공개 중','Published to active members'):L('관리자만 열람','Admin only')):''}</p>","");
+ rep("<button id=\"ctHide\" class=\"small danger\">일정 내리기</button>`:'';const final=","${e.finalized?'<button id=\"ctReopen\" class=\"small\" data-keep-text>확정 해제</button>':`<button id=\"ctOrder\" class=\"small primary\" data-keep-text ${subs.length?'':'disabled'}>공연 순서 확정</button>`}<button id=\"ctHide\" class=\"small danger\" data-keep-text>일정 내리기</button>`:'';const final=");
+ rep("heading('CONCERT / REGULAR TEAMS','정기 공연','정규 팀 공연 신청 및 최종 세트리스트',actions)+`<section class=\"panel concert-hero\"><div class=\"row\">","heading('CONCERT / REGULAR TEAMS','정기 공연','정규 팀 공연 신청 및 최종 세트리스트')+`<section class=\"panel concert-hero\"><div class=\"row concert-hero-top\">");
+ rep("<span class=\"spacer\"></span><span class=\"muted\">${esc(e.semester)}</span></div><h2>${esc(e.title)}</h2>","${admin?`<div class=\"concert-hero-actions\">${actions}</div>`:''}</div><h2>${esc(e.title)}</h2>");
+ rep("${admin?'<button id=\"ctReopen\" class=\"small\">확정 해제</button>':''}","");
+ rep("${admin?`<button id=\"ctOrder\" class=\"primary\" ${subs.length?'':'disabled'}>공연 순서 확정</button>`:''}","");
  return src;
 })(new TextDecoder('utf-8',{fatal:true}).decode(plain));
       source.remove();
