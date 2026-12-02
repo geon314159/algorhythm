@@ -1379,7 +1379,7 @@ html .album-year-control select{background-image:url("data:image/svg+xml,%3Csvg 
 /* Loading choreography: the disc spins from a random phase before the tonearm moves. */
 @keyframes algCueArm{0%{transform:rotate(-30deg)}100%{transform:rotate(0deg)}}
 .turntable-loader .record-arm{transform-box:view-box;transform-origin:84.1667% 12.5%;animation:algCueArm 1100ms cubic-bezier(.42,0,.28,1) 180ms both}
-#bootScreen .turntable-loader .record-arm{animation-duration:730ms;animation-delay:120ms}
+#bootScreen .turntable-loader .record-arm{animation-duration:540ms;animation-delay:80ms}
 #bootScreen .turntable-loader .boot-record,#busy .turntable-loader .boot-record,#app .turntable-loader .boot-record,.turntable-loader .boot-record{animation-delay:var(--alg-spin-phase,0ms)!important;animation-fill-mode:both!important}
 @media(prefers-reduced-motion:reduce){.turntable-loader .record-arm{animation-delay:80ms;animation-duration:250ms}#bootScreen .turntable-loader .record-arm{animation-duration:370ms;animation-delay:55ms}}
 #app .club-notice .notice-members-only{margin:0;color:var(--muted);font-weight:600;line-height:1.6;word-break:keep-all}
@@ -1499,11 +1499,11 @@ function spinRecord(record){
  const arm=record.parentElement?.querySelector('.record-arm');
  const slow=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  const boot=record.closest('#bootScreen'),full=!!boot,duration=slow?12000:6000;
- const armDuration=full?(slow?370:730):(slow?250:1100),armDelay=full?(slow?55:120):(slow?80:180);
+ const armDuration=full?(slow?370:540):(slow?250:1100),armDelay=full?(slow?55:80):(slow?80:180);
  const angle=Math.random()*360;
  // CSS fallback uses the same phase as Web Animations; the disc starts immediately.
  record.style.setProperty('--alg-spin-phase',String(-angle/360*duration)+'ms');
- if(full)boot.dataset.spinReadyAt=String(Date.now()+duration/6);
+ if(full)boot.dataset.spinReadyAt=String(Date.now()+(slow?880:660));
  try{
   if(typeof record.animate==='function'){
    const animation=record.animate([{transform:`rotate(${angle}deg)`},{transform:`rotate(${angle+360}deg)`}],{duration,iterations:Infinity,easing:'linear',fill:'both'});
