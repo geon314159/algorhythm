@@ -1512,6 +1512,21 @@ body.music-open #app{scrollbar-gutter:stable}
 #app .club-page .club-notice .notice-summary-card+.notice-body-section{margin:0;padding-top:17px}
 @media(max-width:560px){#app .club-page .club-notice .notice-summary-card{padding:11px 12px}#app .club-page .club-notice .notice-body-section{padding-inline:10px}}
 
+
+/* Photo overlay controls use the same glass treatment in both color schemes. */
+#app .album-stage .album-year-control{--album-control-bg:rgba(16,21,28,.48);--album-control-hover:rgba(16,21,28,.72);--album-control-border:rgba(255,255,255,.23);align-items:center;gap:6px}
+#app .album-stage .album-year-control select,#app .album-stage .album-year-control button.album-playback{
+ background-color:var(--album-control-bg)!important;border:1px solid var(--album-control-border)!important;color:#fff!important;opacity:1;box-shadow:none!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-sizing:border-box;transition:background-color 180ms ease,border-color 180ms ease!important
+}
+#app .album-stage .album-year-control button.album-playback{
+ --square-control-size:32px;display:grid;place-items:center;width:var(--square-control-size);height:var(--square-control-size);min-width:var(--square-control-size);min-height:var(--square-control-size);max-width:var(--square-control-size);max-height:var(--square-control-size);flex:0 0 var(--square-control-size);padding:0!important;border-radius:50%!important;transform:none!important;scale:1!important
+}
+#app .album-stage .album-year-control select{height:32px;min-height:32px;border-radius:20px}
+#app .album-stage .album-year-control :is(select,button.album-playback):is(:hover,:focus-visible,:active){background-color:var(--album-control-hover)!important;border-color:rgba(255,255,255,.40)!important}
+#app .album-stage .album-year-control :is(select,button.album-playback):focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
+#app .album-stage .album-year-control button.album-playback[hidden],#app .album-stage .album-year-control select[hidden]{display:none!important}
+@media(max-width:768px){#app .album-stage .album-year-control button.album-playback{--square-control-size:28px}#app .album-stage .album-year-control select{height:28px;min-height:28px}}
+
 /* Shared small LP feedback for all write operations, including top-layer forms. */
 /* Use the original blue/cream logo for compact loading; match the surrounding UI surface. */
 #busy[data-vinyl-theme]{background:var(--surface,#fff);border-color:var(--line)}
