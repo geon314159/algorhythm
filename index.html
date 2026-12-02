@@ -1544,6 +1544,13 @@ body.music-open #app{scrollbar-gutter:stable}
 #app .concert-hero .concert-hero-actions button{min-height:36px;padding:8px 12px;font-size:12px;white-space:normal}
 @media(max-width:560px){#app .concert-hero .concert-hero-actions{gap:6px}#app .concert-hero .concert-hero-actions button{padding:6px 9px;font-size:11px}}
 
+
+/* Use regular weight for preference values; emphasize only names and headings. */
+#app .assignment-table tbody tr[data-assignment-row]>td,#app .assignment-table tbody tr[data-assignment-row]>td *{font-weight:400}
+#app .assignment-table .assignment-session-title span{font-weight:400}
+#app .assignment-table .assignment-person,#app .assignment-table thead th,#app .assignment-table .assignment-session-title strong{font-weight:650}
+#app .collection-results[hidden]{display:none!important}
+
 /* Shared small LP feedback for all write operations, including top-layer forms. */
 /* Use the original blue/cream logo for compact loading; match the surrounding UI surface. */
 #busy[data-vinyl-theme]{background:var(--surface,#fff);border-color:var(--line)}
@@ -2860,6 +2867,11 @@ WFhAj+gH88GnTCuAxz5BAQUvkSD3mOgl5qSDZ4SBQQWyAmXhGDwdYaiFDIyindYPG1+DnvMOzAjFGZ6Q
  rep("<span class=\"spacer\"></span><span class=\"muted\">${esc(e.semester)}</span></div><h2>${esc(e.title)}</h2>","${admin?`<div class=\"concert-hero-actions\">${actions}</div>`:''}</div><h2>${esc(e.title)}</h2>");
  rep("${admin?'<button id=\"ctReopen\" class=\"small\">확정 해제</button>':''}","");
  rep("${admin?`<button id=\"ctOrder\" class=\"primary\" ${subs.length?'':'disabled'}>공연 순서 확정</button>`:''}","");
+ rep("<span class=\"assignment-status ${r.responded?'is-answered':'is-pending'}\">${r.responded?L('응답 완료','Completed'):L('미완료','Incomplete')}</span>","");
+ rep("<span id=\"assignmentVisibleCount\" class=\"muted\" aria-live=\"polite\">${total}${L('명 표시',' shown')}</span>","");
+ rep("$('assignmentVisibleCount').textContent=count+L('명 표시',' shown');","");
+ rep("if(el)el.textContent=kind==='member'?","if(el)el.textContent=kind==='member'&&count===total?'':kind==='member'?");
+ rep("if(reset)reset.hidden=!filtered;}","if(reset)reset.hidden=!filtered;if(kind==='member'&&el?.parentElement)el.parentElement.hidden=count===total&&!filtered;}");
  return src;
 })(new TextDecoder('utf-8',{fatal:true}).decode(plain));
       source.remove();
