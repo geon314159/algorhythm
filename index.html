@@ -1551,6 +1551,81 @@ body.music-open #app{scrollbar-gutter:stable}
 #app .assignment-table .assignment-person,#app .assignment-table thead th,#app .assignment-table .assignment-session-title strong{font-weight:650}
 #app .collection-results[hidden]{display:none!important}
 
+
+/* Shared form metrics; artist always precedes song title in structured song displays. */
+:root{--form-label-size:13px;--form-text-size:14px;--form-control-height:42px;--form-label-gap:6px;--form-gap:16px;--form-inner-gap:12px;--form-control-radius:9px;--status-track-width:280px;--status-track-height:6px}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form{min-width:0;font-size:var(--form-text-size);line-height:1.5}
+#app .editor>h2,#app .profile-editor>h2,#app .club-info-editor>h2,#app .club-info-editor form>h2{font-size:21px;line-height:1.4;margin:0 0 14px;font-weight:700}
+#app .editor>p.muted,#app .editor .form-intro{font-size:12px;line-height:1.6;margin:0 0 18px}
+#app .editor form,#app #profileForm,#app #clubForm,#app .af-settings form,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form{display:grid;gap:var(--form-gap)}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form label:not(.member):not(.inline):not(:has(>input[type=checkbox],>input[type=radio])),dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form label:not(:has(>input[type=checkbox],>input[type=radio])){display:grid;gap:var(--form-label-gap);min-width:0;margin:0;font-size:var(--form-label-size);font-weight:600;line-height:1.5}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea),dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea){box-sizing:border-box;width:100%;min-width:0;min-height:var(--form-control-height);margin:0;padding:9px 12px;border:1px solid var(--control-border,var(--line));border-radius:var(--form-control-radius);font-size:var(--form-text-size);font-weight:400;line-height:1.5;background-color:var(--surface);color:var(--ink)}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form :is(input,select,textarea):focus,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form :is(input,select,textarea):focus{border-color:var(--focus,var(--brand))}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form textarea,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form textarea{min-height:90px;resize:vertical}
+#app #clubForm #clubBody{min-height:180px}
+#app .editor :is(.fieldgrid,.concert-fields,.club-field-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--form-inner-gap);align-items:start}
+#app .editor :is(.editor-song,.concert-song-edit,.reg-song){display:grid;gap:var(--form-inner-gap);margin:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--quiet-surface);min-width:0}
+#app .editor :is(.editor-song,.concert-song-edit)>.row{margin:0;min-height:36px;align-items:center}
+#app .editor .concert-song-edit .concert-fields{margin:0}
+#app .editor .editor-song>button,#app .editor #addSong,#app .editor #ctAdd,#app .editor #regAddSong{justify-self:start;margin:0}
+#app .editor :is(.form-section-heading,.reg-section-head) h3{font-size:16px;line-height:1.4;margin:0;font-weight:700}
+#app .editor .form-field-label{font-size:var(--form-label-size);font-weight:600;line-height:1.5}
+#app .editor .editor-slots{display:grid;gap:8px;min-width:0}
+#app .editor .editor-slot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) auto;gap:8px;margin:0;align-items:start;padding:0;border:0}
+#app .editor .editor-slot .role-control{gap:6px}
+#app .editor .editor-slot button.action-icon,#app .editor .profile-song-row button.action-icon{height:var(--form-control-height);width:var(--form-control-height);min-height:var(--form-control-height);min-width:var(--form-control-height);padding:0}
+#app .editor .profile-song-head,#app .editor .profile-song-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--form-control-height);gap:8px}
+#app .editor .profile-public-fields,#app .editor .assignment-editor,#app .editor .reg-edit-section{gap:var(--form-gap)}
+#app .editor .profile-public-section>h3,#app .editor .assignment-editor legend{font-size:16px;margin-bottom:14px;line-height:1.4}
+#app .editor .profile-public-fields .profile-genre-editor legend{font-size:var(--form-label-size);margin-bottom:8px}
+#app .editor .profile-public-fields .genre-picker-head{top:-24px}
+#app .editor .profile-public-fields .profile-songs-editor{gap:8px}
+#app .editor .assignment-editor{padding-top:16px}
+#app .editor .assignment-editor select{max-width:100%}
+#app .editor .reg-leader-label{max-width:100%}
+#app .editor .member-session-picker{margin:0;gap:8px}
+#app .editor .memberGrid label.member{font-size:var(--form-label-size)}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form :is(.profile-hint,.form-hint),dialog form .form-hint{font-size:12px;font-weight:400;line-height:1.55;margin:0}
+#app .editor form>.actions,#app #clubForm>.actions{margin:0!important;padding-top:14px;border-top:1px solid var(--line);gap:8px}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form :is(.actions,.concert-footer) button:not(.action-icon),dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form :is(.actions,.site-dialog-actions,.bk-detail-actions) button{min-height:40px;font-size:13px;padding:8px 14px;border-radius:9px}
+#app .music-config #musicForm{gap:var(--form-gap)}
+#app .music-config :is(.music-playlist-settings,.performance-setting){gap:var(--form-gap)}
+#app .af-settings :is(.af-pair,.af-option){gap:var(--form-inner-gap)}
+#app .club-notice form label.notice-visibility-field{margin:0}
+#app .song-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:10px;min-width:0;overflow-wrap:anywhere}
+#app .song-pair .song-artist{color:var(--muted);font-size:13px;line-height:1.5}
+#app .song-pair .song-title{font-size:13px;line-height:1.5;margin:0;min-width:0}
+#app .detail-song-pair{margin:8px 0 12px;gap:14px}
+#app .detail-song-pair .song-artist,#app .detail-song-pair .song-title{font-size:17px;line-height:1.4}
+#app .song-reference{justify-content:flex-end}
+#app .profile-song-value .song-title{font-weight:400}
+#app .concert-songs li,#app .concert-order-main .concert-songs li{grid-template-columns:23px minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:9px}
+#app .concert-songs li::before,#app .concert-order-main .concert-songs li::before{grid-row:auto}
+#app .concert-songs li b,#app .concert-order-main .concert-songs li b{grid-column:auto;font-size:13px}
+#app .concert-songs li span{font-size:13px}
+#app .coverage,#app .assignment-overview{display:grid;grid-template-columns:minmax(148px,180px) minmax(0,1fr);align-items:center;gap:16px}
+#app .coverage{padding:13px 16px}
+#app .coverage-progress-copy,#app .assignment-progress-copy{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:12px;line-height:1.5;color:var(--muted);min-width:0}
+#app .coverage-progress-copy strong,#app .assignment-progress-copy strong{display:inline;font-size:20px;font-weight:700;line-height:1.25;color:var(--ink);white-space:nowrap;margin:0}
+#app .coverage-progress-copy strong span,#app .assignment-progress-copy strong span{font-size:14px;font-weight:400;color:var(--muted)}
+#app .coverage .coverage-body{min-width:0;display:grid;gap:8px}
+#app .coverage .progress,#app .assignment-overview progress{display:block;width:min(100%,var(--status-track-width));height:var(--status-track-height);margin:0;border:0;border-radius:999px;background:var(--control-border,var(--line));overflow:hidden}
+#app .assignment-overview progress{appearance:none;-webkit-appearance:none}
+#app .assignment-overview progress::-webkit-progress-bar{background:var(--control-border,var(--line));border-radius:999px}
+#app .assignment-overview progress::-webkit-progress-value{background:var(--brand);border-radius:999px}
+#app .assignment-overview progress::-moz-progress-bar{background:var(--brand);border-radius:999px}
+#app .coverage .progress i{height:100%;background:var(--brand);border-radius:999px}
+@media(max-width:760px){
+ #app .editor :is(.fieldgrid,.concert-fields,.club-field-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .editor :is(.editor-song,.concert-song-edit,.reg-song){padding:12px}
+ #app .editor .editor-slot{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto}
+ #app .editor .editor-slot .role-control,#app .editor .editor-slot>select,#app .editor .editor-slot>button{grid-column:auto}
+ #app .editor .profile-song-head,#app .editor .profile-song-row{gap:6px}
+ #app .coverage,#app .assignment-overview{grid-template-columns:minmax(0,1fr);gap:10px}
+ #app .coverage .progress,#app .assignment-overview progress{width:min(100%,var(--status-track-width))}
+}
+@media(max-width:390px){#app .editor :is(.fieldgrid,.concert-fields,.club-field-grid){grid-template-columns:1fr}#app .editor .editor-slot .role-control{grid-column:1/-1}#app .editor .editor-slot{grid-template-columns:minmax(0,1fr) auto}}
+
 /* Shared small LP feedback for all write operations, including top-layer forms. */
 /* Use the original blue/cream logo for compact loading; match the surrounding UI surface. */
 #busy[data-vinyl-theme]{background:var(--surface,#fff);border-color:var(--line)}
@@ -2872,6 +2947,17 @@ WFhAj+gH88GnTCuAxz5BAQUvkSD3mOgl5qSDZ4SBQQWyAmXhGDwdYaiFDIyindYPG1+DnvMOzAjFGZ6Q
  rep("$('assignmentVisibleCount').textContent=count+L('명 표시',' shown');","");
  rep("if(el)el.textContent=kind==='member'?","if(el)el.textContent=kind==='member'&&count===total?'':kind==='member'?");
  rep("if(reset)reset.hidden=!filtered;}","if(reset)reset.hidden=!filtered;if(kind==='member'&&el?.parentElement)el.parentElement.hidden=count===total&&!filtered;}");
+ rep("<label>곡명 (필수)<input data-song=\"${i}\" data-field=\"title\" required maxlength=\"120\" value=\"${esc(s.title)}\"></label><label>아티스트 (필수)<input data-song=\"${i}\" data-field=\"artist\" required maxlength=\"100\" value=\"${esc(s.artist)}\"></label>","<label>아티스트 (필수)<input data-song=\"${i}\" data-field=\"artist\" required maxlength=\"100\" value=\"${esc(s.artist)}\"></label><label>곡명 (필수)<input data-song=\"${i}\" data-field=\"title\" required maxlength=\"120\" value=\"${esc(s.title)}\"></label>");
+ rep("<div><b>${esc(s.title)}</b><small>${esc(s.artist)}</small></div>","<div class=\"song-pair\"><span class=\"song-artist\">${esc(s.artist)}</span><b class=\"song-title\">${esc(s.title)}</b></div>");
+ rep("<h2>${esc(s.title)}</h2><div class=\"row\"><span class=\"muted\">${esc(s.artist)}</span><span class=\"spacer\"></span>${safeLink(s.url)}</div>","<div class=\"song-pair detail-song-pair\"><span class=\"song-artist\">${esc(s.artist)}</span><h2 class=\"song-title\">${esc(s.title)}</h2></div>${s.url?`<div class=\"row song-reference\">${safeLink(s.url)}</div>`:'' }");
+ rep("<div class=\"row\"><h2 style=\"margin:12px 0 0\">연주곡</h2>","<div class=\"row form-section-heading\"><h3>연주곡</h3>");
+ rep("<label>세션 및 참여자</label>${s.slots.map","<div class=\"form-field-label\">${albumText('세션 및 참여자','Sessions and participants')}</div><div class=\"editor-slots\">${s.slots.map");
+ rep("data-remove-slot=\"${i},${j}\">삭제</button></div>`).join('')}<button type=\"button\" data-add-slot","data-remove-slot=\"${i},${j}\">삭제</button></div>`).join('')}</div><button type=\"button\" data-add-slot");
+ rep("<p class=\"muted\">프로젝트당 최대 2곡</p>","<p class=\"muted form-intro\">${albumText('프로젝트당 최대 2곡 · 팀장은 최소 한 세션에 참여해야 합니다.','Up to two songs per project. The leader must occupy at least one session.')}</p>");
+ rep("$('projectForm').onsubmit=e=>{e.preventDefault();persist();run(async()=>{data=await rpc('saveProject',p);","$('projectForm').onsubmit=async e=>{e.preventDefault();persist();if(!p.leaderId||!p.songs.some(s=>s.slots.some(t=>t.memberId===p.leaderId))){await tell(albumText('팀장을 최소 한 곡의 세션에 지정해야 저장할 수 있습니다.','Assign the project leader to at least one song session before saving.'));document.querySelector('[data-field=\"memberId\"]')?.focus();return;}run(async()=>{data=await rpc('saveProject',p);");
+ rep("if(b.dataset.mode==='leave'&&!await ask('이 세션 참여를 취소하시겠습니까?'))return;","if(b.dataset.mode==='leave'){const p=data.projects.find(x=>x.id===b.dataset.p);if(p&&p.leaderId===data.me.memberId&&p.songs.flatMap(s=>s.slots).filter(t=>t.memberId===p.leaderId).length<=1){await tell(albumText('팀장은 최소 한 세션에 참여해야 하므로 마지막 세션 참여를 취소할 수 없습니다.','The project leader cannot leave their last session.'));return;}if(!await ask('이 세션 참여를 취소하시겠습니까?'))return;}");
+ rep("<div class=\"profile-song-value\">${esc(profileSongText(row))}</div>","<div class=\"profile-song-value song-pair\"><span class=\"song-artist\">${esc(row.artist||'—')}</span><span class=\"song-title\">${esc(row.title||'—')}</span></div>");
+ rep("<div><span class=\"micro\">TEAM ASSIGNMENT</span><strong>${c.assigned}<span> / ${c.total}명 배정</span></strong></div><div class=\"coverage-body\"><div class=\"progress\"><i style=\"width:${c.total?100*c.assigned/c.total:0}%\"></i></div><div class=\"muted\">","<div class=\"coverage-progress-copy\"><strong>${c.assigned}<span> / ${c.total}</span></strong><span>${albumText('명 배정',' assigned')}</span></div><div class=\"coverage-body\"><div class=\"progress\" role=\"progressbar\" aria-label=\"${albumText('정규 팀 배정 진행률','Team assignment progress')}\" aria-valuemin=\"0\" aria-valuemax=\"${Math.max(1,c.total)}\" aria-valuenow=\"${c.assigned}\"><i style=\"width:${c.total?100*c.assigned/c.total:0}%\"></i></div><div class=\"muted\">");
  return src;
 })(new TextDecoder('utf-8',{fatal:true}).decode(plain));
       source.remove();
