@@ -1395,7 +1395,7 @@ html .album-year-control select{background-image:url("data:image/svg+xml,%3Csvg 
 #app .club-page .notice-card-content>.notice-visibility-label{margin-right:0}
 #app .club-page .notice-card-content>.notice-members-only,#app .club-page .notice-card-content>.notice-empty{margin:0;font-size:14px;line-height:1.65}
 
-/* Scroll the notice independently; the adjacent 16:9 video determines the desktop row height. */
+/* Scroll the notice independently within the height of the adjacent video and links. */
 #app .club-page:not(:has(#clubForm)) .club-notice>.notice-card-head{flex:none}
 #app .club-page:not(:has(#clubForm)) .club-notice>.notice-card-content{min-height:0;max-height:min(55vh,420px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
 @media(min-width:761px){
@@ -1403,6 +1403,14 @@ html .album-year-control select{background-image:url("data:image/svg+xml,%3Csvg 
  #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .club-notice-section{min-height:0}
  #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .club-notice{flex:1 1 0%;min-height:0}
  #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .club-notice>.notice-card-content{flex:1 1 auto;max-height:none}
+
+ /* With links present, the notice spans both right-hand rows. The video and links size those rows naturally. */
+ #app .club-page:has(>.club-social .performance-card):has(>.club-social .home-link-row):not(:has(#clubForm))> :is(.club-notice-section,#publicNotice){grid-row:span 2}
+ #app .club-page:has(>.club-social .performance-card):has(>.club-social .home-link-row):not(:has(#clubForm)) .performance-card{align-self:start}
+ #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .home-link-row{grid-column:2;align-self:start}
+ #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .home-link-row .club-social-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .home-link-row .club-social-links[data-link-count="1"]{grid-template-columns:minmax(0,1fr)}
+
 }
 
 
