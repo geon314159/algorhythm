@@ -2761,6 +2761,10 @@ WFhAj+gH88GnTCuAxz5BAQUvkSD3mOgl5qSDZ4SBQQWyAmXhGDwdYaiFDIyindYPG1+DnvMOzAjFGZ6Q
  rep("const l=lines[i];if(!l.trim()){i++;continue;}","const l=lines[i];if(!l.trim()){const start=i;while(i<lines.length&&!lines[i].trim())i++;if(out.length&&i<lines.length)for(let j=start;j<i;j++)out.push('<div class=\"notice-blank-line\" aria-hidden=\"true\"></div>');continue;}");
  rep("Markdown 지원: # 제목, **강조**, - 목록, [링크](https://...), 인용, 표 등 · 최대 2,500자","Enter로 줄바꿈, Enter 두 번으로 빈 줄 삽입 · Markdown 지원: # 제목, **강조**, - 목록, [링크](https://...), 인용, 표 등 · 최대 2,500자");
  rep("Markdown: headings, emphasis, lists, links, quotes, tables · up to 2,500 characters","Enter for a line break, twice for a blank line · Markdown: headings, emphasis, lists, links, quotes, tables · up to 2,500 characters");
+ rep("|_([^_\\n]+)_/gi;","|_([^_\\n]+)_|(<br\\s*\\/?>)/gi;");
+ rep("if(m[1]!==undefined)out+='<code>'+esc(m[1])+'</code>';","if(m[9]!==undefined)out+='<br>';else if(m[1]!==undefined)out+='<code>'+esc(m[1])+'</code>';");
+ rep("Enter로 줄바꿈, Enter 두 번으로 빈 줄 삽입 · Markdown 지원:","&lt;br&gt; 입력으로 줄바꿈 · Markdown 지원:");
+ rep("Enter for a line break, twice for a blank line · Markdown:","Type &lt;br&gt; for a line break · Markdown:");
  return src;
 })(new TextDecoder('utf-8',{fatal:true}).decode(plain));
       source.remove();
