@@ -1376,13 +1376,12 @@ html .album-year-control select{background-image:url("data:image/svg+xml,%3Csvg 
 #app .club-notice .notice-visibility-field select{width:100%;max-width:280px;margin:0}
 #app .club-notice .notice-visibility-label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin:0 34px 8px 0;line-height:1.4}
 
-/* Loading choreography: cue the tonearm, then rotate the disc continuously. */
+/* Loading choreography: the disc spins from a random phase before the tonearm moves. */
 @keyframes algCueArm{0%{transform:rotate(-30deg)}100%{transform:rotate(0deg)}}
-.turntable-loader .record-arm{transform-box:view-box;transform-origin:84.1667% 12.5%;animation:algCueArm 650ms cubic-bezier(.42,0,.28,1) both}
-#bootScreen .turntable-loader .record-arm{animation-duration:1100ms}
-.turntable-loader .boot-record{animation-delay:650ms!important;animation-fill-mode:backwards!important}
-#bootScreen .turntable-loader .boot-record{animation-delay:1100ms!important}
-@media(prefers-reduced-motion:reduce){.turntable-loader .record-arm{animation-duration:180ms}#bootScreen .turntable-loader .record-arm{animation-duration:400ms}.turntable-loader .boot-record{animation-delay:180ms!important}#bootScreen .turntable-loader .boot-record{animation-delay:400ms!important}}
+.turntable-loader .record-arm{transform-box:view-box;transform-origin:84.1667% 12.5%;animation:algCueArm 1100ms cubic-bezier(.42,0,.28,1) 180ms both}
+#bootScreen .turntable-loader .record-arm{animation-duration:1900ms}
+#bootScreen .turntable-loader .boot-record,#busy .turntable-loader .boot-record,#app .turntable-loader .boot-record,.turntable-loader .boot-record{animation-delay:var(--alg-spin-phase,0ms)!important;animation-fill-mode:both!important}
+@media(prefers-reduced-motion:reduce){.turntable-loader .record-arm{animation-delay:80ms;animation-duration:250ms}#bootScreen .turntable-loader .record-arm{animation-duration:550ms}}
 #app .club-notice .notice-members-only{margin:0;color:var(--muted);font-weight:600;line-height:1.6;word-break:keep-all}
 
 /* Match the home notice heading to the adjacent performance video heading. */
@@ -1404,27 +1403,35 @@ function pick(){const options=palette.filter(t=>t.id!==last);const theme=options
 function markup(theme){return `<span class="turntable-loader" data-vinyl-color="${theme.id}" aria-hidden="true"><span class="boot-record"><span class="boot-record-label"><img class="vinyl-art" src="${theme.art}" alt="" draggable="false"></span></span><svg class="record-arm" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="101" cy="15" r="8" fill="#4a4d52" stroke="#303338" stroke-width="1.2"/><circle cx="101" cy="15" r="4" fill="#64676c"/><path d="M101 15 L103 54 Q103 62 98 69 L87 81" stroke="#2d3034" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M101 15 L103 54 Q103 62 98 69 L87 81" stroke="#696c71" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 76 L81 85 L86 90 L95 82Z" fill="#292c30" stroke="#66696d" stroke-width=".8"/><path d="M84 89 L81 92" stroke="#55585d" stroke-width="1.3" stroke-linecap="round"/></svg></span>`;}
 
 function spinRecord(record){
- if(!record||typeof record.animate!=='function')return;
- if(record._algSpin&&record._algSpin.playState!=='idle')return;
+ if(!record||record._algCueStarted)return;
+ record._algCueStarted=true;
  const arm=record.parentElement?.querySelector('.record-arm');
  const slow=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- const full=!!record.closest('#bootScreen'),delay=full?(slow?400:1100):(slow?180:650);
+ const boot=record.closest('#bootScreen'),full=!!boot,duration=slow?12000:6000;
+ const armDuration=full?(slow?550:1900):(slow?250:1100),armDelay=slow?80:180;
+ const angle=Math.random()*360;
+ // CSS fallback uses the same phase as Web Animations; the disc starts immediately.
+ record.style.setProperty('--alg-spin-phase',String(-angle/360*duration)+'ms');
+ if(full)boot.dataset.spinReadyAt=String(Date.now()+duration/2);
+ try{
+  if(typeof record.animate==='function'){
+   const animation=record.animate([{transform:`rotate(${angle}deg)`},{transform:`rotate(${angle+360}deg)`}],{duration,iterations:Infinity,easing:'linear',fill:'both'});
+   animation.id='alg-vinyl-spin';
+   record.style.setProperty('animation','none','important');
+   record._algSpin=animation;
+  }
+ }catch(_){record.style.removeProperty('animation');}
  try{
   if(arm&&typeof arm.animate==='function'){
+   arm.animate([{transform:'rotate(-30deg)'},{transform:'rotate(0deg)'}],{delay:armDelay,duration:armDuration,easing:'cubic-bezier(.42,0,.28,1)',fill:'both'});
    arm.style.setProperty('animation','none','important');
-   arm.animate([{transform:'rotate(-30deg)'},{transform:'rotate(0deg)'}],{duration:delay,easing:'cubic-bezier(.42,0,.28,1)',fill:'both'});
   }
-  const animation=record.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{delay,duration:slow?12000:6000,iterations:Infinity,easing:'linear',fill:'backwards'});
-  animation.id='alg-vinyl-spin';
-  record.style.setProperty('animation','none','important');
-  record._algSpin=animation;
-  if(full){const boot=record.closest('#bootScreen');boot.dataset.armReadyAt=String(Date.now()+delay+100);}
- }catch(_){record.style.removeProperty('animation');if(arm)arm.style.removeProperty('animation');}
+ }catch(_){if(arm)arm.style.removeProperty('animation');}
 }
 function spinWithin(root){if(!root)return;if(root.matches?.('.boot-record'))spinRecord(root);root.querySelectorAll?.('.turntable-loader .boot-record').forEach(spinRecord);}
 function afterPaint(){return new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve();};const timer=setTimeout(finish,100);if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(finish));else finish();});}
 function showBoot(){const boot=document.getElementById('bootScreen');if(!boot.hidden&&pageTheme){spinWithin(boot);return pageTheme;}pageTheme=pick();boot.dataset.vinylTheme=pageTheme.id;boot.innerHTML='<div class="boot-inner">'+markup(pageTheme)+'</div>';boot.hidden=false;spinWithin(boot);return pageTheme;}
-function hideBoot(){const boot=document.getElementById('bootScreen');boot.hidden=true;boot.replaceChildren();delete boot.dataset.vinylTheme;pageTheme=null;}
+function hideBoot(){const boot=document.getElementById('bootScreen');boot.hidden=true;boot.replaceChildren();delete boot.dataset.vinylTheme;delete boot.dataset.spinReadyAt;pageTheme=null;}
 window.algVinyl={pick,markup,showBoot,hideBoot,spinWithin,afterPaint,bootTheme:()=>pageTheme};
 const recordObserver=new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1)spinWithin(node);});recordObserver.observe(document.body,{childList:true,subtree:true});
 showBoot();
@@ -2632,7 +2639,7 @@ WFhAj+gH88GnTCuAxz5BAQUvkSD3mOgl5qSDZ4SBQQWyAmXhGDwdYaiFDIyindYPG1+DnvMOzAjFGZ6Q
  rep("if(before!==after&&!preservingAlbum){const target=data?$('content'):$('app')?.querySelector('.login');revealUI(target);}}","if(before!==after&&!preservingAlbum){const target=data?$('content'):$('app')?.querySelector('.login');revealUI(target);}siteRouteSync();}");
  rep("function bkReload(){if(tab==='booking'&&bkAllowed())renderBooking();}","function bkReload(){if(tab==='booking'&&bkAllowed()){renderBooking();siteRouteSync();}}");
  rep("if(saved){showBoot();try{data=await startupRPC('snapshot');semester=data.config.semester;tab='club';}","if(saved){showBoot();try{data=await startupRPC('snapshot');semester=data.config.semester;siteRouteApply(siteRouteRead());}");
- rep("const boot=$('bootScreen');if(boot.hidden)return;","const boot=$('bootScreen');if(boot.hidden)return;const remaining=Number(boot.dataset.armReadyAt||0)-Date.now();if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));");
+ rep("const boot=$('bootScreen');if(boot.hidden)return;","const boot=$('bootScreen');if(boot.hidden)return;const remaining=Number(boot.dataset.spinReadyAt||0)-Date.now();if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));if(boot.hidden)return;");
  rep("<div class=\"club-notice\">${controls?`<div class=\"section-heading notice-edit-control\">${controls}</div>`:''}${noticeHtml}</div>","<div class=\"club-notice\"><div class=\"performance-head notice-card-head\"><h3>${albumText('공지','Notice')}</h3>${controls?`<div class=\"notice-edit-control\">${controls}</div>`:''}</div><div class=\"notice-card-content\">${noticeHtml}</div></div>");
  rep("<div class=\"club-notice\">${noticeContentHtml(n)}</div>","<div class=\"club-notice\"><div class=\"performance-head notice-card-head\"><h3>${albumText('공지','Notice')}</h3></div><div class=\"notice-card-content\">${noticeContentHtml(n)}</div></div>");
  return src;
