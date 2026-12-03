@@ -17,3 +17,7 @@ body.music-side #musicDock.music-disabled .music-head{margin-bottom:0}
 
 #app .club-page .club-notice .notice-summary-card+.notice-body-section{margin:10px 0 0;padding:14px 16px}
 @media(max-width:560px){#app .club-page .club-notice .notice-summary-card+.notice-body-section{padding:12px}}
+
+/* Administrator booking — independent of team quotas. */
+#app #content .bk-event.bk-admin-free{border-left-color:#9575cd}
+#app #content .bk-event.bk-admin-free>i,#app #content .bk-legend .bk-admin-legend>i{background:#9575cd}
