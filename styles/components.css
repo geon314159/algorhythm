@@ -1,0 +1,1537 @@
+
+/* Booking v10: admin account navigation and management layout */
+.side-bottom.admin-account .userbox{display:flex;align-items:center;min-width:0;gap:8px}
+.side-bottom.admin-account .userbox>div:nth-child(2){flex:1;min-width:0}
+.side-bottom.admin-account .admin-nav{width:auto;min-width:48px;min-height:34px;padding:6px 10px;flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);color:var(--ink);background:var(--alg-bg-fff,#fff)}
+.side-bottom.admin-account .admin-nav.selected{background:var(--brand-soft,var(--accent));border-color:var(--brand);color:var(--brand);font-weight:700}
+.side-bottom.admin-account .admin-nav:hover:not(.selected){background:var(--alg-bg-edf3f6,#edf3f6)}
+.side-bottom.admin-account #logout{width:100%}
+#content>.music-config{margin-bottom:16px}
+.admin-settings-grid>.panel{margin:0;min-width:0}
+.admin-settings-grid .bk-admin h2{margin:0 0 12px}
+.admin-settings-grid .panel .description{margin-bottom:0}
+.admin-settings-grid .admin-concert .actions{margin-top:12px}
+@media(max-width:900px){
+ .side-bottom.admin-account{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .side-bottom.admin-account .userbox,.side-bottom.admin-account #logout,.side-bottom.admin-account #musicSlot{grid-column:1/-1}
+ .side-bottom.admin-account #logout{justify-self:stretch}
+}
+
+/* Booking v14: compact club information, featured performance and safe Markdown */
+.club-grid{align-items:start;grid-auto-rows:auto}.club-grid>.club-card{height:auto}
+.club-disclosure .club-card .club-rule{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.club-disclosure .club-fee-row{margin:10px 0;padding:12px 0}
+.club-fee-details{display:grid;gap:7px;margin:7px 0 10px;font-size:13px}.club-fee-details div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:9px;align-items:baseline}.club-fee-details dt{color:var(--muted)}.club-fee-details dd{margin:0;color:var(--ink);overflow-wrap:anywhere}.club-fee-details strong{font-variant-numeric:tabular-nums;font-weight:650}
+.club-disclosure .club-history{background:transparent;padding:0;margin:8px 0 12px;border:0;font-size:12px;line-height:1.65}.club-disclosure .club-card>p.muted:last-child{margin:10px 0 0}
+.club-social-grid{display:block}.club-social-grid.has-performance{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:12px;align-items:stretch}
+.club-social-links{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.has-performance .club-social-links{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr}.club-social-links .club-social-link{height:auto;align-self:stretch}
+.performance-card{min-width:0;display:flex;flex-direction:column;gap:9px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--alg-bg-fff,#fff)}.performance-head,.performance-foot{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.performance-head h3,.performance-setting h3{margin:0;font-size:14px;line-height:1.4;font-weight:650}.performance-head>a{font-size:12px;white-space:nowrap;color:var(--brand)}.performance-foot{min-height:30px}.performance-foot .small{min-height:30px;padding:5px 10px}.performance-foot .muted{font-size:11px;flex:1}
+.performance-stage{position:relative;display:grid;place-items:center;min-height:200px;aspect-ratio:16/9;max-height:245px;width:100%;overflow:hidden;border-radius:8px;background:var(--alg-bg-f5f5f7,#f5f5f7)}.performance-stage iframe{width:100%;height:100%;position:absolute;inset:0;border:0}.performance-load{margin:0 12px;text-align:center;color:var(--brand);font-size:13px}
+.performance-setting{border-top:1px solid var(--line);margin-top:4px;padding-top:13px}.performance-setting>p{font-size:12px;margin:0 0 8px}
+.club-notice .notice-markdown,.notice-markdown{white-space:normal;overflow-wrap:anywhere;line-height:1.7;color:var(--ink)}.notice-markdown>*:first-child{margin-top:0}.notice-markdown>*:last-child{margin-bottom:0}.notice-markdown p{margin:8px 0}.notice-markdown h3,.notice-markdown h4,.notice-markdown h5,.notice-markdown h6{font-size:16px;font-weight:700;margin:15px 0 6px;line-height:1.45}.notice-markdown h4{font-size:15px}.notice-markdown h5,.notice-markdown h6{font-size:13px}.notice-markdown ol,.notice-markdown ul{padding-left:24px;margin:7px 0}.notice-markdown li{margin:2px 0}.notice-markdown blockquote{border-left:3px solid var(--line);padding-left:12px;margin:10px 0;color:var(--muted)}.notice-markdown code{font-family:ui-monospace,Consolas,monospace;background:var(--alg-bg-f5f5f7,#f5f5f7);padding:2px 4px;border-radius:4px;font-size:.92em}.notice-markdown pre{padding:10px;border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow:auto}.notice-markdown pre code{background:none;padding:0}.notice-markdown a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}.notice-markdown hr{border:0;border-top:1px solid var(--line);margin:14px 0}.notice-table-scroll{overflow-x:auto;margin:9px 0}.notice-markdown table{border-collapse:collapse;width:100%;font-size:13px}.notice-markdown th,.notice-markdown td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}.notice-markdown th{background:var(--alg-bg-f5f5f7,#f5f5f7);font-weight:650}.notice-preview-box{border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0 12px}.notice-preview-box>.preview-heading{margin-bottom:8px;color:var(--muted);font-size:12px}.club-notice #clubBody{min-height:180px}
+@media(max-width:760px){.club-social-grid.has-performance{grid-template-columns:1fr}.has-performance .club-social-links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.performance-stage{max-height:none}}
+@media(max-width:430px){.club-social-links,.has-performance .club-social-links{grid-template-columns:1fr}.club-fee-details div{grid-template-columns:68px minmax(0,1fr)}}
+
+/* Booking v15 — unified interface and accessibility refinements */
+:root{--brand:var(--alg-fg-305f79,#305f79);--ui-gap:clamp(12px,1.15vw,18px);--ui-pad:clamp(15px,1.45vw,22px)}
+#app .pagehead{margin-bottom:var(--ui-gap);gap:12px;align-items:flex-end}
+#app .pagehead h1{line-height:1.14;letter-spacing:-.035em}
+#app .pagehead p{max-width:70ch;line-height:1.55}
+#app .pagehead>.row{flex-wrap:wrap;justify-content:flex-end}
+#app .tile-grid,#app .member-grid,#app .concert-grid,#app .settings-grid,#app .detail-grid{gap:var(--ui-gap)}
+#app .tile,#app .panel{padding:var(--ui-pad)}
+#app .tile h3,#app .panel h2{overflow-wrap:anywhere}
+#app .tile .actions,#app .panel .actions{align-items:center;flex-wrap:wrap;gap:8px}
+#app .toolbar{align-items:center;gap:9px;flex-wrap:wrap}
+#app .toolbar input{min-width:0;flex:1 1 220px}
+#app .toolbar select{max-width:100%}
+#app .member-meta b,#app .profile-value,#app .concert-description{overflow-wrap:anywhere}
+#app .member-head{min-height:44px;align-items:center}
+.section-heading{display:flex;align-items:center;gap:8px;min-height:38px;margin:0 0 8px}
+.section-heading h2,.club-social .section-heading h2,.club-notice-section .section-heading h2{font-size:16px;font-weight:700;line-height:1.4;margin:0}
+.action-icon,button.action-icon{display:inline-grid!important;place-items:center!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;aspect-ratio:1!important;padding:0!important;margin:0!important;border-radius:9px!important;background:transparent!important;border:1px solid var(--line)!important;color:var(--muted)!important;box-shadow:none!important;line-height:1!important}
+.action-icon svg{width:18px;height:18px;display:block;flex:none;pointer-events:none}
+button.action-icon:not(:disabled):hover{background:var(--accent)!important;color:var(--brand)!important;border-color:var(--brand)!important}
+button.action-icon.icon-delete{color:var(--red)!important}
+button.action-icon.icon-delete:not(:disabled):hover{background:color-mix(in srgb,var(--red) 12%,transparent)!important;border-color:var(--red)!important;color:var(--red)!important}
+button.action-icon:disabled{opacity:.42;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brand)!important;outline-offset:3px!important}
+.club-page>.club-notice-section{margin-top:0;margin-bottom:8px}
+.club-notice{padding:var(--ui-pad);min-height:64px}
+.club-notice .notice-title{font-size:clamp(17px,1.4vw,21px);line-height:1.45;letter-spacing:-.02em;margin:0 0 6px;overflow-wrap:anywhere}
+.club-notice .club-date{display:inline-block;margin:0 0 7px}
+.club-notice .notice-markdown{max-width:90ch}
+.club-notice form{max-width:100%}
+.club-notice form textarea{min-height:200px;resize:vertical}
+.form-hint{font-size:12px;line-height:1.6;margin:5px 0}
+.form-error{color:var(--red);font-size:13px;overflow-wrap:anywhere;margin:0}
+.club-social .section-heading{margin-bottom:9px}
+.club-page>.club-social{padding:7px 0 18px}
+.club-social-grid.has-performance{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:var(--ui-gap);align-items:stretch}
+.club-social-grid.has-performance.no-social-links{grid-template-columns:minmax(0,1fr)}
+.club-social-links{gap:12px}
+.has-performance .club-social-links.single-link{grid-template-rows:1fr}
+.club-social-links .club-social-link{padding:var(--ui-pad);min-height:72px}
+.club-social-link>svg{width:22px;height:22px}
+.club-social-link b{font-weight:650}
+.performance-card{padding:clamp(12px,1.1vw,17px);gap:10px;border-radius:12px}
+.performance-stage{min-height:200px;max-height:none;aspect-ratio:16/9}
+.performance-foot{min-height:34px}
+.club-disclosure .club-card{padding:var(--ui-pad)}
+.club-disclosure .club-grid{align-items:stretch}
+.club-disclosure .club-card .club-rule{margin-top:12px;padding-top:12px}
+.club-fee-details div{grid-template-columns:76px minmax(0,1fr)}
+.club-disclosure .club-admin-actions{margin:0 0 7px}
+.social-dialog{width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto}
+.site-dialog,.bk-dialog{overscroll-behavior:contain}
+.site-dialog-form,.bk-dialog form{min-width:0}
+.bk-skeleton{pointer-events:none}
+.bk-skeleton-cell{min-height:123px;padding:10px 8px}
+.bk-skeleton-cell span,.bk-skeleton-cell i{display:block;background:var(--alg-bg-f1f2f3,#f1f2f3);border-radius:6px}
+.bk-skeleton-cell span{height:23px;width:23px;border-radius:50%;margin-bottom:12px}
+.bk-skeleton-cell i{height:34px;width:100%;opacity:.85}
+.bk-skeleton-cell{animation:alg-skeleton 1.5s ease-in-out infinite alternate}
+@keyframes alg-skeleton{from{opacity:.55}to{opacity:1}}
+.booking-load-error{margin:0!important;min-height:132px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:8px}
+.booking-load-error p{margin:0;overflow-wrap:anywhere}
+#app .admin-settings-grid .panel .row{flex-wrap:wrap;gap:10px}
+#app .admin-settings-grid .panel h2{font-size:18px}
+@media(max-width:760px){
+ #app .pagehead{align-items:flex-start;flex-wrap:wrap}
+ #app .pagehead>.row{justify-content:flex-start}
+ #app .toolbar input{flex-basis:100%}
+ .club-social-grid.has-performance{grid-template-columns:1fr}
+ .club-social-links .club-social-link{min-height:68px}
+ .has-performance .club-social-links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+ .has-performance .club-social-links.single-link{grid-template-columns:1fr}
+ .bk-skeleton-cell{min-height:115px}
+ .action-icon,button.action-icon{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;flex-basis:38px!important}
+}
+@media(max-width:430px){
+ .club-social-links,.has-performance .club-social-links{grid-template-columns:1fr}
+ .club-fee-details div{grid-template-columns:68px minmax(0,1fr)}
+ #app .pagehead h1{font-size:clamp(25px,7vw,32px)}
+ #app .toolbar select{flex:1 1 120px}
+ .section-heading{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app *,#app *::before,#app *::after,.site-dialog,.bk-dialog{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .bk-skeleton-cell{animation:none!important}
+}
+
+/* Booking v16 — aligned home links, genre badges, structured wish lists, dark accents */
+#app .section-heading{gap:6px;min-height:30px}
+#app .section-heading>.action-icon{width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;max-width:27px!important;max-height:27px!important;flex-basis:27px!important;border-color:transparent!important;border-radius:7px!important;color:var(--muted)!important}
+#app .section-heading>.action-icon svg{width:14px;height:14px;stroke-width:1.8}
+#app .section-heading>.action-icon:hover{border-color:var(--line)!important}
+#app .club-page>.club-social{padding-top:6px}
+.club-social-grid.has-performance{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);align-items:start;gap:var(--ui-gap)}
+.club-social-grid.has-performance .club-social-links{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(var(--link-count),minmax(0,1fr));gap:8px;align-self:stretch}
+.club-social-grid:not(.has-performance) .club-social-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .club-social-links .club-social-link{min-height:55px;padding:10px 13px;gap:10px}
+.club-social-links .club-social-link>svg{width:21px;height:21px}
+.club-social-links .club-social-link>svg.external-arrow{width:15px;height:15px}
+.club-social-links .club-social-link small{font-size:11px}
+.club-resource-link.is-unconfigured{opacity:.58}
+.performance-card{min-width:0;align-self:start}
+.performance-stage{min-height:0;max-height:none;aspect-ratio:16/9}
+.performance-status{font-size:11px;line-height:1.5}
+.performance-status:empty{display:none}
+.club-social-grid.has-performance .club-social-links[data-link-count="1"],.club-social-grid.has-performance .club-social-links[data-link-count="2"]{grid-template-rows:none;grid-auto-rows:minmax(55px,auto);align-self:start}
+.club-social-grid.has-performance.no-social-links{grid-template-columns:1fr}
+.link-detail-settings{font-size:12px;padding:8px 0!important;color:var(--muted);background:transparent!important;border:0!important;align-self:flex-start;text-align:left}
+#app .member-head{gap:8px;align-items:center;min-width:0}
+#app .member-identity{flex:1 1 65px;min-width:0}
+#app .member-identity b,#app .member-identity .profile-link{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#app .member-head .instrument-avatar{flex:none}
+.member-genres{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;align-content:center;gap:4px;max-width:50%;min-width:0}
+.member-genres .profile-chip{padding:2px 6px;line-height:1.4;font-size:10px;font-weight:550;min-width:0;max-width:100%;background:var(--alg-bg-e9edf0,#e9edf0);color:var(--ink);border-radius:5px}
+.member-head .member-edit.action-icon{flex:0 0 30px!important;min-width:30px!important;max-width:30px!important;width:30px!important;min-height:30px!important;max-height:30px!important;height:30px!important}
+.member-head .member-edit.action-icon svg{width:14px;height:14px}
+.member-tile{container-type:inline-size}
+@container(max-width:235px){
+ #app .member-head:has(.member-genres){display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:8px;row-gap:6px}
+ .member-head:has(.member-genres) .member-identity{grid-column:2;grid-row:1}
+ .member-head:has(.member-genres) .member-genres{grid-column:2/-1;grid-row:2;max-width:100%;justify-content:flex-end}
+ .member-head:has(.member-genres) .member-edit{grid-column:3;grid-row:1}
+}
+.preview-song-lines{display:grid;min-width:0;gap:2px}
+.preview-song-lines b{display:block;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-song-list{display:grid;gap:7px}
+.profile-song-value{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.profile-songs-editor{margin:0;padding:0;border:0;min-width:0}
+.profile-songs-editor legend{font-size:inherit;font-weight:600;padding:0;margin:0 0 8px}
+.profile-song-head,.profile-song-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 36px;gap:8px;align-items:center}
+.profile-song-head{font-size:12px;color:var(--muted);margin-bottom:5px}
+#profileSongRows{display:grid;gap:8px}
+.profile-song-row input{min-width:0;width:100%}
+.profile-songs-editor .profile-add-song{margin-top:10px;align-self:flex-start}
+.profile-songs-editor .profile-hint{display:block;margin:8px 0 0}
+html[data-theme=dark] .instrument-avatar.vocal{--instrument-bg:#3c2933;--instrument-ink:#efa7b9}
+html[data-theme=dark] .instrument-avatar.guitar{--instrument-bg:#403426;--instrument-ink:#edc282}
+html[data-theme=dark] .instrument-avatar.bass{--instrument-bg:#253a31;--instrument-ink:#9cdbb4}
+html[data-theme=dark] .instrument-avatar.drums{--instrument-bg:#342d46;--instrument-ink:#c9b0f1}
+html[data-theme=dark] .instrument-avatar.keys{--instrument-bg:#253746;--instrument-ink:#9dcaee}
+html[data-theme=dark] .instrument-avatar.other{--instrument-bg:#303940;--instrument-ink:#b4c7d4}
+html[data-theme=dark] [data-vinyl-theme="blue"]{--vinyl-bg:#263744}
+html[data-theme=dark] [data-vinyl-theme="green"]{--vinyl-bg:#273a31}
+html[data-theme=dark] [data-vinyl-theme="purple"]{--vinyl-bg:#342d43}
+html[data-theme=dark] [data-vinyl-theme="red"]{--vinyl-bg:#402c35}
+html[data-theme=dark] [data-vinyl-theme="teal"]{--vinyl-bg:#253c3b}
+html[data-theme=dark] #busy[data-vinyl-theme]{background:var(--vinyl-bg);border-color:var(--line);box-shadow:0 6px 22px #0005}
+html[data-theme=dark] #bootScreen[data-vinyl-theme],html[data-theme=dark] .album-stage[data-vinyl-theme]{background:var(--vinyl-bg)}
+html[data-theme=dark] .member-genres .profile-chip{background:#303840;color:#dbe5ec}
+@media(max-width:760px){
+ #app .section-heading>.action-icon{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important;flex-basis:32px!important}
+ .club-social-grid.has-performance{grid-template-columns:1fr}
+ .club-social-grid.has-performance .club-social-links,.club-social-grid:not(.has-performance) .club-social-links{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(58px,auto)}
+ #app .club-social-links .club-social-link{padding:10px;min-height:58px}
+ .club-social-link small{overflow-wrap:anywhere}
+ .profile-song-head,.profile-song-row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 38px;gap:6px}
+}
+@media(max-width:345px){.club-social-grid.has-performance .club-social-links,.club-social-grid:not(.has-performance) .club-social-links{grid-template-columns:1fr}}
+
+/* Booking v17 — editorial layout, clear page hierarchy and purposeful motion */
+:root{--layout-space:clamp(16px,2.1vw,30px);--section-space:clamp(22px,3vw,36px);--panel-radius:14px;--quiet-surface:var(--alg-bg-f7f7f9,#f7f7f9)}
+#app>.workspace:not([data-view=club]):not([data-view=booking]){padding-top:20px;padding-inline:var(--layout-space);padding-bottom:64px}
+
+#app .topbar{padding-bottom:8px;margin-bottom:8px;min-height:40px}
+#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead{margin:0 0 24px;gap:18px;align-items:flex-end}
+#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead-copy{flex:1 1 auto;min-width:0}
+#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead h1{font-size:clamp(30px,3vw,40px);font-weight:740;letter-spacing:-.045em;line-height:1.12;margin:0}
+#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead p{font-size:13px;color:var(--muted);margin:7px 0 0;line-height:1.6}
+#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead .page-actions{flex:0 0 auto;align-items:center;gap:8px}
+#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead .page-actions>select{min-width:92px}
+#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead .page-actions>button.primary{min-height:40px;padding:9px 15px}
+#app .sidebar nav{gap:3px}
+#app .sidebar nav button{position:relative;min-height:43px;padding:10px 12px;gap:10px;border-radius:8px;font-weight:550}
+#app .sidebar nav button.selected{font-weight:700;background:var(--brand-soft,var(--accent));color:var(--brand)}
+#app .sidebar nav button.selected::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--brand);border-radius:0 3px 3px 0}
+#app .sidebar nav button[data-tab=members],#app .sidebar nav button[data-tab=mine]{margin-top:0}
+#app .sidebar nav button .nav-symbol{flex:none}
+#app .sidebar .semester-label{font-size:11px;letter-spacing:.09em}
+#app .sidebar .userbox{border-top:1px solid var(--line);padding-top:13px}
+#app .sidebar .side-bottom{gap:9px}
+#app .sidebar #logout{font-size:12px;color:var(--muted)}
+.skip-to-content{position:fixed!important;top:8px;left:8px;z-index:1500;transform:translateY(-150%);opacity:0;pointer-events:none;background:var(--surface,#fff)!important;color:var(--ink)!important}
+.skip-to-content:focus-visible{transform:none;opacity:1;pointer-events:auto}
+#content:focus:not(:focus-visible){outline:none!important}
+#app .alert{max-width:1480px;margin:0 auto 12px;padding:11px 14px;font-size:13px;line-height:1.5;border-radius:10px}
+#app .viewer-banner{font-size:12px;line-height:1.5;padding:10px 12px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#app .tile-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+#app .member-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:12px}
+#app .concert-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:16px}
+#app .tile,#app .panel{border-radius:var(--panel-radius);box-shadow:none}
+#app .tile{padding:18px}
+#app .tile h3{font-size:19px;font-weight:700;letter-spacing:-.025em;line-height:1.35}
+#app .tile-top{margin:0 0 11px;min-height:22px}
+#app .tile .subline{font-size:12px;color:var(--muted);margin:5px 0 12px}
+#app .regular-tile .sectionLabel,#app .project-tile .sectionLabel{font-size:10px;letter-spacing:.075em;font-weight:700;color:var(--muted);margin-top:13px}
+#app .tile .micro{font-size:10px;letter-spacing:.075em;color:var(--muted)}
+#app .tile .mini-track{border-radius:9px;padding:10px;margin-top:8px}
+#app .tile .trackline{gap:9px}
+#app .tile .tracknum{font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
+#app .tile .trackline b{font-size:13px}
+#app .tile .trackline small{font-size:11px}
+#app .tile .progress,#app .coverage .progress{height:5px;border-radius:999px;overflow:hidden}
+#app .project-tile .blurb{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 12px}
+#app .tile-footer{padding-top:13px;gap:8px}
+#app .tile-footer .primary{flex:1;min-height:36px}
+#app .tile-footer .spacer{flex:0 0 0}
+#app .member-grid .member-tile{padding:15px}
+#app .member-group{margin-bottom:24px}
+#app .member-group h2{display:flex;align-items:baseline;gap:9px;font-size:16px;font-weight:700;margin:0 0 10px}
+#app .member-group h2 span{font-size:11px;color:var(--muted);font-weight:500}
+#app .member-meta{line-height:1.55}
+#app .profile-summary.compact-profile{padding-top:10px}
+#app .directory-overview,#app .info-strip,#app .coverage{border:1px solid var(--line);border-radius:12px;background:var(--surface,var(--alg-bg-fff,#fff));margin:0 0 14px;padding:13px 15px;gap:12px 22px}
+#app .directory-overview b,#app .info-strip b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+#app .toolbar{padding:10px;border:1px solid var(--line);background:var(--surface,var(--alg-bg-fff,#fff));border-radius:12px;margin-bottom:8px;gap:8px}
+#app .toolbar input,#app .toolbar select{min-height:38px;max-width:100%;border-color:var(--line)}
+#app .toolbar input{background:var(--quiet-surface);padding-inline:13px}
+#app .collection-results{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px;margin:0 0 8px;padding:0 2px;font-size:12px;color:var(--muted)}
+#app .collection-reset{border:0;background:transparent;color:var(--brand);padding:5px 0;font-size:12px;font-weight:550}
+#app .collection-reset[hidden]{display:none}
+#app .empty{font-size:13px;line-height:1.6;border-radius:12px;padding:30px 16px;color:var(--muted)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#app .concert-hero{padding:22px;border-left:3px solid var(--brand);margin-bottom:24px}
+#app .concert-hero h2{font-size:clamp(23px,2.6vw,31px);line-height:1.25;letter-spacing:-.03em;margin:14px 0 18px}
+#app .concert-meta{gap:10px}
+#app .concert-meta>div{background:var(--quiet-surface);padding:12px;border-radius:9px;min-width:0}
+#app .concert-meta strong{font-size:14px;overflow-wrap:anywhere}
+#app .concert-section{margin:22px 0 12px}
+#app .concert-section h2{font-size:18px;margin:0}
+#app .concert-lineup{padding:14px 18px}
+#app .concert-order-row{gap:14px;padding-block:14px}
+#app .profile-card .profile-fields{gap:12px}
+#app .profile-card .profile-field{border-radius:10px;padding:12px;background:var(--quiet-surface)}
+#app .profile-editor,#app .editor{max-width:100%;padding:clamp(18px,3vw,28px)}
+#app .profile-editor form,#app .editor form{gap:14px}
+#app .summary-row{padding:14px;border-radius:10px;box-shadow:none}
+#app .music-config{padding:20px}
+#app .music-config h2{font-size:19px;margin-bottom:15px}
+#app .music-config #musicForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.music-playlist-settings,.performance-setting{min-width:0;display:grid;gap:8px}
+.music-playlist-settings h3,.performance-setting h3{font-size:14px;color:var(--ink);margin:0}
+#app .music-config .performance-setting{border:0;border-left:1px solid var(--line);padding:0 0 0 18px;margin:0}
+#app .music-config #musicForm>.row{grid-column:1/-1;border-top:1px solid var(--line);padding-top:13px;justify-content:flex-end}
+#app .music-config #musicForm>.row .muted{order:-1;margin-right:auto}
+.admin-group-title{font-size:17px;line-height:1.4;font-weight:700;margin:23px 0 12px}
+#app .admin-settings-grid{gap:14px;margin-bottom:24px}
+#app .admin-settings-grid>.panel{padding:19px}
+#app .admin-settings-grid>.panel h2{font-size:17px;line-height:1.45;margin:0 0 12px}
+#app .admin-settings-grid>.panel .eyebrow,#app .music-config .eyebrow{font-size:10px;letter-spacing:.075em;color:var(--muted)}
+#app .admin-settings-grid>.panel .description{font-size:12px;line-height:1.65;margin-top:12px}
+#app .dangerZone{border-color:color-mix(in srgb,var(--red) 35%,var(--line));padding:19px}
+#app .dangerZone p{font-size:13px;line-height:1.65}
+html[data-theme=dark] #app .sidebar nav button.selected{background:#263a48}
+
+
+
+@media(min-width:901px){#app .sidebar nav button:not(.selected):hover{background:var(--quiet-surface)}}
+@media(max-width:1050px){
+
+
+}
+@media(max-width:760px){
+ #app>.workspace:not([data-view=club]):not([data-view=booking]){padding:14px 15px 40px}
+ #app .topbar{margin-bottom:8px;padding-bottom:0}
+ #app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead{align-items:flex-start;margin-bottom:18px;gap:10px}
+ #app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead h1{font-size:29px}
+ #app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead p{font-size:12px}
+ #app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead .page-actions{justify-content:flex-start;flex-wrap:wrap}
+ #app .sidebar nav button[data-tab=members],#app .sidebar nav button[data-tab=mine]{margin-top:0}
+ #app .sidebar nav button.selected::before{left:10px;right:10px;top:auto;bottom:0;width:auto;height:2px;border-radius:2px 2px 0 0}
+ #app .sidebar nav button{gap:7px;padding:8px 10px;min-height:42px}
+ #app .sidebar .userbox{border-top:0;padding-top:0}
+
+
+
+
+
+
+
+
+ #app .member-grid,#app .tile-grid,#app .concert-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+ #app .toolbar{padding:8px}
+
+
+
+
+
+
+
+
+
+
+ #app .concert-hero{padding:16px}
+ #app .music-config #musicForm{grid-template-columns:1fr;gap:14px}
+ #app .music-config .performance-setting{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
+ #app .music-config #musicForm>.row{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app .tile,#app .panel,#app .club-social-link,#app .home-shortcut{transition:border-color 150ms ease,background-color 150ms ease,box-shadow 150ms ease}
+ #app button.primary:not(:disabled):active,#app .home-shortcut:not(:disabled):active{transform:scale(.985)!important;transition:transform 90ms ease}
+ dialog[open]{animation:alg-dialog-in 160ms cubic-bezier(.2,.75,.25,1)}
+ @keyframes alg-dialog-in{from{opacity:.85;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none!important}#app .home-shortcut{transition:none!important}}
+
+/* Visual review refinements: align content to the gallery and protect long names. */
+#app .sidebar .userbox{border-top:0;padding-top:3px}
+
+
+
+
+
+
+
+
+
+
+
+
+#app .member-identity{flex:1 1 104px;min-width:94px}
+#app .member-identity .profile-link{font-size:15px;word-break:normal;overflow-wrap:anywhere}
+#app .member-genres{max-width:44%;flex:0 1 44%}
+@container(max-width:345px){
+ #app .member-head:has(.member-genres){display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:8px;row-gap:7px}
+ #app .member-head:has(.member-genres) .member-identity{grid-column:2;grid-row:1;min-width:0}
+ #app .member-head:has(.member-genres) .member-genres{grid-column:2/-1;grid-row:2;max-width:100%;justify-content:flex-end}
+ #app .member-head:has(.member-genres) .member-edit{grid-column:3;grid-row:1}
+}
+@media(max-width:760px){
+
+
+
+
+}
+/* Loading turntable follows its own continuous motion policy below. */
+
+/* Partial rollback: home and booking page layouts restored from v16. Shared v17 navigation remains. */
+
+/* Match public social cards to the video height on side-by-side layouts. */
+@media(min-width:761px){
+ .club-social-grid.has-performance.public-guest{align-items:stretch}
+ .club-social-grid.has-performance.public-guest .club-social-links[data-link-count="2"]{align-self:stretch;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+ .club-social-grid.has-performance.public-guest .club-social-links[data-link-count="2"]>.club-social-link{align-self:stretch;height:auto;min-height:55px}
+}
+
+/* Home: notice occupies the former social column; links form a single footer row. */
+#app .club-page{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:14px;align-items:start}
+#app .club-page>.pagehead,#app .club-page>.album-archive{grid-column:1/-1;margin:0}
+#app .club-page>.club-notice-section,#app .club-page>#publicNotice{grid-column:1;min-width:0;margin:0;align-self:stretch}
+#app .club-page:not(:has(>.club-social .performance-card))>.club-notice-section,#app .club-page:not(:has(>.club-social .performance-card))>#publicNotice{grid-column:1/-1}
+#app .club-page>#publicNotice{display:flex;flex-direction:column}
+#app .club-page .club-notice-section{display:flex;flex-direction:column;flex:1;min-width:0;margin:0}
+#app .club-page .club-notice{position:relative;flex:1;box-sizing:border-box;min-width:0;margin:0;padding:clamp(16px,2vw,24px);min-height:100px}
+#app .club-page .club-notice:has(>.notice-edit-control){padding-right:44px}
+#app .club-page .notice-edit-control{position:absolute;right:9px;top:9px;margin:0;min-height:0}
+#app .club-page>.club-social,#app .club-page>.club-social>.club-social-grid{display:contents}
+#app .club-page .performance-card{grid-column:2;align-self:stretch;min-width:0;margin:0;padding:12px;gap:9px}
+#app .club-page .performance-card .performance-stage{min-height:0;max-height:none;aspect-ratio:16/9}
+#app .club-page .home-link-row{grid-column:1/-1;display:flex;align-items:stretch;gap:8px;min-width:0}
+#app .club-page .home-link-row .club-social-links{display:grid;flex:1;min-width:0;grid-template-columns:repeat(var(--link-count),minmax(0,1fr));grid-template-rows:none;grid-auto-rows:1fr;gap:9px;align-self:stretch}
+#app .club-page .home-link-row .club-social-link{border:1px solid var(--line);height:auto;min-height:62px;padding:11px 13px}
+#app .club-page .home-link-row .club-social-link span{min-width:0}
+#app .club-page .home-link-row .club-social-link small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .club-page .link-edit-control{align-self:center;margin:0;min-height:0}
+#app .club-page:has(#clubForm)>.club-notice-section{grid-column:1/-1}
+#app .club-page:has(#clubForm) .performance-card{grid-column:1/-1;max-width:700px;width:100%;justify-self:center}
+@media(max-width:1000px){
+ #app .club-page .home-link-row .club-social-links[data-link-count="4"],#app .club-page .home-link-row .club-social-links[data-link-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #app .club-page{grid-template-columns:minmax(0,1fr);gap:12px}
+ #app .club-page .performance-card{grid-column:1}
+ #app .club-page .club-notice{min-height:90px}
+ #app .club-page .home-link-row .club-social-links{gap:7px}
+ #app .club-page .home-link-row .club-social-link{padding:10px;min-height:58px;gap:8px}
+ #app .club-page .home-link-row .club-social-link>svg{width:18px;height:18px}
+ #app .club-page .home-link-row .club-social-link>svg.external-arrow{display:none}
+ #app .club-page .home-link-row .club-social-link b{font-size:12px}
+ #app .club-page .home-link-row .club-social-link small{font-size:10px}
+}
+
+/* Consistent regular-team actions and detail-form dimensions. */
+#app .regular-tile{gap:0;min-width:0}
+#app .regular-tile .tile-top{margin:0 0 9px}
+#app .regular-tile h3{margin:0 0 5px}
+#app .regular-tile .subline{margin:0 0 14px;line-height:1.45}
+#app .regular-tile .sectionLabel{margin:12px 0 7px;line-height:1.4}
+#app .regular-tile .people,#app .regular-tile .setlist{margin:0 0 9px;padding:7px 11px;border-radius:10px}
+#app .regular-tile .people .person{min-height:30px;padding:5px 0;column-gap:8px}
+#app .regular-tile .people .role-text,#app .regular-tile .people .person-name{font-size:12px;line-height:1.5}
+#app .regular-tile .setlist{min-height:38px;display:grid;align-content:start;gap:0}
+#app .regular-tile .setlist>.muted{padding:3px 0;line-height:1.5}
+#app .regular-tile .tile-footer{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:8px;padding-top:10px;margin-top:auto}
+#app .regular-tile .tile-footer .action-icon,#app .regular-tile .bk-fixed-button{height:36px!important;min-height:36px!important;max-height:36px!important}
+#app .regular-tile .tile-footer .action-icon{width:36px!important;min-width:36px!important;max-width:36px!important;flex:0 0 36px!important}
+#app .regular-tile .tile-footer .bk-fixed-button{margin:0 auto 0 0;width:auto;flex:1;order:-1;font-size:12px}
+#app .regular-tile>.bk-fixed-button{margin-top:8px;min-height:36px}
+#app .regular-editor{max-width:980px;margin-inline:auto}
+#app .regular-editor>h2{margin:0 0 6px}
+#app .reg-editor-sub{margin:0 0 15px}
+#app .regular-editor form{display:grid;gap:18px}
+#app .reg-edit-section{display:grid;gap:10px;min-width:0;border-top:1px solid var(--line);padding-top:16px}
+#app .reg-edit-section h3{margin:0;font-size:15px;line-height:1.4}
+#app .reg-edit-section label,#app .reg-edit-section p{margin:0}
+#app .reg-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#app .reg-edit-section .memberGrid{margin:0;gap:7px;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr))}
+#app .reg-edit-section .memberGrid .member{display:flex;gap:8px;padding:10px;min-height:53px;align-items:center!important;cursor:pointer}
+#app .reg-edit-section .memberGrid input{width:auto;flex:none;margin:0}
+#app .reg-leader-label{max-width:420px}
+#app .regular-editor .reg-song{display:grid;gap:10px;margin:0;padding:13px;border-radius:10px;min-width:0}
+#app .reg-song .fieldgrid{gap:10px}
+#app .regular-editor #regAddSong{justify-self:start;margin:0}
+#app .regular-editor .actions{margin:0;padding-top:14px}
+#app .editor .fieldgrid,#app .reg-song .fieldgrid{align-items:start}
+#app .editor .fieldgrid>label{min-width:0}
+#app .editor input:not([type=checkbox]):not([type=radio]),#app .editor select{min-height:42px;box-sizing:border-box}
+#app .editor label>input,#app .editor label>select,#app .editor label>textarea{width:100%;min-width:0}
+#app .editor .actions{align-items:center;gap:8px}
+#app .editor .actions>button:not(.action-icon){min-height:40px}
+#app .profile-card .row{gap:10px;align-items:center}
+#app .profile-card .row>div:nth-child(2){min-width:0;flex:1}
+#app .profile-card .row h2{font-size:20px;line-height:1.4;overflow-wrap:anywhere}
+#app .profile-card .profile-fields{margin-top:16px;gap:10px}
+#app .profile-card .profile-field{padding:13px;min-width:0}
+#app .member-tile .member-identity{min-width:0;flex:1 1 90px}
+@media(max-width:560px){#app .regular-editor .reg-song .fieldgrid{grid-template-columns:1fr}#app .regular-editor{padding:15px}#app .regular-editor form{gap:14px}#app .regular-tile .people,#app .regular-tile .setlist{padding:7px 9px}}
+
+/* Compact member header: instrument, identity and genres always occupy one row. */
+#app .member-tile .member-head:has(>.member-genres){
+ display:grid;grid-template-columns:40px minmax(58px,.85fr) minmax(0,1.4fr);
+ grid-template-rows:auto;gap:7px;align-items:center;min-height:44px
+}
+#app .member-tile .member-head:has(>.member-genres)>.instrument-avatar{grid-row:1;grid-column:1;align-self:center}
+#app .member-tile .member-head:has(>.member-genres)>.member-identity{grid-row:1;grid-column:2;align-self:center;min-width:0;max-width:100%}
+#app .member-tile .member-head:has(>.member-genres)>.member-genres{grid-row:1;grid-column:3;max-width:100%;min-width:0;align-self:center;align-content:center;justify-content:flex-end;gap:3px;margin:0}
+#app .member-tile .member-genres .profile-chip{font-size:10px;line-height:1.25;padding:2px 5px;max-width:100%;box-sizing:border-box}
+#app .member-tile .member-identity .profile-link{line-height:1.3;word-break:normal;overflow-wrap:anywhere}
+#app .member-tile .member-identity .muted{margin:2px 0 0;line-height:1.35}
+#app .club-page>.home-section-divider{grid-column:1/-1;height:1px;background:var(--line);margin:5px 0;min-width:0;opacity:.82;pointer-events:none}
+#app .bk-rules .club-disclosure-content{padding-top:12px}
+#app .bk-rules .bk-rule-grid{gap:12px;align-items:stretch}
+#app .bk-rules .bk-guide-card{margin:0;padding:16px;display:flex;flex-direction:column;gap:12px;border-radius:12px;min-width:0}
+#app .bk-rules .bk-guide-card h2{font-size:16px;line-height:1.4;margin:0;font-weight:700}
+#app .bk-limit-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#app .bk-limit-pair>div{display:grid;gap:5px;min-width:0;padding:11px 12px;border-radius:8px;background:var(--quiet-surface,var(--accent))}
+#app .bk-limit-pair span{font-size:11px;color:var(--muted)}
+#app .bk-limit-pair strong{font-size:17px;font-weight:700;color:var(--ink);line-height:1.4}
+#app .bk-rule-list{margin:0;padding:0;display:grid;gap:0}
+#app .bk-rule-item{display:grid;grid-template-columns:minmax(92px,.34fr) minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.55;align-items:baseline}
+#app .bk-rule-item:first-child{padding-top:0}
+#app .bk-rule-item:last-child{padding-bottom:0;border:0}
+#app .bk-rule-item dt{font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+#app .bk-rule-item dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:760px){#app .club-page>.home-section-divider{margin:3px 0}}
+@media(max-width:600px){
+ #app .bk-rules .bk-guide-card{padding:14px;gap:11px}
+ #app .bk-rule-item{grid-template-columns:minmax(88px,.36fr) minmax(0,1fr);gap:9px}
+ #app .bk-limit-pair strong{font-size:16px}
+}
+@container(max-width:230px){
+ #app .member-tile .member-head:has(>.member-genres){grid-template-columns:36px minmax(52px,.8fr) minmax(0,1.4fr);gap:5px}
+ #app .member-tile .member-head:has(>.member-genres)>.instrument-avatar{width:36px;height:36px}
+ #app .member-tile .member-genres .profile-chip{padding:1px 4px}
+}
+
+/* Profile genre selector and consistent home heading typography. */
+#app .club-page .club-notice .notice-title,#app .club-page .performance-head h3{font-size:17px;font-weight:700;line-height:1.4;letter-spacing:-.02em}
+#app .profile-genre-editor{border:0;padding:0;margin:0;min-width:0;display:grid;gap:10px}
+#app .profile-genre-editor legend{font-size:inherit;font-weight:600;padding:0;margin-bottom:6px}
+#app .genre-picker-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#app .genre-picker-head .profile-hint{margin:0}
+#app #genreCount{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#app .genre-options{display:flex;flex-wrap:wrap;gap:7px}
+#app .genre-option{display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:6px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:7px;font-size:12px;line-height:1.4;font-weight:500;white-space:normal;overflow-wrap:anywhere}
+#app .genre-option[aria-pressed=true]{background:var(--accent);color:var(--brand);border-color:var(--brand);font-weight:700}
+#app .genre-option:disabled{opacity:.42;cursor:not-allowed}
+#app .genre-custom-row{display:flex;align-items:center;gap:8px;max-width:480px}
+#app .genre-custom-row input{flex:1;min-width:0}
+#app .genre-custom-row button{white-space:nowrap;min-height:42px}
+html[data-theme=dark] #app .genre-option[aria-pressed=true]{background:#263a48;color:#d4e9f6;border-color:#85b5d0}
+@media(max-width:760px){#app .genre-option{min-height:36px;padding:6px 10px}#app .genre-options{gap:6px}}
+
+/* Required semester preferences and administrator-controlled publication. */
+#app .assignment-editor{border:0;border-top:1px solid var(--line);padding:18px 0 0;margin:8px 0 0;min-width:0;display:grid;gap:14px}
+#app .assignment-editor legend{font-weight:700;font-size:16px;padding:0 10px 0 0}
+#app .assignment-semester{font-size:11px;color:var(--muted);font-weight:500;margin-left:6px}
+#app .assignment-guidance{background:var(--quiet-surface,var(--accent));border-left:3px solid var(--brand);border-radius:7px;padding:12px 14px;display:grid;gap:6px;font-size:12px;line-height:1.65}
+#app .assignment-guidance p{margin:0}
+#app .assignment-guidance p:first-child{font-weight:650;color:var(--ink)}
+#app .assignment-guidance p+p{color:var(--muted)}
+#app .assignment-editor .profile-hint{margin:4px 0 0;font-size:12px;line-height:1.65}
+#app .assignment-hint{margin:0;font-size:12px;color:var(--brand)}
+#app .assignment-editor textarea{min-height:92px}
+#app .assignment-editor select{max-width:300px}
+#app .assignment-own{margin:14px 0;padding:16px}
+#app .assignment-own h2{font-size:16px;margin:0}
+#app .assignment-own>p{font-size:12px;margin:8px 0}
+#app .assignment-own-fields{margin:0;display:grid;gap:8px}
+#app .assignment-own-fields>div{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:10px;font-size:13px;line-height:1.6}
+#app .assignment-own-fields dt{color:var(--muted)}
+#app .assignment-own-fields dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#app .assignment-table-panel{padding:16px;margin:0 0 18px;width:100%;min-width:0;box-sizing:border-box}
+#app .assignment-table-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+#app .assignment-table-head h2{font-size:17px;margin:0 0 5px}
+#app .assignment-table-head p{font-size:12px;margin:0}
+#app .assignment-table-head button{min-height:34px;font-size:12px}
+#app .assignment-table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:9px}
+#app .assignment-table{width:100%;min-width:780px;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.55;text-align:left}
+#app .assignment-table th,#app .assignment-table td{padding:10px 11px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#app .assignment-table thead th{background:var(--quiet-surface,var(--accent));font-weight:700;color:var(--ink)}
+#app .assignment-table thead th:nth-child(1){width:13%}
+#app .assignment-table thead th:nth-child(2){width:9%}
+#app .assignment-table thead th:nth-child(3){width:40%}
+#app .assignment-table thead th:nth-child(4){width:25%}
+#app .assignment-table thead th:nth-child(5){width:13%}
+#app .assignment-table tbody tr:last-child>*{border-bottom:0}
+#app .assignment-table tbody th{font-weight:600}
+#app .assignment-pref-line{display:grid;grid-template-columns:55px minmax(0,1fr);gap:6px;margin:0 0 5px}
+#app .assignment-pref-line:last-child{margin:0}
+#app .assignment-pref-line>span,#app .assignment-unanswered{color:var(--muted);font-size:11px}
+#app .assignment-free-text{white-space:pre-wrap}
+#app .assignment-unanswered{display:block;margin-top:4px}
+@media(max-width:760px){#app .assignment-table-panel{padding:12px}#app .assignment-table-head{gap:8px}#app .assignment-table{min-width:740px}}
+
+/* Profile, grouped survey and settings — final layout. */
+#app .profile-editor{padding:clamp(20px,3vw,32px)}
+#app .profile-editor>h2{margin:0 0 6px;font-size:22px}
+#app .profile-editor>p.muted{margin:0 0 26px;line-height:1.65}
+#app #profileForm{display:grid;gap:28px}
+#app .profile-public-section,#app .assignment-editor{min-width:0;margin:0;padding:0;border:0}
+#app .profile-public-section>h3,#app .assignment-editor legend{margin:0;padding:0;font-size:17px;font-weight:700;line-height:1.45;color:var(--ink)}
+#app .profile-section-note{font-size:12px;color:var(--muted);line-height:1.65;margin:6px 0 18px;font-weight:400}
+#app .profile-public-fields{display:grid;gap:24px;min-width:0}
+#app .profile-public-fields>label,#app .assignment-editor>label{display:grid;gap:8px;min-width:0;margin:0;font-weight:600;line-height:1.5}
+#app .profile-public-fields>fieldset{margin:0;padding:0;min-width:0}
+#app .profile-public-fields>fieldset>legend{margin:0 0 8px;padding:0;font-size:14px;font-weight:600}
+#app .profile-public-fields textarea{min-height:76px;margin:0}
+#app .profile-public-fields #pfinstruments{min-height:58px}
+#app .profile-public-fields .profile-hint{margin:0;line-height:1.55}
+#app .profile-public-fields .profile-song-head{margin:0 0 7px}
+#app .profile-public-fields .profile-add-song{margin:10px 0 8px}
+#app .assignment-editor{padding-top:18px;border-top:1px solid var(--line);display:grid;gap:20px}
+#app .assignment-editor legend{padding:0 10px 0 0}
+#app .assignment-editor .profile-section-note{margin:0}
+#app .assignment-editor textarea{min-height:88px;margin:0}
+#app .assignment-editor select{margin:0;max-width:300px}
+#app #profileForm>.actions{margin:0;padding-top:18px}
+#app .profile-card .profile-field-artists{grid-column:1/-1}
+#app .profile-card .profile-field-artists .profile-value{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;max-height:none;-webkit-line-clamp:unset;display:block}
+#app .profile-card .profile-fields{gap:12px}
+#app .profile-card .profile-field{padding:15px}
+#app .assignment-table-panel{padding:clamp(14px,2vw,24px)}
+#app .assignment-table-head{margin-bottom:14px}
+#app .assignment-table-head h2{font-size:19px;margin:0 0 5px}
+#app .assignment-overview{display:grid;grid-template-columns:auto minmax(80px,220px);align-items:center;gap:16px;padding:0 0 15px}
+#app .assignment-progress-copy{display:flex;align-items:baseline;gap:8px;font-size:12px;color:var(--muted)}
+#app .assignment-progress-copy strong{font-size:20px;line-height:1;color:var(--ink)}
+#app .assignment-progress-copy strong span{font-size:14px;color:var(--muted);font-weight:500}
+#app .assignment-overview progress{width:100%;height:7px;accent-color:var(--brand)}
+#app .assignment-filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:14px 0 12px}
+#app .assignment-filters label{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+#app .assignment-filters select{min-width:128px;min-height:36px}
+#app .assignment-filters>span{margin-left:auto;align-self:center}
+#app .assignment-table-scroll{max-height:72vh;overflow:auto}
+#app .assignment-table{min-width:790px;font-size:12px;line-height:1.6}
+#app .assignment-table thead{position:sticky;top:0;z-index:2}
+#app .assignment-table thead th{background:var(--alg-bg-f5f5f7,#f5f5f7);padding:12px}
+#app .assignment-table thead th:nth-child(1){width:15%}
+#app .assignment-table thead th:nth-child(2){width:17%}
+#app .assignment-table thead th:nth-child(3){width:32%}
+#app .assignment-table thead th:nth-child(4){width:24%}
+#app .assignment-table thead th:nth-child(5){width:12%}
+#app .assignment-table tbody tr[data-assignment-row]>*{padding:9px 12px;border-bottom:1px solid var(--line)}
+#app .assignment-table tbody tr[data-assignment-row]:hover{background:var(--quiet-surface)}
+#app .assignment-table .assignment-session-heading>th{background:var(--brand-soft,var(--accent));color:var(--brand);padding:8px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#app .assignment-session-title{display:flex;align-items:center;gap:12px}
+#app .assignment-session-title strong{font-size:13px}
+#app .assignment-session-title span{font-weight:400;font-size:11px;color:var(--muted)}
+#app .assignment-person{font-weight:650;line-height:1.4}
+#app .assignment-status{display:inline-block;font-size:10px;font-weight:500;color:var(--muted);margin-top:4px}
+#app .assignment-status.is-answered{color:var(--brand)}
+#app .assignment-empty{color:var(--muted)}
+#app .assignment-genre-list{display:flex;gap:4px;flex-wrap:wrap}
+#app .assignment-genre-list .profile-chip{font-size:11px;padding:2px 6px}
+#app .assignment-music-item+.assignment-music-item{margin-top:8px}
+#app .assignment-music-label{font-size:10px;color:var(--muted);display:block;margin-bottom:2px}
+#app .assignment-text,#app .assignment-songs{white-space:pre-wrap;overflow-wrap:anywhere}
+#app .assignment-count-value{font-weight:650}
+#app .assignment-no-results{text-align:center;color:var(--muted);padding:20px;margin:0}
+#app .assignment-table [hidden],#app .assignment-no-results[hidden]{display:none!important}
+#app .admin-settings-grid>.panel .row button{min-height:38px;padding:8px 13px;font-size:13px;font-weight:650;border-radius:9px}
+#app .admin-settings-grid .operation-action{background:var(--brand-soft,var(--accent));color:var(--brand);border:1px solid transparent}
+#app .admin-settings-grid .operation-action:hover{border-color:var(--brand)}
+#app .admin-settings-grid #recruit.primary{background:var(--brand);color:#fff}
+#app .admin-settings-grid #recruit.danger{background:var(--alg-bg-fbeaea,#fbeaea);color:var(--red);border:1px solid transparent}
+#app .music-config #musicForm{align-items:stretch;column-gap:24px;row-gap:18px}
+#app .music-config .music-playlist-settings,#app .music-config .performance-setting{align-content:start;gap:12px}
+#app .music-config .performance-setting{align-self:stretch;padding-left:24px;border-left:1px solid var(--line);border-top:0;margin:0;min-height:100%}
+#app .music-config label{display:grid;gap:8px;margin:0}
+#app .music-config h3{margin:0 0 6px}
+@media(max-width:760px){#app .music-config .performance-setting{border-left:0;border-top:1px solid var(--line);padding:16px 0 0;min-height:0}#app .assignment-overview{grid-template-columns:1fr}#app .assignment-filters>span{margin-left:0}#app .profile-public-fields{gap:20px}}
+@media(prefers-reduced-motion:no-preference){#app .genre-options button,#app .assignment-filters select,#app .profile-add-song{transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease,transform 180ms ease}#app .genre-options button:active{transform:scale(.96)}#app .assignment-table tr[data-assignment-row]{transition:background-color 180ms ease}}
+
+
+/* Booking time controls: compact and consistent 12-hour selection. */
+.bk-dialog .bk-clock-pair{display:grid;grid-template-columns:1fr;gap:14px}
+.bk-dialog .bk-clock-field{display:grid;gap:7px;min-width:0}
+.bk-dialog .bk-clock-title{font-weight:650;font-size:13px}
+.bk-dialog .bk-clock{display:grid;grid-template-columns:minmax(68px,1.25fr) minmax(54px,1fr) auto minmax(54px,1fr) auto;gap:6px;align-items:center}
+.bk-dialog .bk-clock select{width:100%;min-width:0;margin:0;min-height:40px;padding:8px 8px;font-variant-numeric:tabular-nums}
+.bk-dialog .bk-clock-unit{color:var(--muted);font-size:12px;white-space:nowrap}
+.bk-dialog .bk-midnight-note{font-size:11px;color:var(--muted)}
+.bk-dialog .bk-detail-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bk-dialog .bk-detail-actions>button{width:100%;min-height:42px;padding:9px 12px;white-space:normal;font-size:13px;font-weight:650;border-radius:9px}
+.bk-dialog .bk-detail-actions>.bk-edit-text{background:var(--brand-soft,var(--accent));color:var(--brand);border:1px solid transparent}
+@media(max-width:360px){.bk-dialog .bk-clock{gap:4px;grid-template-columns:minmax(60px,1.1fr) minmax(42px,1fr) auto minmax(42px,1fr) auto}.bk-dialog .bk-clock select{padding:6px 4px}}
+
+
+/* Motion rollback: v16 (91c1240), preserving current layout and data logic. */
+:root{--motion-fast:190ms;--motion-normal:420ms;--motion-ease:cubic-bezier(.22,.75,.2,1);}
+/* Loading disc has its own clock, independent of layout and preference overrides. */
+#bootScreen .turntable-loader .boot-record,#busy .turntable-loader .boot-record,#app .turntable-loader .boot-record,.turntable-loader .boot-record{
+ animation:algVinylContinuous 6s linear infinite!important;animation-play-state:running!important;animation-iteration-count:infinite!important;transform-origin:50% 50%;will-change:transform;
+}
+.turntable-loader .record-arm{transform-box:view-box;transform-origin:84.1667% 12.5%;}
+@media(prefers-reduced-motion:no-preference){
+ .sidebar nav button{transition:background-color 200ms ease,color 200ms ease,transform 160ms cubic-bezier(.22,1,.36,1)!important;scale:1!important;}
+ .sidebar nav button .nav-symbol{transition:transform 220ms cubic-bezier(.22,1,.36,1);}
+ .sidebar nav button.selected .nav-symbol{transform:scale(1.05);}
+ .sidebar nav button:not(:disabled):active{transform:scale(.97)!important;scale:1!important;}
+ #app button:not(.album-arrow):not(.album-dots button):not(.profile-link):not(.back),.bk-dialog button,.site-dialog button,.club-social-link,.club-link{transition:background-color 190ms ease,color 190ms ease,border-color 190ms ease,box-shadow 190ms ease,transform 190ms var(--motion-ease),scale 190ms var(--motion-ease)}
+ #app button:not(:disabled):active:not(.album-arrow):not(.album-dots button):not(.profile-link):not(.back),.bk-dialog button:not(:disabled):active,.site-dialog button:not(:disabled):active{scale:.95;transform:none}
+ #app .sidebar nav button:not(:disabled):active{transform:scale(.97)!important;scale:1!important}
+ #app button.primary:not(:disabled):active{transform:scale(.95)!important;scale:1}
+ .site-dialog[open],.bk-dialog[open],.bk-admin-dialog[open]{animation:algDialogIn 320ms var(--motion-ease)!important}
+ .site-dialog[open]::backdrop,.bk-dialog[open]::backdrop,.bk-admin-dialog[open]::backdrop{animation:algBackdrop34 280ms ease-out!important}
+ .club-disclosure[open] .club-disclosure-content,.af-settings[open]>form{animation:algReveal 240ms var(--motion-ease)!important}
+ .name-preview-pop:not([hidden]){animation:algReveal 220ms var(--motion-ease)}
+}
+@media(prefers-reduced-motion:reduce){
+ #bootScreen .turntable-loader .boot-record,#busy .turntable-loader .boot-record,#app .turntable-loader .boot-record,.turntable-loader .boot-record{animation:algVinylContinuous 12s linear infinite!important;animation-iteration-count:infinite!important;animation-play-state:running!important}
+}
+#siteRefresh.is-refreshing svg{animation:siteRefreshSpin .85s linear infinite!important;animation-iteration-count:infinite!important}
+
+
+/* Team preference management: full-width operations card, independent disclosures. */
+#app .admin-settings-grid>.assignment-admin-panel{grid-column:1/-1;width:100%;min-width:0;margin:0}
+#app .assignment-table-head .assignment-head-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+#app .assignment-table-head .assignment-head-actions button{min-height:36px;padding:8px 12px;white-space:normal}
+#app .assignment-table-panel #assignmentTableBody[hidden],#app .assignment-table-panel #assignmentSettingsPanel[hidden]{display:none!important}
+#app .assignment-table-panel #assignmentSettingsPanel{margin:0 0 16px;padding:16px}
+#app .assignment-table-panel #assignmentSettingsPanel h3{font-size:15px;margin:0 0 12px}
+#app .assignment-table-panel #assignmentSettingsPanel form{margin:0}
+#app .assignment-table-panel #assignmentTableBody{min-width:0}
+#app #ctSettings{white-space:normal;min-width:0}
+#app .admin-settings-grid{align-items:stretch}
+#app .admin-settings-grid>.panel:not(.assignment-admin-panel){display:grid;grid-template-rows:auto auto minmax(40px,auto) 1fr;align-content:start;align-items:start}
+#app .admin-settings-grid>.panel:not(.assignment-admin-panel)>.row{min-height:40px;align-items:center;align-self:start}
+#app .admin-settings-grid>.panel:not(.assignment-admin-panel)>.description{align-self:start;margin:12px 0 0}
+#app .admin-settings-grid>.panel:not(.assignment-admin-panel)>h2{min-height:1.45em}
+#app .concert-meta{align-items:stretch;grid-auto-rows:1fr}
+#app .concert-meta>div{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:72px;box-sizing:border-box}
+#app .concert-meta>div>span,#app .concert-meta>div>strong{margin:0;line-height:1.5}
+#app .profile-card .profile-fields{align-items:stretch}
+#app .music-config .music-playlist-settings,#app .music-config .performance-setting{align-self:stretch;align-content:start}
+#app .music-config .music-playlist-settings input,#app .music-config .performance-setting input{min-height:42px;box-sizing:border-box}
+@media(max-width:760px){#app .assignment-table-head .assignment-head-actions{justify-content:flex-start;width:100%}#app .assignment-table-head .assignment-head-actions button{flex:0 1 auto}}
+
+
+/* Home notice: one consistent inset, clear deadline hierarchy and readable paragraphs. */
+#app .club-page .club-notice,#app .club-page .club-notice:has(>.notice-edit-control){
+ padding:clamp(16px,2vw,24px);min-width:0;
+}
+#app .club-page .club-notice .notice-title{
+ margin:0 0 8px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;
+}
+#app .club-page .club-notice:has(>.notice-edit-control) .notice-title{padding-right:34px}
+#app .club-page .club-notice>.notice-edit-control{top:clamp(12px,1.5vw,20px);right:clamp(12px,1.5vw,20px)}
+#app .club-page .club-notice .club-date{
+ display:inline-flex;align-items:center;max-width:100%;box-sizing:border-box;
+ margin:0;padding:5px 10px;border:1px solid var(--brand);border-radius:6px;
+ background:var(--brand-soft,var(--accent));color:var(--brand)!important;
+ font-size:13px;font-weight:750;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;
+}
+#app .club-page .club-notice .club-body.notice-markdown{
+ margin:14px 0 0;max-width:none;font-size:14px;line-height:1.65;
+ word-break:keep-all;overflow-wrap:anywhere;
+}
+#app .club-page .club-notice .notice-markdown p{margin:0 0 10px}
+#app .club-page .club-notice .notice-markdown p:last-child{margin-bottom:0}
+#app .club-page .club-notice .notice-markdown>ul,#app .club-page .club-notice .notice-markdown>ol{margin:0 0 10px}
+#app .club-page .club-notice .notice-markdown>:first-child{margin-top:0}
+#app .club-page .club-notice .notice-markdown>:last-child{margin-bottom:0}
+#app .club-page .club-notice .notice-markdown a{font-weight:600}
+@media(max-width:760px){
+ #app .club-page .club-notice,#app .club-page .club-notice:has(>.notice-edit-control){padding:16px}
+ #app .club-page .club-notice .club-body.notice-markdown{margin-top:12px;line-height:1.65}
+}
+
+
+/* Keep names visible when navigating the team preference table horizontally. */
+#app .assignment-table-scroll{position:relative;overflow:auto;isolation:isolate;overscroll-behavior-x:contain}
+#app .assignment-table{border-collapse:separate;border-spacing:0}
+#app .assignment-table thead{position:static;z-index:auto}
+#app .assignment-table thead th{position:sticky;top:0;z-index:3}
+#app .assignment-table thead th:first-child,#app .assignment-table tbody tr[data-assignment-row]>th[scope="row"]{
+ position:sticky;left:0;background:var(--alg-bg-fff,#fff);
+ border-right:1px solid var(--line);box-shadow:3px 0 5px -4px rgba(0,0,0,.35);
+}
+#app .assignment-table thead th:first-child{top:0;z-index:5;background:var(--alg-bg-f5f5f7,#f5f5f7)}
+#app .assignment-table tbody tr[data-assignment-row]>th[scope="row"]{z-index:2}
+#app .assignment-table tbody tr[data-assignment-row]:hover>th[scope="row"]{background:var(--alg-bg-f5f5f7,#f5f5f7)}
+#app .assignment-table .assignment-session-heading>th{position:relative}
+#app .assignment-table .assignment-session-title{position:sticky;left:12px;width:max-content;max-width:100%}
+
+
+/* Keep scrolling inside the preference table, including iOS overscroll. */
+#app .assignment-table-panel,#app .assignment-table-panel #assignmentTableBody{min-width:0;max-width:100%;box-sizing:border-box}
+#app .assignment-table-scroll{width:100%;max-width:100%;min-width:0;overflow:auto;overscroll-behavior:none;overscroll-behavior-x:none;overscroll-behavior-y:none;contain:paint;touch-action:pan-x pan-y;box-sizing:border-box}
+
+/* Responsive calendar, theme-safe select indicators, and streamlined music profile. */
+:root{--alg-select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23526e7d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-theme=dark]{--alg-select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23c0d0da' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html select:not([multiple]):not([size]):not(.album-year-control select){appearance:none;-webkit-appearance:none;background-image:var(--alg-select-arrow)!important;background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:16px 16px!important;padding-right:30px!important}
+html .album-year-control select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4 3 3 3-3' stroke='white' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 9px center!important}
+.bk-dialog .bk-clock select{padding-left:6px!important;padding-right:19px!important;background-position:right 3px center!important;background-size:12px 12px!important}
+#app #bkCalendar,#app .bk-month-calendar{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#app .bk-month-calendar{overflow:hidden;container-type:inline-size}
+#app .bk-month-grid{width:100%;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr))}
+#app .bk-month-day,#app .bk-weekdays>div{min-width:0}
+#app .bk-month-day .bk-events{min-width:0}
+#app .bk-month-day .bk-month-event{max-width:100%;min-width:0}
+@container(max-width:820px){
+ #app .bk-month-day{min-height:104px;padding:0 3px 5px}
+ #app .bk-month-day .bk-month-event{display:grid!important;grid-template-columns:5px minmax(0,1fr);gap:1px 4px!important;padding:3px 2px!important;font-size:11px!important;line-height:1.25}
+ #app .bk-month-day .bk-month-event i{width:5px;height:5px;grid-column:1;grid-row:1}
+ #app .bk-month-day .bk-event-time{grid-column:2;grid-row:1;min-width:0;overflow:hidden;text-overflow:clip}
+ #app .bk-month-day .bk-event-name{grid-column:2;grid-row:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #app .bk-month-day .bk-event-count{display:none}
+ #app .bk-month-day .bk-more{max-width:100%;font-size:10px;white-space:normal;overflow-wrap:anywhere;padding:3px 0}
+}
+@container(max-width:440px){
+ #app .bk-month-day{min-height:85px;padding:0 1px 4px}
+ #app .bk-weekdays>div{font-size:10px;padding:9px 0 7px}
+ #app .bk-month-day .bk-date{width:24px;height:24px;min-width:24px;font-size:11px}
+ #app .bk-month-day .bk-month-event{grid-template-columns:3px minmax(0,1fr);gap:1px 2px!important;padding:3px 1px!important;font-size:10px!important}
+ #app .bk-month-day .bk-month-event i{width:3px;height:3px}
+ #app .bk-month-day .bk-event-time{letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+}
+#app .profile-editor>h2{margin:0 0 26px}
+#app #profileForm{display:grid;gap:32px}
+#app .profile-public-section>h3{margin:0 0 20px}
+#app .profile-public-fields{gap:26px}
+#app .profile-public-fields>label,#app .assignment-editor>label{gap:9px;margin:0}
+#app .profile-public-fields>label>textarea,#app .assignment-editor>label>textarea{margin:0}
+#app .profile-public-fields .profile-genre-editor{position:relative;gap:10px}
+#app .profile-public-fields .profile-genre-editor legend{padding-right:58px}
+#app .profile-public-fields .genre-picker-head{position:absolute;top:-27px;right:0;justify-content:flex-end;margin:0}
+#app .profile-public-fields .profile-songs-editor{display:grid;gap:9px}
+#app .profile-public-fields .profile-song-head{margin:0}
+#app .profile-public-fields .profile-add-song{margin:0;justify-self:start}
+#app .profile-public-fields .form-error[hidden]{display:none!important}
+#app .assignment-editor{gap:24px;padding-top:20px;margin:0}
+#app .assignment-editor legend{line-height:1.5}
+@media(max-width:760px){#app #profileForm{gap:28px}#app .profile-public-fields{gap:22px}#app .profile-editor>h2{margin-bottom:22px}}
+
+
+/* Notice visibility editor. */
+#app .club-notice .notice-visibility-field{display:grid;gap:7px;margin:0 0 16px}
+#app .club-notice .notice-visibility-field select{width:100%;max-width:280px;margin:0}
+#app .club-notice .notice-visibility-label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin:0 34px 8px 0;line-height:1.4}
+
+/* Loading choreography: the disc spins from a random phase before the tonearm moves. */
+@keyframes algCueArm{0%{transform:rotate(-30deg)}100%{transform:rotate(0deg)}}
+.turntable-loader .record-arm{transform-box:view-box;transform-origin:84.1667% 12.5%;animation:algCueArm 1100ms cubic-bezier(.42,0,.28,1) 180ms both}
+#bootScreen .turntable-loader .record-arm{animation-duration:540ms;animation-delay:80ms}
+#bootScreen .turntable-loader .boot-record,#busy .turntable-loader .boot-record,#app .turntable-loader .boot-record,.turntable-loader .boot-record{animation-delay:var(--alg-spin-phase,0ms)!important;animation-fill-mode:both!important}
+@media(prefers-reduced-motion:reduce){.turntable-loader .record-arm{animation-delay:80ms;animation-duration:250ms}#bootScreen .turntable-loader .record-arm{animation-duration:370ms;animation-delay:55ms}}
+#app .club-notice .notice-members-only{margin:0;color:var(--muted);font-weight:600;line-height:1.6;word-break:keep-all}
+
+/* Match the home notice heading to the adjacent performance video heading. */
+#app .club-page .club-notice{padding:12px;display:flex;flex-direction:column;gap:0}
+#app .club-page .club-notice>.notice-card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;min-height:24px;gap:8px;margin:0;padding:0 0 12px;border-bottom:1px solid var(--line)}
+#app .club-page .notice-card-head h3{margin:0;font-size:17px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+#app .club-page .notice-card-head>.notice-edit-control{position:static;margin:0;padding:0;display:flex;align-items:center;flex:none}
+#app .club-page .club-notice>.notice-card-content{min-width:0;padding:14px 4px 4px}
+#app .club-page .notice-card-content>form{margin-top:0}
+#app .club-page .notice-card-content>.notice-title{font-size:16px;line-height:1.45;margin-top:0;padding-right:0}
+#app .club-page .notice-card-content>.notice-visibility-label{margin-right:0}
+#app .club-page .notice-card-content>.notice-members-only,#app .club-page .notice-card-content>.notice-empty{margin:0;font-size:14px;line-height:1.65}
+
+/* Scroll the notice independently within the height of the adjacent video and links. */
+#app .club-page:not(:has(#clubForm)) .club-notice>.notice-card-head{flex:none}
+#app .club-page:not(:has(#clubForm)) .club-notice>.notice-card-content{min-height:0;max-height:min(55vh,420px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+@media(min-width:761px){
+ #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm))> :is(.club-notice-section,#publicNotice){contain:size;min-height:0}
+ #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .club-notice-section{min-height:0}
+ #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .club-notice{flex:1 1 0%;min-height:0}
+ #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .club-notice>.notice-card-content{flex:1 1 auto;max-height:none}
+
+ /* With links present, the notice spans both right-hand rows. The video and links size those rows naturally. */
+ #app .club-page:has(>.club-social .performance-card):has(>.club-social .home-link-row):not(:has(#clubForm))> :is(.club-notice-section,#publicNotice){grid-row:span 2}
+ #app .club-page:has(>.club-social .performance-card):has(>.club-social .home-link-row):not(:has(#clubForm)) .performance-card{align-self:start}
+ #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .home-link-row{grid-column:2;align-self:start}
+ #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .home-link-row .club-social-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .club-page:has(>.club-social .performance-card):not(:has(#clubForm)) .home-link-row .club-social-links[data-link-count="1"]{grid-template-columns:minmax(0,1fr)}
+
+}
+
+
+/* Unified top-level page typography across home, booking and member/admin tabs. */
+#app>.workspace .pagehead,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead{
+ align-items:flex-start;gap:12px;margin:0 0 18px;
+}
+#app>.workspace .pagehead h1,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead h1{
+ font-size:34px;font-weight:740;line-height:1.2;letter-spacing:-.035em;margin:0;
+}
+#app>.workspace .pagehead p,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead p{
+ font-size:13px;line-height:1.6;margin:7px 0 0;color:var(--muted);
+}
+#app>.workspace .pagehead p:empty{display:none}
+#app>.workspace .club-page>.pagehead{margin:0 0 4px}
+#app>.workspace .pagehead .page-actions,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead .page-actions{align-items:center;gap:8px}
+@media(max-width:900px){
+ #app>.workspace .pagehead h1,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead h1{font-size:29px}
+ #app>.workspace .pagehead,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead{gap:10px;margin-bottom:16px}
+ #app>.workspace .club-page>.pagehead{margin-bottom:4px}
+ #app>.workspace .pagehead p,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead p{font-size:12px}
+}
+
+
+/* Consistent account avatars, session selection and top-level navigation layout. */
+#app .sidebar .userbox .instrument-avatar,#app .member-session-picker .instrument-avatar{width:35px;height:35px;display:grid;place-items:center;flex:none;background:var(--instrument-bg,var(--alg-bg-e9edf0,#e9edf0));color:var(--instrument-ink,var(--alg-fg-637985,#637985));border:0;border-radius:10px}
+#app .sidebar .userbox .instrument-avatar svg,#app .member-session-picker .instrument-avatar svg{width:25px;height:25px}
+.instrument-avatar.admin-role{--instrument-bg:#e1e9f2;--instrument-ink:#405e83}
+html[data-theme=dark] .instrument-avatar.admin-role{--instrument-bg:#293649;--instrument-ink:#a5c4ed}
+#app .member-session-picker{display:flex;gap:10px;align-items:center;margin-top:7px}
+#app .member-session-picker select{flex:1;width:100%;min-width:0;margin:0}
+#app .member-session-picker .instrument-avatar{width:42px;height:42px}
+#app>.workspace,#app>.workspace:not([data-view=club]):not([data-view=booking]){padding-top:20px;padding-inline:var(--layout-space);padding-bottom:64px}
+#app>.workspace .pagehead,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 18px}
+#app>.workspace .club-page>.pagehead{margin:0 0 4px}
+#app>.workspace .pagehead>div:first-child{flex:1 1 auto;min-width:0}
+#app>.workspace .pagehead>.row,#app>.workspace .pagehead>.page-actions,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead .page-actions{display:flex;flex:0 1 auto;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:0}
+#app>.workspace .pagehead>.row:empty{display:none}
+#app>.workspace .pagehead>.row>button,#app>.workspace .pagehead>.row>select,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead .page-actions>button.primary{min-height:40px;height:40px;padding-block:8px}
+#app>.workspace .pagehead>.row>select{min-width:92px}
+#app>.workspace #content>.toolbar,#app>.workspace #content>.bk-toolbar{gap:8px;margin-top:0;margin-bottom:16px}
+@media(max-width:900px){
+ #app>.workspace,#app>.workspace:not([data-view=club]):not([data-view=booking]){padding:14px 15px 40px}
+ #app>.workspace .pagehead,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead{gap:10px;margin-bottom:16px;flex-wrap:wrap}
+ #app>.workspace .club-page>.pagehead{margin-bottom:4px}
+ #app>.workspace .pagehead>.row,#app>.workspace .pagehead>.page-actions,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead .page-actions{justify-content:flex-start}
+ #app .sidebar .userbox .instrument-avatar{width:28px;height:28px}
+ #app .sidebar .userbox .instrument-avatar svg{width:20px;height:20px}
+}
+
+
+/* Reserve scrollbar space before data renders; keep the LP centered during the handoff. */
+html{scrollbar-gutter:stable}
+body.music-open #app{scrollbar-gutter:stable}
+@supports not (scrollbar-gutter:stable){html{overflow-y:scroll}body.music-open #app{overflow-y:scroll}}
+#bootScreen{inset:0;overflow:hidden}
+
+
+/* Inline team details in My Activity, two project columns on larger screens. */
+#app #content .my-regular-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+#app #content .my-project-grid{grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
+#app #content .my-project-grid .my-project-description{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);margin:10px 0;line-height:1.65;font-size:13px}
+#app #content .my-regular-grid .setlist{margin-bottom:0}
+#app #content .my-project-grid .mini-track:last-child{padding-bottom:0}
+@media(max-width:760px){#app #content .my-project-grid{grid-template-columns:minmax(0,1fr)}}
+
+#app .sidebar .brand[role=button]{cursor:pointer;border-radius:10px}
+#app .sidebar .brand[role=button]:focus-visible{outline:2px solid var(--focus,var(--brand));outline-offset:3px}
+
+
+#app .album-message.is-loading .album-loading-bar::after{left:0;top:0;animation:guestPhotoProgress 1.6s ease-in-out infinite!important;animation-play-state:running!important;animation-iteration-count:infinite!important;will-change:transform}
+@media(prefers-reduced-motion:reduce){#app .album-message.is-loading .album-loading-bar::after{animation-duration:2.8s!important}}
+
+
+/* Shared compact summary and search row for member/project collections. */
+#app #content>.collection-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;padding:10px 14px;margin:0 0 8px;min-width:0}
+#app #content .collection-summary{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:center;gap:8px 18px;min-width:0}
+#app #content .collection-summary>span{white-space:nowrap}
+#app #content .collection-toolbar>.collection-controls{display:flex;flex:0 1 auto;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%;margin:0 0 0 auto;padding:0;border:0;background:transparent;border-radius:0;box-shadow:none}
+#app #content .collection-controls input{flex:0 1 260px;width:260px;min-width:150px;max-width:100%;margin:0;min-height:38px}
+#app #content .collection-controls select{flex:0 1 auto;width:auto;min-width:104px;max-width:175px;margin:0;min-height:38px}
+#app #content .collection-controls #filter{max-width:180px}
+#app #content .collection-controls :is(#instrument,#memberSort,#profileFilter){min-width:105px}
+@media(max-width:760px){
+ #app #content>.collection-toolbar{padding:10px;gap:10px}
+ #app #content .collection-toolbar>.collection-controls{flex:1 1 100%;justify-content:flex-start;margin-left:0}
+ #app #content .collection-controls input{flex:1 1 100%;width:100%;min-width:0}
+ #app #content .collection-controls select,#app #content .collection-controls :is(#filter,#instrument,#memberSort,#profileFilter){flex:1 1 0;max-width:100%;min-width:0;width:0}
+}
+
+
+/* Notice title and schedule form a distinct, compact heading card. */
+#app .club-page .club-notice>.notice-card-content{padding:12px 2px 4px}
+#app .club-page .club-notice .notice-summary-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--quiet-surface,var(--alg-bg-f5f5f7,#f5f5f7))}
+#app .club-page .club-notice .notice-summary-card>.notice-visibility-label{margin:0;font-size:11px;line-height:1.4}
+#app .club-page .club-notice .notice-summary-card>.notice-title{margin:0;padding:0;font-size:18px;line-height:1.42;font-weight:700;overflow-wrap:anywhere}
+#app .club-page .club-notice .notice-summary-card>.club-date{margin:0;max-width:100%;align-self:flex-start}
+#app .club-page .club-notice .notice-body-section{margin:0;padding:14px 12px 5px;max-width:none;min-width:0}
+#app .club-page .club-notice .notice-summary-card+.notice-body-section{margin:0;padding-top:17px}
+@media(max-width:560px){#app .club-page .club-notice .notice-summary-card{padding:11px 12px}#app .club-page .club-notice .notice-body-section{padding-inline:10px}}
+
+
+/* Photo overlay controls use the same glass treatment in both color schemes. */
+#app .album-stage .album-year-control{--album-control-bg:rgba(16,21,28,.48);--album-control-hover:rgba(16,21,28,.72);--album-control-border:rgba(255,255,255,.23);align-items:center;gap:6px}
+#app .album-stage .album-year-control select,#app .album-stage .album-year-control button.album-playback{
+ background-color:var(--album-control-bg)!important;border:1px solid var(--album-control-border)!important;color:#fff!important;opacity:1;box-shadow:none!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-sizing:border-box;transition:background-color 180ms ease,border-color 180ms ease!important
+}
+#app .album-stage .album-year-control button.album-playback{
+ --square-control-size:32px;display:grid;place-items:center;width:var(--square-control-size);height:var(--square-control-size);min-width:var(--square-control-size);min-height:var(--square-control-size);max-width:var(--square-control-size);max-height:var(--square-control-size);flex:0 0 var(--square-control-size);padding:0!important;border-radius:50%!important;transform:none!important;scale:1!important
+}
+#app .album-stage .album-year-control select{height:32px;min-height:32px;border-radius:20px}
+#app .album-stage .album-year-control :is(select,button.album-playback):is(:hover,:focus-visible,:active){background-color:var(--album-control-hover)!important;border-color:rgba(255,255,255,.40)!important}
+#app .album-stage .album-year-control :is(select,button.album-playback):focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
+#app .album-stage .album-year-control button.album-playback[hidden],#app .album-stage .album-year-control select[hidden]{display:none!important}
+@media(max-width:768px){#app .album-stage .album-year-control button.album-playback{--square-control-size:28px}#app .album-stage .album-year-control select{height:28px;min-height:28px}}
+
+
+/* Uniform alignment and column separators in the team preference table. */
+#app .assignment-table,#app .assignment-table th,#app .assignment-table td{text-align:center;vertical-align:middle}
+#app .assignment-table thead th:not(:last-child),#app .assignment-table tbody tr[data-assignment-row]>*:not(:last-child){border-right:1px solid var(--line)}
+#app .assignment-table thead th:first-child,#app .assignment-table tbody tr[data-assignment-row]>th[scope="row"]{border-right:2px solid var(--control-border,var(--line));box-shadow:none}
+#app .assignment-table .assignment-genre-list{justify-content:center}
+#app .assignment-table .assignment-session-title{position:static;left:auto;width:100%;max-width:100%;justify-content:center;text-align:center}
+#app .assignment-table .assignment-person,#app .assignment-table .assignment-status,#app .assignment-table .assignment-text,#app .assignment-table .assignment-songs{text-align:center}
+#app .assignment-table-head h2{margin:0}
+
+
+/* Consolidated concert administration controls in the event card. */
+#app .concert-hero .concert-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+#app .concert-hero .concert-hero-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-left:auto;min-width:0;max-width:100%}
+#app .concert-hero .concert-hero-actions button{min-height:36px;padding:8px 12px;font-size:12px;white-space:normal}
+@media(max-width:560px){#app .concert-hero .concert-hero-actions{gap:6px}#app .concert-hero .concert-hero-actions button{padding:6px 9px;font-size:11px}}
+
+
+/* Use regular weight for preference values; emphasize only names and headings. */
+#app .assignment-table tbody tr[data-assignment-row]>td,#app .assignment-table tbody tr[data-assignment-row]>td *{font-weight:400}
+#app .assignment-table .assignment-session-title span{font-weight:400}
+#app .assignment-table .assignment-person,#app .assignment-table thead th,#app .assignment-table .assignment-session-title strong{font-weight:650}
+#app .collection-results[hidden]{display:none!important}
+
+
+/* Shared form metrics; artist always precedes song title in structured song displays. */
+:root{--form-label-size:13px;--form-text-size:14px;--form-control-height:42px;--form-label-gap:6px;--form-gap:16px;--form-inner-gap:12px;--form-control-radius:9px;--status-track-width:280px;--status-track-height:6px}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form{min-width:0;font-size:var(--form-text-size);line-height:1.5}
+#app .editor>h2,#app .profile-editor>h2,#app .club-info-editor>h2,#app .club-info-editor form>h2{font-size:21px;line-height:1.4;margin:0 0 14px;font-weight:700}
+#app .editor>p.muted,#app .editor .form-intro{font-size:12px;line-height:1.6;margin:0 0 18px}
+#app .editor form,#app #profileForm,#app #clubForm,#app .af-settings form,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form{display:grid;gap:var(--form-gap)}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form label:not(.member):not(.inline):not(:has(>input[type=checkbox],>input[type=radio])),dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form label:not(:has(>input[type=checkbox],>input[type=radio])){display:grid;gap:var(--form-label-gap);min-width:0;margin:0;font-size:var(--form-label-size);font-weight:600;line-height:1.5}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea),dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea){box-sizing:border-box;width:100%;min-width:0;min-height:var(--form-control-height);margin:0;padding:9px 12px;border:1px solid var(--control-border,var(--line));border-radius:var(--form-control-radius);font-size:var(--form-text-size);font-weight:400;line-height:1.5;background-color:var(--surface);color:var(--ink)}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form :is(input,select,textarea):focus,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form :is(input,select,textarea):focus{border-color:var(--focus,var(--brand))}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form textarea,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form textarea{min-height:90px;resize:vertical}
+#app #clubForm #clubBody{min-height:180px}
+#app .editor :is(.fieldgrid,.concert-fields,.club-field-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--form-inner-gap);align-items:start}
+#app .editor :is(.editor-song,.concert-song-edit,.reg-song){display:grid;gap:var(--form-inner-gap);margin:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--quiet-surface);min-width:0}
+#app .editor :is(.editor-song,.concert-song-edit)>.row{margin:0;min-height:36px;align-items:center}
+#app .editor .concert-song-edit .concert-fields{margin:0}
+#app .editor .editor-song>button,#app .editor #addSong,#app .editor #ctAdd,#app .editor #regAddSong{justify-self:start;margin:0}
+#app .editor :is(.form-section-heading,.reg-section-head) h3{font-size:16px;line-height:1.4;margin:0;font-weight:700}
+#app .editor .form-field-label{font-size:var(--form-label-size);font-weight:600;line-height:1.5}
+#app .editor .editor-slots{display:grid;gap:8px;min-width:0}
+#app .editor .editor-slot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) auto;gap:8px;margin:0;align-items:start;padding:0;border:0}
+#app .editor .editor-slot .role-control{gap:6px}
+#app .editor .editor-slot button.action-icon,#app .editor .profile-song-row button.action-icon{height:var(--form-control-height);width:var(--form-control-height);min-height:var(--form-control-height);min-width:var(--form-control-height);padding:0}
+#app .editor .profile-song-head,#app .editor .profile-song-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--form-control-height);gap:8px}
+#app .editor .profile-public-fields,#app .editor .assignment-editor,#app .editor .reg-edit-section{gap:var(--form-gap)}
+#app .editor .profile-public-section>h3,#app .editor .assignment-editor legend{font-size:16px;margin-bottom:14px;line-height:1.4}
+#app .editor .profile-public-fields .profile-genre-editor legend{font-size:var(--form-label-size);margin-bottom:8px}
+#app .editor .profile-public-fields .genre-picker-head{top:-24px}
+#app .editor .profile-public-fields .profile-songs-editor{gap:8px}
+#app .editor .assignment-editor{padding-top:16px}
+#app .editor .assignment-editor select{max-width:100%}
+#app .editor .reg-leader-label{max-width:100%}
+#app .editor .member-session-picker{margin:0;gap:8px}
+#app .editor .memberGrid label.member{font-size:var(--form-label-size)}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form :is(.profile-hint,.form-hint),dialog form .form-hint{font-size:12px;font-weight:400;line-height:1.55;margin:0}
+#app .editor form>.actions,#app #clubForm>.actions{margin:0!important;padding-top:14px;border-top:1px solid var(--line);gap:8px}
+#app :is(.editor,.club-notice,.music-config,.af-settings) form :is(.actions,.concert-footer) button:not(.action-icon),dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form :is(.actions,.site-dialog-actions,.bk-detail-actions) button{min-height:40px;font-size:13px;padding:8px 14px;border-radius:9px}
+#app .music-config #musicForm{gap:var(--form-gap)}
+#app .music-config :is(.music-playlist-settings,.performance-setting){gap:var(--form-gap)}
+#app .af-settings :is(.af-pair,.af-option){gap:var(--form-inner-gap)}
+#app .club-notice form label.notice-visibility-field{margin:0}
+#app .song-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:10px;min-width:0;overflow-wrap:anywhere}
+#app .song-pair .song-artist{color:var(--muted);font-size:13px;line-height:1.5}
+#app .song-pair .song-title{font-size:13px;line-height:1.5;margin:0;min-width:0}
+#app .detail-song-pair{margin:8px 0 12px;gap:14px}
+#app .detail-song-pair .song-artist,#app .detail-song-pair .song-title{font-size:17px;line-height:1.4}
+#app .song-reference{justify-content:flex-end}
+#app .profile-song-value .song-title{font-weight:400}
+#app .concert-songs li,#app .concert-order-main .concert-songs li{grid-template-columns:23px minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:9px}
+#app .concert-songs li::before,#app .concert-order-main .concert-songs li::before{grid-row:auto}
+#app .concert-songs li b,#app .concert-order-main .concert-songs li b{grid-column:auto;font-size:13px}
+#app .concert-songs li span{font-size:13px}
+#app .coverage,#app .assignment-overview{display:grid;grid-template-columns:minmax(148px,180px) minmax(0,1fr);align-items:center;gap:16px}
+#app .coverage{padding:13px 16px}
+#app .coverage-progress-copy,#app .assignment-progress-copy{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:12px;line-height:1.5;color:var(--muted);min-width:0}
+#app .coverage-progress-copy strong,#app .assignment-progress-copy strong{display:inline;font-size:20px;font-weight:700;line-height:1.25;color:var(--ink);white-space:nowrap;margin:0}
+#app .coverage-progress-copy strong span,#app .assignment-progress-copy strong span{font-size:14px;font-weight:400;color:var(--muted)}
+#app .coverage .coverage-body{min-width:0;display:grid;gap:8px}
+#app .coverage .progress,#app .assignment-overview progress{display:block;width:min(100%,var(--status-track-width));height:var(--status-track-height);margin:0;border:0;border-radius:999px;background:var(--control-border,var(--line));overflow:hidden}
+#app .assignment-overview progress{appearance:none;-webkit-appearance:none}
+#app .assignment-overview progress::-webkit-progress-bar{background:var(--control-border,var(--line));border-radius:999px}
+#app .assignment-overview progress::-webkit-progress-value{background:var(--brand);border-radius:999px}
+#app .assignment-overview progress::-moz-progress-bar{background:var(--brand);border-radius:999px}
+#app .coverage .progress i{height:100%;background:var(--brand);border-radius:999px}
+@media(max-width:760px){
+ #app .editor :is(.fieldgrid,.concert-fields,.club-field-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .editor :is(.editor-song,.concert-song-edit,.reg-song){padding:12px}
+ #app .editor .editor-slot{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto}
+ #app .editor .editor-slot .role-control,#app .editor .editor-slot>select,#app .editor .editor-slot>button{grid-column:auto}
+ #app .editor .profile-song-head,#app .editor .profile-song-row{gap:6px}
+ #app .coverage,#app .assignment-overview{grid-template-columns:minmax(0,1fr);gap:10px}
+ #app .coverage .progress,#app .assignment-overview progress{width:min(100%,var(--status-track-width))}
+}
+@media(max-width:390px){#app .editor :is(.fieldgrid,.concert-fields,.club-field-grid){grid-template-columns:1fr}#app .editor .editor-slot .role-control{grid-column:1/-1}#app .editor .editor-slot{grid-template-columns:minmax(0,1fr) auto}}
+
+
+/* Shared project and regular team card hierarchy. */
+#app :is(.project-tile,.regular-tile,.project-detail-hero) .team-info-section{background:var(--quiet-surface,var(--alg-bg-f5f5f7,#f5f5f7));border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:9px;min-width:0;margin:8px 0 12px}
+#app :is(.project-tile,.regular-tile) .team-info-section .subline,#app .project-tile .team-info-section :is(.blurb,.my-project-description),#app .project-detail-hero .team-info-section :is(.project-detail-meta,.full-description){margin:0;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+#app .project-tile .team-info-section :is(.blurb,.my-project-description){font-size:13px;white-space:pre-wrap;display:block;border-top:1px solid var(--line);padding-top:9px}
+#app .project-detail-hero .team-info-section{padding:15px 16px;margin:16px 0;gap:12px}
+#app .project-detail-hero .project-detail-meta{color:var(--muted);font-size:14px}
+#app .project-detail-hero .full-description{border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+#app .team-info-section .progress{height:6px;margin:2px 0 0;width:100%;border-radius:999px;overflow:hidden}
+#app .project-detail-actions{border-top:1px solid var(--line);padding-top:12px;gap:8px}
+#app .project-tile .mini-track,#app .regular-tile .people,#app .regular-tile .setlist{background:var(--quiet-surface,var(--alg-bg-f5f5f7,#f5f5f7));border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+#app .team-track-head{min-width:0;display:grid;gap:6px;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+#app .team-track-index{font-size:11px;font-weight:650;letter-spacing:.06em;color:var(--muted)}
+#app .team-track-title{font-size:15px;font-weight:680;line-height:1.45;margin:0;overflow-wrap:anywhere;min-width:0}
+#app .team-track-panel .team-track-title{font-size:20px}
+#app .team-track-title a{color:var(--ink);font-weight:inherit;text-decoration:none}
+#app .team-track-title a:hover,#app .team-track-title a:focus-visible{color:var(--brand)}
+#app .regular-track .team-track-head{border-bottom:0;margin:0;padding:8px 0}
+#app .regular-track+.regular-track{border-top:1px solid var(--line)}
+#app .project-tile .mini-people,#app .regular-tile .people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#app :is(.project-tile,.regular-tile) :is(.session-chip,.person){font-size:14px;min-height:36px;line-height:1.5;padding:7px 0;gap:8px}
+#app :is(.project-tile,.regular-tile) :is(.session-chip,.person) :is(.role-text,.person-name,span,b,button.profile-link){font-size:inherit;line-height:inherit}
+#app :is(.project-tile,.regular-tile) :is(.mini-people,.people)>:nth-child(-n+2){border-top:0}
+#app .team-track-panel .detail-slots{display:grid;gap:0;background:var(--quiet-surface,var(--alg-bg-f5f5f7,#f5f5f7));border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:12px 0 0}
+#app .team-track-panel .detail-slots .slot{min-height:48px;font-size:16px;gap:12px;padding:10px 0;align-items:center;border-top:0;border-bottom:1px solid var(--line)}
+#app .team-track-panel .detail-slots .slot:last-child{border-bottom:0}
+#app .team-track-panel .slot :is(.role,.name,.name .muted,.profile-link){font-size:16px;line-height:1.5}
+#app .team-track-panel .slot .role{flex:0 0 82px}
+#app .regular-editor .team-edit-block{border:1px solid var(--line);border-radius:12px;background:var(--quiet-surface,var(--alg-bg-f5f5f7,#f5f5f7));padding:16px;gap:12px}
+#app .regular-editor .reg-edit-section:last-of-type{border-top:0;padding-top:0}
+#app .regular-tile .tile-footer .bk-fixed-button{flex:1;min-width:0}
+.bk-dialog .fixed-pref-field{display:grid;gap:6px;padding:12px;margin:0;border:1px solid var(--line);border-radius:10px;min-width:0}
+.bk-dialog .fixed-pref-field legend{padding:0 5px;font-size:13px;font-weight:600}
+@media(max-width:560px){#app .team-track-panel .detail-slots .slot,#app .team-track-panel .slot :is(.role,.name,.name .muted,.profile-link){font-size:14px}#app .team-track-panel .team-track-title{font-size:18px}#app .team-track-panel .slot .role{flex-basis:65px}}
+
+
+/* Live booking policy and admin limit controls. */
+#app .bk-policy-notice{padding:14px 16px;margin:0 0 14px;display:grid;gap:10px;background:var(--quiet-surface,var(--surface));border:1px solid var(--line);border-radius:12px}
+#app .bk-policy-notice h3{font-size:14px;line-height:1.4;margin:0}
+#app .bk-policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+#app .bk-policy-grid section{display:grid;gap:3px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0}
+#app .bk-policy-grid strong{font-size:13px}
+#app .bk-policy-grid span,#app .bk-policy-notice p{font-size:13px;line-height:1.55;margin:0;color:var(--muted)}
+#app .bk-policy-setting-summary{display:grid;gap:8px;margin:10px 0}
+#app .bk-policy-setting-summary p{display:grid;gap:3px;margin:0;font-size:13px}
+#app .bk-policy-setting-summary span{color:var(--muted);line-height:1.5}
+@media(max-width:600px){#app .bk-policy-grid{grid-template-columns:1fr}}
+
+
+/* Full-width project rows with a two-track area and a quiet, unbranded record placeholder. */
+#app #content #projectGrid,#app #content .my-project-grid{grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
+#app #content .project-wide-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.25fr);align-items:stretch;gap:14px;padding:16px}
+#app .project-wide-card .project-card-info{min-width:0;display:flex;flex-direction:column;gap:8px}
+#app .project-wide-card .project-card-info>.tile-top{margin:0}
+#app .project-wide-card .project-card-info>h3{margin:0;font-size:20px}
+#app .project-wide-card .project-card-info>.team-info-section{margin:8px 0 0;gap:9px}
+#app .project-wide-card .project-card-tracks{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+#app .project-wide-card .project-card-tracks>.mini-track,#app #content .my-project-grid .project-wide-card .mini-track:last-child{margin:0;padding:12px;min-width:0}
+#app .project-wide-card .mini-people{grid-template-columns:minmax(0,1fr);gap:0}
+#app .project-wide-card .mini-people>.session-chip:nth-child(2){border-top:1px solid var(--line)}
+#app .project-wide-card .mini-people>.session-chip:first-child{border-top:0}
+#app .project-wide-card>.tile-footer{grid-column:1;grid-row:2;margin:0;padding-top:10px;align-self:end}
+#app .project-wide-card:has(>.tile-footer)>.project-card-tracks{grid-column:2;grid-row:1/span 2}
+#app .project-description-label{font-weight:600;color:var(--muted)}
+#app .project-empty-track{display:grid;place-items:center;min-width:0;min-height:160px;background:var(--quiet-surface,var(--alg-bg-f5f5f7,#f5f5f7));border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--muted);pointer-events:none}
+#app .project-empty-track svg{width:clamp(82px,12vw,150px);height:auto;max-width:70%;opacity:.32}
+#app .project-empty-track .lp-disc{fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:1.2}
+#app .project-empty-track .lp-grooves{stroke:currentColor;stroke-width:.8;stroke-opacity:.65}
+#app .project-empty-track .lp-label{fill:currentColor;fill-opacity:.32;stroke:currentColor;stroke-width:1}
+#app .project-empty-track .lp-hole{fill:var(--quiet-surface,var(--surface));stroke:currentColor;stroke-width:.7}
+#app .project-detail-tracks{align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .project-detail-tracks>.panel{margin:0}
+#app .project-detail-tracks>.project-empty-track{border-radius:var(--radius);min-height:210px}
+#app .project-detail-tracks>.project-empty-track svg{width:clamp(110px,17vw,210px)}
+@media(max-width:1160px){
+ #app #content .project-wide-card{grid-template-columns:minmax(0,1fr)}
+ #app .project-wide-card:has(>.tile-footer)>.project-card-tracks{grid-column:auto;grid-row:auto}
+ #app .project-wide-card>.tile-footer{grid-column:auto;grid-row:auto}
+}
+@media(max-width:600px){
+ #app #content .project-wide-card{padding:12px;gap:10px}
+ #app .project-wide-card .project-card-tracks,#app .project-detail-tracks{grid-template-columns:minmax(0,1fr)}
+ #app .project-empty-track,#app .project-detail-tracks>.project-empty-track{min-height:100px}
+ #app .project-empty-track svg,#app .project-detail-tracks>.project-empty-track svg{width:76px}
+}
+
+
+/* Compact, aligned regular-team summary and roster layout. */
+#app #content .coverage,#app #content .assignment-table-panel{padding:14px 16px;margin:0 0 14px;min-height:0;height:auto}
+#app #content .coverage,#app #content .assignment-overview{grid-template-columns:180px minmax(0,1fr);column-gap:16px;align-items:center}
+#app #content .coverage .coverage-body{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);align-items:center;gap:14px}
+#app #content .coverage .coverage-body>.muted{margin:0;text-align:left;font-size:12px;line-height:1.5}
+#app #content .coverage .progress,#app #content .assignment-overview progress{width:100%;max-width:280px;height:6px}
+#app #content .assignment-table-panel .assignment-table-head{margin:0 0 10px}
+#app #content .assignment-table-panel .assignment-overview{padding:0;margin:0}
+#app #content .assignment-table-panel #assignmentTableBody:not([hidden]){margin-top:14px}
+#app #content .assignment-table-scroll{height:auto;min-height:0;max-height:65vh;resize:vertical;overflow:auto}
+#app #content .assignment-table-scroll .assignment-table{height:auto}
+#app #content .assignment-table-scroll .assignment-table tbody tr[data-assignment-row]>*{padding-block:7px}
+#app #content .regular-tile{--roster-row-height:42px;gap:0;min-width:0}
+#app #content .regular-tile>h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:27px;margin:0 0 5px}
+#app #content .regular-tile>.team-info-section{box-sizing:border-box;height:60px;min-height:60px;margin:8px 0 12px;padding:8px 12px;align-content:center}
+#app #content .regular-tile>.team-info-section .subline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;overflow-wrap:anywhere}
+#app #content .regular-tile>.people{box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--roster-rows,3),var(--roster-row-height));grid-auto-rows:var(--roster-row-height);align-content:start;align-items:stretch;gap:0 12px;padding:8px 11px;margin:0 0 9px;flex:none}
+#app #content .regular-tile>.people>.person{box-sizing:border-box;height:var(--roster-row-height);min-height:0;padding:3px 0;gap:6px;align-items:center}
+#app #content .regular-tile>.people .person-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:36px;line-height:17px;font-size:12px}
+#app #content .regular-tile>.people .role-text{font-size:12px;line-height:17px}
+#app #content .regular-tile>.people .profile-link{font-size:12px;line-height:17px;padding:0;min-height:0;display:inline;vertical-align:baseline}
+#app #content .regular-tile>.setlist{box-sizing:border-box;display:grid;grid-auto-rows:24px;align-content:start;gap:0;height:162px;min-height:162px;max-height:162px;padding:8px 11px;overflow:auto;flex:none;scrollbar-width:thin}
+#app .regular-setlist-row{display:grid;grid-template-columns:23px minmax(0,1fr);align-items:center;gap:6px;font-size:12px;line-height:1.4;min-width:0;min-height:24px}
+#app .regular-setlist-number{color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+#app .regular-setlist-row>a,#app .regular-setlist-row>span:not(.regular-setlist-number){display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400;color:var(--ink)}
+#app .regular-setlist-row>a{text-decoration:none}
+#app .regular-setlist-row>a:hover{color:var(--brand)}
+#app .regular-setlist-empty{font-size:12px;line-height:24px;margin:0}
+#app #content .project-detail-hero h1{font-size:24px;line-height:1.35;letter-spacing:-.4px;margin:9px 0 0}
+#app #content .project-wide-card .project-card-info>h3{font-size:18px;line-height:1.4}
+#app #content .team-track-panel .team-track-title{font-size:16px;line-height:1.45}
+#app #content .team-track-panel .detail-slots .slot{box-sizing:border-box;min-height:40px;height:40px;font-size:13px;padding:5px 0;gap:10px}
+#app #content .team-track-panel .slot :is(.role,.name,.name .muted,.profile-link){font-size:13px;line-height:1.4}
+#app #content .team-track-panel .slot .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app #content .team-track-panel .slot .profile-link{max-width:100%;min-height:0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+#app #content .team-track-panel .slot>button:not(.profile-link){min-height:28px;padding:4px 8px;font-size:11px}
+@media(max-width:1000px){#app #content .coverage .coverage-body{grid-template-columns:minmax(0,1fr);gap:5px}}
+@media(max-width:760px){#app #content .coverage,#app #content .assignment-overview{grid-template-columns:minmax(0,1fr);gap:8px}#app #content .coverage .coverage-body{grid-template-columns:minmax(0,1fr)}#app #content .assignment-table-scroll{resize:none}}
+@media(max-width:430px){#app #content .regular-tile>.people{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(var(--roster-count,6),var(--roster-row-height))}#app #content .regular-tile>.people>.person:nth-child(2){border-top:1px solid var(--line)}}
+
+
+/* Team card title hierarchy and shared regular/project editing layout. */
+#app #content :is(.regular-tile,.project-wide-card) .team-name{color:var(--brand);font-size:22px;font-weight:720;line-height:1.35;letter-spacing:-.45px}
+#app #content .project-wide-card .project-card-info>.team-name{font-size:23px;overflow-wrap:anywhere}
+#app #content .project-detail-hero h1{font-size:26px;font-weight:720;color:var(--brand)}
+#app #content .regular-tile>.team-name{min-height:30px}
+#app #content .project-wide-card .team-track-title{font-size:14px;font-weight:600;color:var(--ink)}
+#app #content .project-wide-card .project-card-info>.team-info-section{min-width:0;min-height:0;align-content:start;overflow:hidden}
+#app #content .project-wide-card .team-info-section :is(.blurb,.my-project-description){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-overflow:ellipsis;white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.5;max-height:calc(4.5em + 10px);box-sizing:border-box;margin:0}
+#app #content .project-detail-hero .full-description{display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:none;overflow:visible}
+#app #content .team-editor{width:100%;max-width:980px;margin-inline:auto;padding:clamp(16px,2vw,24px)}
+#app #content .team-editor>h2{font-size:21px;line-height:1.4;margin:0 0 10px}
+#app #content .team-editor>:is(.form-intro,.reg-editor-sub){font-size:12px;line-height:1.5;margin:0 0 16px}
+#app #content .team-editor form{display:grid;gap:16px}
+#app #content .team-editor :is(.team-edit-block,.team-song-fields){display:grid;gap:12px;min-width:0}
+#app #content .team-editor .team-edit-block{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--quiet-surface)}
+#app #content .team-editor .team-edit-block>h3,#app #content .team-editor .form-section-heading h3{font-size:16px;font-weight:700;line-height:1.4;margin:0}
+#app #content .team-editor .form-section-heading{display:flex;align-items:center;justify-content:flex-start;margin:0;min-height:24px;gap:8px}
+#app #content .team-editor .form-section-heading h3>span{font:inherit}
+#app #content .team-editor .team-song-fields{padding:0;border:0}
+#app #content .team-editor .editor-song{display:grid;gap:12px;margin:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--quiet-surface);min-width:0}
+#app #content .team-editor .editor-song>.row{min-height:36px;margin:0;align-items:center}
+#app #content .team-editor .editor-song>.row>strong{font-size:13px;font-weight:700;line-height:1.4;letter-spacing:.025em}
+#app #content .team-editor .editor-song .fieldgrid{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#app #content .team-editor form :is(#regAddSong,#addSong,[data-add-slot]){min-height:36px;font-size:12px;padding:7px 12px;justify-self:start;margin:0}
+#app #content .team-editor .editor-song>.row>.action-icon{width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important}
+#app #content .team-editor .editor-slot>button{height:42px;min-height:42px}
+#app #content .team-editor .actions{gap:8px;padding-top:14px}
+@media(max-width:560px){#app #content .team-editor{padding:14px}#app #content .team-editor :is(.team-edit-block,.editor-song){padding:12px}#app #content .team-editor .editor-song .fieldgrid{grid-template-columns:minmax(0,1fr)}#app #content .project-wide-card .project-card-info>.team-name{font-size:21px}#app #content .project-detail-hero h1{font-size:24px}}
+
+
+/* Booking rules and contextual limit controls. */
+#app .bk-policy-notice .bk-policy-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+#app .bk-policy-notice .bk-policy-grid>section{align-content:start;gap:5px;min-height:0}
+#app .bk-month-toolbar>.bk-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+#app .bk-month-toolbar>.bk-toolbar-actions:empty{display:none}
+#app .bk-month-toolbar .bk-toolbar-actions>button{min-height:42px;white-space:nowrap}
+@media(max-width:760px){#app .bk-policy-notice .bk-policy-grid{grid-template-columns:minmax(0,1fr)}#app .bk-month-toolbar>.bk-toolbar-actions{gap:6px}#app .bk-month-toolbar .bk-toolbar-actions>button{min-height:36px}}
+/* Project name and recruitment text use theme ink; song titles use the brand accent. */
+#app #content .project-wide-card .project-card-info>.team-name,#app #content .project-detail-hero h1{color:var(--ink)}
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-title,#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a{color:var(--brand)}
+#app #content :is(.project-wide-card,.project-detail-hero) .tag:not(.closed),#app #content .project-wide-card .session-chip.vacant b,#app #content .team-track-panel .slot .name .muted{color:var(--ink)}
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a:is(:hover,:focus-visible){color:var(--brand);text-decoration:none}
+
+
+/* Shared team metadata and color hierarchy across regular and project cards. */
+#app #content .regular-tile>.team-name{color:var(--ink)}
+#app #content .regular-tile .regular-setlist-row>a,#app #content .regular-tile .regular-setlist-row>span:not(.regular-setlist-number){color:var(--brand)}
+#app #content .regular-tile .regular-setlist-row>a:is(:hover,:focus-visible){color:var(--brand);text-decoration:none}
+#app #content .regular-tile .people .profile-link{color:var(--brand)}
+#app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-info-section{gap:0}
+#app #content .regular-tile>.team-info-section{height:94px;min-height:94px;padding:9px 12px;grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;align-items:stretch}
+#app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-leader-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;font-size:13px;line-height:1.5;color:var(--muted)}
+#app #content .regular-tile .team-leader-line{display:flex;overflow:hidden}
+#app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-summary-line{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;border-top:1px solid var(--line);font-size:13px;font-weight:400;line-height:1.5;color:var(--muted);min-width:0;margin:0;padding:9px 0}
+#app #content .regular-tile .team-summary-line{padding:5px 0;align-content:center}
+#app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-summary-line>span{font-weight:400;color:var(--ink)}
+#app #content :is(.project-wide-card,.project-detail-hero) .team-leader-line{padding-bottom:9px}
+#app #content :is(.project-wide-card,.project-detail-hero) .project-description-label{font-weight:400;color:inherit}
+#app #content .project-wide-card .team-info-section :is(.blurb,.my-project-description){padding-top:9px}
+#app #content .project-detail-hero .full-description{padding-top:9px}
+
+
+/* Full-width rows for personal projects; keep the shared LP at the viewport corner. */
+#app #content .tile-grid.my-project-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row;gap:14px;align-items:stretch}
+#app #content .my-project-grid>.project-wide-card{grid-column:1/-1;width:100%;min-width:0;max-width:none}
+
+/* Shared small LP feedback for all write operations, including top-layer forms. */
+/* Use the original blue/cream logo for compact loading; match the surrounding UI surface. */
+#busy[data-vinyl-theme]{background:var(--surface,#fff);border-color:var(--line)}
+html[data-theme=dark] #busy[data-vinyl-theme]{background:var(--surface,#20242a);border-color:var(--line)}
+#busy{pointer-events:none}
+#busy,dialog>#busy,#busy[popover]{position:fixed!important;inset:auto 22px 22px auto!important;margin:0!important;width:max-content;max-width:calc(100vw - 44px);height:auto;overflow:visible;z-index:120;pointer-events:none}
+#busy[popover]::backdrop{background:transparent;pointer-events:none}
+#busy[hidden]{display:none!important}
+@media(max-width:560px){#busy,dialog>#busy,#busy[popover]{right:14px!important;bottom:14px!important}}
+dialog>#busy[hidden]{display:none!important}
+dialog>#busy .turntable-loader{--disc-size:42px}
+
+/* Unified top-level tab headers and project recruitment states. */
+#app>.workspace .pagehead,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;justify-content:space-between;gap:12px;margin:0 0 18px}
+#app>.workspace .club-page>.pagehead{grid-column:1/-1;margin:0 0 4px}
+#app>.workspace .pagehead .pagehead-copy{min-width:0}
+#app>.workspace .pagehead h1{color:var(--ink)}
+#app>.workspace .pagehead p{color:var(--muted);font-weight:400}
+#app>.workspace .pagehead>.page-actions,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead>.page-actions{display:flex;align-items:center;justify-content:flex-end;justify-self:end;gap:8px;margin:0;min-width:0}
+#app>.workspace .pagehead>.page-actions>:is(button,select),#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead>.page-actions>button.primary{box-sizing:border-box;min-height:40px;height:40px;padding:8px 14px;font-size:13px;line-height:1.4;white-space:nowrap}
+#app #content .project-wide-card .project-card-info>.team-info-section{margin-top:16px;flex-shrink:0}
+#app #content :is(.project-wide-card,.project-detail-hero) .tag:not(.closed){background:#305f79;color:#fff;border:1px solid #305f79;font-weight:700}
+#app #content :is(.project-wide-card,.project-detail-hero) .tag.closed{background:#ececef;color:#565960;border:1px solid #d7d9de;font-weight:650}
+html[data-theme=dark] #app #content :is(.project-wide-card,.project-detail-hero) .tag:not(.closed){background:#a6c9db;color:#172b38;border-color:#a6c9db}
+html[data-theme=dark] #app #content :is(.project-wide-card,.project-detail-hero) .tag.closed{background:#34383f;color:#d0d3d8;border-color:#565c66}
+#app #content .project-wide-card:has(.project-card-info .tag.closed) .session-chip.vacant b{color:var(--muted);font-weight:400}
+#app #content .project-wide-card .team-track-title,#app #content .team-track-panel .team-track-title{color:var(--brand);font-weight:600}
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a.track-title-link,#app #content .regular-tile .regular-setlist-row>a{color:var(--brand);font:inherit;text-decoration:none!important;border-bottom:0!important;box-shadow:none}
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a.track-title-link:is(:hover,:focus-visible),#app #content .regular-tile .regular-setlist-row>a:is(:hover,:focus-visible){text-decoration:none!important;opacity:.8}
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a.track-title-link:focus-visible,#app #content .regular-tile .regular-setlist-row>a:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:2px}
+@media(max-width:900px){#app>.workspace .pagehead,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead{gap:10px;margin-bottom:16px}#app>.workspace .club-page>.pagehead{margin-bottom:4px}}
+@media(max-width:650px){#app>.workspace .pagehead,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead{grid-template-columns:minmax(0,1fr)}#app>.workspace .pagehead>.page-actions{justify-self:end;justify-content:flex-end;max-width:100%}#app>.workspace .pagehead>.page-actions>:is(button,select){max-width:100%;white-space:normal;height:auto;min-height:40px}#app #content .project-wide-card .project-card-info>.team-info-section{margin-top:12px}}
+
+/* One layout frame for every tab, independent of viewport height and content type. */
+:root{--navigation-rail:268px;--page-max:1832px}
+html{scrollbar-gutter:stable}
+#app>.sidebar{width:var(--navigation-rail);box-sizing:border-box}
+#app>.workspace,#app>.workspace:not([data-view=club]):not([data-view=booking]),#app>.workspace.home-wide{width:calc(100% - var(--navigation-rail));margin:0 0 0 var(--navigation-rail);padding:20px var(--layout-space) 64px;max-width:none;min-width:0;box-sizing:border-box}
+#app>.workspace>:is(.topbar,.viewer-banner,#content){width:100%;max-width:var(--page-max);min-width:0;margin-inline:auto;box-sizing:border-box}
+#app>.workspace>#content{container-type:inline-size}
+#app>.workspace #content>.pagehead,#app>.workspace #content>.bk-month-toolbar,#app>.workspace #content>.bk-policy-notice,#app>.workspace #content>#bkCalendar,#app>.workspace #content>.bk-rules{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-inline:0}
+#app>.workspace #content>.bk-month-toolbar{display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;box-shadow:none}
+#app .bk-month-toolbar :is(#bkNow,#bkPrev,#bkNext){box-sizing:border-box;min-height:40px;height:40px}
+#app .bk-month-toolbar :is(#bkPrev,#bkNext){--square-control-size:40px}
+#app .bk-month-toolbar #bkRange{margin:0 0 0 4px;min-width:0;overflow-wrap:anywhere}
+#app #bkCalendar .bk-legend{margin-inline:0;flex-wrap:wrap}
+#app .bk-month-day .bk-month-event i{min-width:0;min-height:0}
+@container(max-width:820px){#app .bk-month-day .bk-month-event i{flex-basis:5px;max-width:5px;max-height:5px}}
+@container(max-width:440px){#app .bk-month-day .bk-month-event i{flex-basis:3px;max-width:3px;max-height:3px}}
+#app>.workspace #content .pagehead>.page-actions{min-width:0;max-width:100%;flex-wrap:wrap}
+@container(max-width:700px){
+ #app>.workspace #content .pagehead{grid-template-columns:minmax(0,1fr)}
+ #app>.workspace #content .pagehead>.page-actions{justify-self:end;justify-content:flex-end;max-width:100%}
+ #app>.workspace #content .pagehead>.page-actions>:is(button,select){white-space:normal;height:auto;min-height:40px;max-width:100%}
+}
+@media(max-width:900px){
+ #app>.sidebar{width:100%}
+ #app>.workspace,#app>.workspace:not([data-view=club]):not([data-view=booking]),#app>.workspace.home-wide{width:100%;margin:0;padding:14px 15px 40px}
+}
+/* Consistent project metadata and session typography in the list and detail. */
+#app #content .project-detail-hero .team-info-section{padding:12px;margin-top:24px}
+#app #content :is(.project-wide-card,.project-detail-hero) .team-info-section :is(.blurb,.my-project-description,.full-description){font-size:13px;font-weight:400;line-height:1.5;color:var(--muted)}
+#app #content :is(.project-wide-card,.project-detail-hero) .team-leader-line .profile-link{font-size:inherit;font-weight:600;color:var(--brand)}
+#app #content .team-track-panel .team-track-title{font-size:14px;font-weight:600;line-height:1.45;color:var(--brand)}
+#app #content .team-track-panel .detail-slots .slot{height:auto;min-height:40px;font-size:14px;line-height:1.5}
+#app #content .team-track-panel .slot :is(.role,.name,.name .muted,.profile-link){font-size:14px;line-height:1.5}
+#app #content .team-track-panel .slot .role{color:var(--muted)}
+#app #content .team-track-panel .slot .name{text-align:right;color:var(--ink)}
+#app #content .team-track-panel .slot .profile-link{color:var(--brand);font-weight:600}
+#app #content .team-track-panel .slot .name .muted{font-weight:700;color:var(--ink)}
+#app #content .project-detail-hero:has(.tag.closed)+.project-detail-tracks .slot .name .muted{font-weight:400;color:var(--muted)}
+
+/* Shared spacing rhythm: separate peer cards from larger content sections. */
+:root{--card-space:24px;--group-space:32px;--nested-card-space:16px;--card-edge:color-mix(in srgb,var(--line) 88%,var(--ink) 12%)}
+@media(max-width:900px){:root{--card-space:18px;--group-space:26px;--nested-card-space:14px}}
+@media(max-width:560px){:root{--card-space:16px;--group-space:24px;--nested-card-space:12px}}
+#app #content :is(.tile-grid,.member-grid,.concert-grid,.settings-grid,.detail-grid,.club-grid),#app #content #projectGrid,#app #content .my-regular-grid,#app #content .tile-grid.my-project-grid{gap:var(--card-space)}
+#app #content :is(.tile-grid,.member-grid,.concert-grid,.settings-grid,.detail-grid,.club-grid)>:is(.tile,.panel,.club-card){margin-block:0}
+#app #content :is(.tile-grid,.member-grid,.concert-grid,.settings-grid,.detail-grid,.club-grid)>:is(.tile,.panel,.club-card):not(.dangerZone),#app #content>.panel:not(.dangerZone),#app #content>.detail-hero,#app #content .club-page :is(.club-notice,.performance-card,.club-social-link),#app #content>.bk-policy-notice,#app #content .bk-month-calendar{border-color:var(--card-edge,var(--line))}
+#app #content :is(.tile-grid,.member-grid,.concert-grid,.settings-grid,.detail-grid,.club-grid)>:is(.tile,.panel,.club-card):not(.dangerZone),#app #content>.panel:not(.dangerZone),#app #content>.detail-hero,#app #content .club-page :is(.club-notice,.performance-card){box-shadow:0 2px 6px rgb(0 0 0 / .035)}
+html[data-theme=dark] #app #content :is(.tile-grid,.member-grid,.concert-grid,.settings-grid,.detail-grid,.club-grid)>:is(.tile,.panel,.club-card),html[data-theme=dark] #app #content>.panel,html[data-theme=dark] #app #content>.detail-hero,html[data-theme=dark] #app #content .club-page :is(.club-notice,.performance-card){box-shadow:none}
+#app #content>.pagehead{margin-bottom:var(--card-space)}
+#app #content>.panel,#app #content>.profile-card,#app #content>.coverage,#app #content>.assignment-table-panel,#app #content>.detail-hero,#app #content>.admin-settings-grid,#app #content>.music-config{margin-bottom:var(--card-space)}
+#app #content>.collection-toolbar{margin-bottom:var(--nested-card-space)}
+#app #content .member-directory{gap:var(--group-space)}
+#app #content .member-group{margin:0}
+#app #content .member-group h2{margin-bottom:var(--nested-card-space)}
+#app #content>.sectionTitle{margin:var(--group-space) 0 var(--nested-card-space)}
+#app #content>.concert-section{margin:var(--group-space) 0 var(--nested-card-space)}
+#app #content>.dangerZone{margin-top:var(--group-space)}
+#app #content .club-page{gap:var(--card-space)}
+#app #content .club-page>.home-section-divider{margin:0}
+#app #content .club-page .home-link-row .club-social-links{gap:var(--nested-card-space)}
+#app #content .project-wide-card{gap:var(--nested-card-space)}
+#app #content .project-wide-card .project-card-tracks{gap:var(--nested-card-space)}
+#app>.workspace #content>.bk-month-toolbar{margin-bottom:var(--card-space)}
+#app #content>.bk-policy-notice{margin-bottom:var(--card-space)}
+#app #content .bk-policy-notice .bk-policy-grid,#app #content .bk-rules .bk-rule-grid{gap:var(--nested-card-space)}
+#app #content #bkCalendar .bk-legend{margin-top:var(--nested-card-space);margin-bottom:0}
+#app #content>.bk-rules{margin-top:var(--card-space)}
+
+/* Give project names stronger visual hierarchy without changing regular team titles. */
+#app #content .project-wide-card .project-card-info>.team-name{font-size:28px;font-weight:750;line-height:1.3;letter-spacing:-.035em;overflow-wrap:anywhere}
+#app #content .project-detail-hero h1{font-size:32px;font-weight:750;line-height:1.3;letter-spacing:-.035em}
+@media(max-width:560px){#app #content .project-wide-card .project-card-info>.team-name{font-size:25px}#app #content .project-detail-hero h1{font-size:28px}}
+
+/* Compact the vertical whitespace inside project cards; retain inter-card spacing and text sizes. */
+#app #content .project-wide-card{row-gap:8px;column-gap:14px;padding:12px 16px}
+#app #content .project-wide-card .project-card-info{gap:6px}
+#app #content .project-wide-card .project-card-info>.team-info-section{padding-block:9px}
+#app #content .project-wide-card .team-leader-line{padding-bottom:6px}
+#app #content .project-wide-card .team-summary-line{padding-block:6px}
+#app #content .project-wide-card .team-info-section :is(.blurb,.my-project-description){padding-top:6px}
+#app #content .project-wide-card .project-card-tracks>.mini-track,#app #content .my-project-grid .project-wide-card .mini-track:last-child{padding-block:9px;margin-block:0}
+#app #content .project-wide-card .team-track-head{gap:4px;margin-bottom:5px;padding-bottom:6px}
+#app #content .project-wide-card .mini-people>.session-chip{min-height:30px;padding-block:4px}
+#app #content .project-wide-card>.tile-footer{margin-top:0;padding-top:6px}
+@media(max-width:760px){#app #content .project-wide-card{row-gap:10px;padding:12px}}
+
+/* Improve track label legibility in project cards and details. */
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-index{font-size:13px;font-weight:700;line-height:1.35}
+
+/* Larger project and track headings; align the first session with the leader row on desktop. */
+#app #content .project-wide-card .project-card-info>.team-name{font-size:32px;line-height:1.3}
+#app #content .project-detail-hero h1{font-size:36px}
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-index{font-size:14px;line-height:1.35}
+#app #content .project-wide-card .team-track-title,#app #content .team-track-panel .team-track-title{font-size:16px;line-height:1.45}
+@media(min-width:1161px){
+ #app #content .project-wide-card .project-card-info>.team-info-section{margin-top:10px}
+ #app #content .project-wide-card .team-track-head{box-sizing:border-box;min-height:78px;align-content:center;gap:6px}
+}
+@media(max-width:560px){
+ #app #content .project-wide-card .project-card-info>.team-name{font-size:28px}
+ #app #content .project-detail-hero h1{font-size:32px}
+}
+
+/* Booking guidelines are a permanently visible section below the calendar. */
+#app #content .bk-rules>.bk-rules-heading{font-size:18px;font-weight:700;line-height:1.4;color:var(--ink);margin:0 0 var(--nested-card-space)}
+#app #content .bk-rules .bk-guide-card{border:1px solid var(--card-edge,var(--line));background:var(--surface)}
+
+/* The persistent desktop player follows its sidebar slot, including during rail scrolling. */
+body.music-side #app>.sidebar{position:fixed;inset:0 auto 0 0;width:var(--navigation-rail);display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;box-sizing:border-box}
+body.music-side #app>.sidebar>*{flex-shrink:0}
+body.music-side #app>.sidebar nav{flex:0 0 auto;min-height:auto;overflow:visible}
+body.music-side #app>.sidebar .side-bottom{flex:none;margin-top:auto;padding-top:12px}
+body.music-side #app>.sidebar #musicSlot{display:block;width:100%;margin:0 0 14px;flex:none;min-width:0}
+body.music-side #musicDock{position:fixed;top:var(--dock-top,0px);left:var(--dock-left,15px);right:auto;bottom:auto;width:var(--dock-width,228px);max-width:none;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;z-index:105;clip-path:inset(var(--dock-clip-top,0px) 0 var(--dock-clip-bottom,0px) 0)}
+body.music-side #musicDock .music-head{gap:6px;min-height:30px;margin-bottom:8px}
+body.music-side #musicDock #musicTitle{font-size:12px;font-weight:650}
+body.music-side #musicDock .music-icon-btn{--square-control-size:29px;width:29px;height:29px;min-width:29px;min-height:29px;max-width:29px;max-height:29px;flex:0 0 29px;padding:0}
+body.music-side #musicDock .music-body{display:flex;flex-direction:column;gap:9px;margin:0}
+body.music-side #musicFrame{width:100%;min-width:200px;min-height:200px}
+body.music-side #musicDock .music-controls{width:100%;gap:4px}
+body.music-side #musicDock .music-volume{gap:7px;font-size:11px}
+body.music-side #musicDock .music-volume input{height:20px}
+body.music-side #musicDock .music-status{font-size:11px}
+body.music-side #musicDock .music-external{margin:0}
+@media(min-width:769px) and (max-width:900px){
+ body.music-side #app>.sidebar{padding:25px 15px 20px;border-right:1px solid var(--line);border-bottom:0}
+ body.music-side #app>.sidebar nav{flex-direction:column;margin-top:0;padding-bottom:0}
+ body.music-side #app>.sidebar nav button .nav-symbol{display:inline-flex}
+ body.music-side #app>.sidebar .side-bottom{position:static;display:flex;flex-direction:column;align-items:stretch}
+ body.music-side #app>.sidebar .semester-label{float:none;display:flex;margin:33px 10px 10px}
+ body.music-side #app>.workspace{width:calc(100% - var(--navigation-rail));margin-left:var(--navigation-rail)}
+}
+
+/* One always-visible booking guidance section, entirely below the calendar. */
+#app #content .bk-rules>.bk-policy-notice{display:block;background:transparent;border:0;padding:0;margin:0 0 var(--nested-card-space);border-radius:0}
+#app #content .bk-rules .bk-policy-grid>section{padding:16px;border-color:var(--card-edge,var(--line));background:var(--surface);border-radius:12px;gap:7px}
+#app #content .bk-rules .bk-policy-grid>section>strong{font-size:16px;font-weight:700;line-height:1.4}
+@media(max-width:560px){#app #content .bk-rules .bk-policy-grid>section{padding:14px}}
+
+/* Booking guidance: one panel, two text groups, consistent key/value rows. */
+#app #content>.bk-rules-unified{padding:20px 24px;background:var(--surface);border:1px solid var(--card-edge,var(--line));border-radius:var(--panel-radius);margin-bottom:0}
+#app #content .bk-rules-unified>.bk-rules-heading{font-size:18px;margin:0 0 18px}
+#app #content .bk-rules-unified>.bk-rules-subheading{font-size:14px;font-weight:700;color:var(--ink);margin:0;padding:0 0 8px}
+#app #content .bk-rules-unified>.bk-rules-subheading:not(:first-of-type){margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+#app #content .bk-rules-unified>.bk-policy-notice{margin:0}
+#app #content .bk-rules-unified .bk-rule-item{grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:12px;font-size:13px;line-height:1.6;padding:8px 0;border:0}
+#app #content .bk-rules-unified .bk-rule-item dt{font-weight:600}
+#app #content .bk-rules-unified .bk-rule-item dd{color:var(--ink)}
+@media(max-width:560px){#app #content>.bk-rules-unified{padding:16px}#app #content .bk-rules-unified .bk-rule-item{grid-template-columns:minmax(92px,35%) minmax(0,1fr);gap:10px;font-size:12px}}
+
+/* Keep membership labels on one line and align each project with the regular-team value. */
+#app #content .member-tile .member-meta{grid-template-columns:max-content minmax(0,1fr);column-gap:12px;align-items:start}
+#app #content .member-tile .member-project-label{white-space:nowrap;overflow-wrap:normal}
+#app #content .member-tile .member-project-names{display:grid;gap:4px;min-width:0}
+#app #content .member-tile .member-project-names>.member-project-name{display:block;color:inherit;font:inherit;min-width:0;overflow-wrap:anywhere}
+
+/* Improve guidance hierarchy without splitting the single outer panel into separate cards. */
+#app #content .bk-rules-unified>.bk-rules-heading{margin-bottom:16px}
+#app #content .bk-rules-unified>.bk-rules-subheading,#app #content .bk-rules-unified>.bk-rules-subheading:not(:first-of-type){font-size:15px;font-weight:700;line-height:1.45;padding:9px 12px;background:var(--brand-soft,var(--quiet-surface));color:var(--brand);border:0;border-radius:7px}
+#app #content .bk-rules-unified>.bk-rules-subheading:not(:first-of-type){margin-top:20px}
+#app #content .bk-rules-unified .bk-rule-item{grid-template-columns:minmax(135px,185px) minmax(0,1fr);align-items:baseline;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line)}
+#app #content .bk-rules-unified>.bk-rule-list>.bk-rule-item:last-child{border-bottom:0}
+#app #content .bk-rules-unified>.bk-policy-notice .bk-rule-item:last-child{border-bottom:1px solid var(--line)}
+#app #content .bk-rules-unified .bk-rule-item dt{font-weight:650;color:var(--ink)}
+#app #content .bk-rules-unified .bk-rule-item dd{font-weight:400;color:var(--muted)}
+#app #content .bk-rules-unified>.bk-policy-notice .bk-rule-item:nth-child(-n+2) dd{font-weight:650;color:var(--brand)}
+@media(max-width:560px){#app #content .bk-rules-unified .bk-rule-item{grid-template-columns:minmax(92px,38%) minmax(0,1fr);gap:9px;padding:9px 8px}#app #content .bk-rules-unified>.bk-rules-subheading,#app #content .bk-rules-unified>.bk-rules-subheading:not(:first-of-type){padding:8px;font-size:14px}}
+
+/* Native, keyboard-accessible booking disclosure between month controls and calendar. */
+#app #content>details.bk-rules-unified{margin:0 0 var(--nested-card-space);padding:0 20px 16px}
+#app #content>details.bk-rules-unified:not([open]){padding-bottom:0}
+#app #content>details.bk-rules-unified>.bk-rules-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:15px 0;list-style:none;cursor:pointer;font-size:16px;line-height:1.45}
+#app #content>details.bk-rules-unified>.bk-rules-heading::-webkit-details-marker{display:none}
+#app #content>details.bk-rules-unified>.bk-rules-heading:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+#app #content .bk-rules-chevron{width:20px;height:20px;flex:none;color:var(--brand);transition:transform .18s ease}
+#app #content details.bk-rules-unified[open] .bk-rules-chevron{transform:rotate(180deg)}
+#app #content>details.bk-rules-unified[open]>.bk-rules-heading{margin-bottom:8px;border-bottom:1px solid var(--line)}
+#app>.workspace #content>.bk-month-toolbar:has(+details.bk-rules-unified){margin-bottom:var(--nested-card-space)}
+@media(max-width:560px){#app #content>details.bk-rules-unified{padding-inline:14px}#app #content>details.bk-rules-unified>.bk-rules-heading{font-size:15px;padding-block:13px}}
+@media(prefers-reduced-motion:reduce){#app #content .bk-rules-chevron{transition:none}}
