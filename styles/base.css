@@ -181,7 +181,6 @@ body.music-open .workspace{padding-bottom:36px;}
  body.music-side .sidebar nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
  body.music-side .side-bottom{flex:none;margin-top:10px;padding-top:12px;}
  body.music-side #musicSlot{display:block;margin:0 0 14px;width:100%;flex:none;}
- body.music-side .music-dock{position:fixed;top:var(--dock-top,auto);left:var(--dock-left,15px);right:auto;bottom:auto;width:228px;max-width:none;padding:0;background:transparent;box-shadow:none;border:0;border-radius:0;z-index:105;}
  body.music-side .music-head{gap:6px;min-height:30px;margin-bottom:8px;}
  body.music-side #musicTitle{font-size:12px;font-weight:650;}
  body.music-side .music-collapse,body.music-side .music-icon-btn{width:29px;height:29px;min-height:29px;border:0;background:var(--alg-bg-ededf0,#ededf0);padding:0;}

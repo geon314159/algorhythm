@@ -1,0 +1,16 @@
+
+/* Shared persistent rail and component refinements. */
+body.music-side #app>.sidebar{overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}
+body.music-side #app>.sidebar #musicSlot{display:block;width:100%;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);box-sizing:border-box}
+#app #musicSlot[hidden]{display:none!important}
+body.music-side #musicDock{position:static;inset:auto;width:100%;max-width:none;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;clip-path:none;z-index:auto}
+body.music-side #musicDock .music-head{margin:0 0 8px}
+body.music-side #musicDock.music-disabled .music-head{margin-bottom:0}
+#musicDock #musicTitle{font-size:12px;font-weight:650;line-height:1.4;color:var(--ink);text-decoration:none;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#musicDock #musicTitle:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;color:var(--brand)}
+#musicDock #musicTitle:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:2px}
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a.track-title-link,#app #content :is(.project-wide-card,.team-track-panel) .team-track-title>a.track-title-link:is(:hover,:focus-visible){text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 65%,transparent)}
+#app .club-page .club-notice>.notice-card-content{padding:12px 0 4px;min-width:0;box-sizing:border-box}
+#app .club-page .club-notice .notice-summary-card,#app .club-page .club-notice .club-body.notice-markdown{width:100%;max-width:none;box-sizing:border-box}
+#app .club-page .club-notice .club-body.notice-markdown{margin:10px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-wrap:anywhere}
+@media(max-width:560px){#app .club-page .club-notice .club-body.notice-markdown{padding:12px}}

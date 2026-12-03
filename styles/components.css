@@ -1468,7 +1468,6 @@ body.music-side #app>.sidebar>*{flex-shrink:0}
 body.music-side #app>.sidebar nav{flex:0 0 auto;min-height:auto;overflow:visible}
 body.music-side #app>.sidebar .side-bottom{flex:none;margin-top:auto;padding-top:12px}
 body.music-side #app>.sidebar #musicSlot{display:block;width:100%;margin:0 0 14px;flex:none;min-width:0}
-body.music-side #musicDock{position:fixed;top:var(--dock-top,0px);left:var(--dock-left,15px);right:auto;bottom:auto;width:var(--dock-width,228px);max-width:none;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;z-index:105;clip-path:inset(var(--dock-clip-top,0px) 0 var(--dock-clip-bottom,0px) 0)}
 body.music-side #musicDock .music-head{gap:6px;min-height:30px;margin-bottom:8px}
 body.music-side #musicDock #musicTitle{font-size:12px;font-weight:650}
 body.music-side #musicDock .music-icon-btn{--square-control-size:29px;width:29px;height:29px;min-width:29px;min-height:29px;max-width:29px;max-height:29px;flex:0 0 29px;padding:0}
