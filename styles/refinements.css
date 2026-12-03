@@ -14,3 +14,6 @@ body.music-side #musicDock.music-disabled .music-head{margin-bottom:0}
 #app .club-page .club-notice .notice-summary-card,#app .club-page .club-notice .club-body.notice-markdown{width:100%;max-width:none;box-sizing:border-box}
 #app .club-page .club-notice .club-body.notice-markdown{margin:10px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-wrap:anywhere}
 @media(max-width:560px){#app .club-page .club-notice .club-body.notice-markdown{padding:12px}}
+
+#app .club-page .club-notice .notice-summary-card+.notice-body-section{margin:10px 0 0;padding:14px 16px}
+@media(max-width:560px){#app .club-page .club-notice .notice-summary-card+.notice-body-section{padding:12px}}
