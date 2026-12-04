@@ -1623,3 +1623,23 @@ body.music-side #musicDock .music-external{margin:0}
  #app #content .my-team-columns .my-compact-project{padding:12px;gap:10px}
  #app #content .my-compact-project-songs .regular-setlist-row{font-size:14px}
 }
+
+/* Inline participation and full, length-limited project introduction. */
+#app #content .project-wide-card .project-card-info>.tile-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#app #content .project-list-admin{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#app #content .project-wide-card .team-info-section .project-list-description{margin:0;padding:8px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+#app #content .project-wide-card .project-card-info>.team-info-section{overflow:visible}
+#app #content .project-inline-slot{align-items:center;min-height:36px;gap:6px}
+#app #content .project-slot-person{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
+#app #content .project-slot-person>button:not(.profile-link){min-height:28px;padding:3px 9px;font-size:12px;line-height:1.4;border-radius:6px}
+#app #content .project-slot-join:not(:disabled){background:var(--brand);color:var(--surface);border:1px solid transparent}
+#app #content .project-slot-leave{color:var(--muted)}
+#app #content .project-desc-count{font-size:12px;color:var(--muted);text-align:right}
+#app #content .project-desc-count.over-limit{color:var(--red,#b42318);font-weight:650}
+#app #content .project-limits-form{display:grid;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#app #content .project-limits-form label{display:grid;gap:5px;font-size:13px}
+#app #content .project-limits-form p{margin:0;font-size:12px}
+@media(min-width:1051px){
+ #app #content .my-team-columns .my-project-grid[data-project-count="1"]{grid-template-rows:minmax(0,1fr)}
+ #app #content .my-team-columns .my-project-grid:not([data-project-count="1"]):not([data-project-count="2"]){contain:none;grid-template-rows:none;grid-auto-rows:minmax(150px,auto)}
+}
