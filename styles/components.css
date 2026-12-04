@@ -1534,3 +1534,15 @@ body.music-side #musicDock .music-external{margin:0}
 #app>.workspace #content>.bk-month-toolbar:has(+details.bk-rules-unified){margin-bottom:var(--nested-card-space)}
 @media(max-width:560px){#app #content>details.bk-rules-unified{padding-inline:14px}#app #content>details.bk-rules-unified>.bk-rules-heading{font-size:15px;padding-block:13px}}
 @media(prefers-reduced-motion:reduce){#app #content .bk-rules-chevron{transition:none}}
+
+/* Align collection controls left and statistics right; keep DOM and keyboard order consistent. */
+#app #content .collection-toolbar>.collection-controls{margin:0;justify-content:flex-start}
+#app #content .collection-toolbar>.collection-summary{flex:1 1 auto;justify-content:flex-end;margin-left:auto}
+@media(max-width:760px){#app #content .collection-toolbar>.collection-summary{flex-basis:100%;justify-content:flex-start;margin-left:0}}
+/* My activity: regular and project team sections start on the same row. */
+#app #content .my-team-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start;gap:var(--card-space,18px);container-type:inline-size}
+#app #content .my-team-section{min-width:0}
+#app #content .my-team-section>.sectionTitle{margin-top:0}
+#app #content .my-team-columns .my-project-grid .project-wide-card{grid-template-columns:minmax(0,1fr)}
+@container (max-width:900px){#app #content .my-team-columns .project-card-tracks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1050px){#app #content .my-team-columns{grid-template-columns:minmax(0,1fr)}}
