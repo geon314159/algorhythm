@@ -1601,3 +1601,13 @@ body.music-side #musicDock .music-external{margin:0}
 #app #content .my-team-columns .my-compact-project{gap:6px;padding:10px 12px}
 #app #content .my-compact-project-songs{padding:3px 10px}
 #app #content .my-compact-project-songs .regular-setlist-row{min-height:24px;font-size:13px}
+
+/* Compact project cards: split metadata and setlist when the card itself has room. */
+#app #content .my-team-columns .my-project-grid{container-type:inline-size}
+@container (min-width:580px){
+ #app #content .my-team-columns .my-compact-project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto minmax(0,1fr);column-gap:12px;row-gap:8px;align-content:start;align-items:stretch}
+ #app #content .my-compact-project-head{grid-column:1/-1;grid-row:1}
+ #app #content .my-compact-project-info{grid-column:1;grid-row:2;align-content:start;min-height:0;overflow:auto}
+ #app #content .my-compact-project-songs{grid-column:2;grid-row:2;min-height:0;overflow:auto;align-content:start;padding:5px 12px}
+ #app #content .my-compact-project-songs .regular-setlist-row{min-height:28px}
+}
