@@ -133,3 +133,6 @@ dialog.maintenance-admin-dialog{width:min(94vw,620px);max-height:88vh;overflow:a
 
 /* The cleaning reminder has only one action; span both legacy action columns. */
 .bk-dialog .bk-detail-actions>button[data-maintenance-ok]:only-child{grid-column:1/-1;width:100%;justify-self:stretch}
+
+/* Cleaning reminders use a single explicit acknowledgment. */
+.bk-dialog.maintenance-reminder-dialog .maintenance-reminder-hint{font-size:12px;line-height:1.5;color:var(--muted);text-align:center;margin:8px 0 0;}
