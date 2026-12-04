@@ -98,3 +98,9 @@ dialog.maintenance-admin-dialog{width:min(94vw,620px);max-height:88vh;overflow:a
 #app .maintenance-note{font-size:11px}
 @media(max-width:760px){#app #content>.maintenance-card{padding:10px 12px}#app .maintenance-people{grid-template-columns:1fr}#app .maintenance-head>div:first-child{gap:3px 8px}#app .maintenance-person-actions{flex-basis:auto}#app .maintenance-person-info{flex:1 1 auto}}
 @media(max-width:370px){#app .maintenance-person-actions{flex-basis:100%;justify-content:flex-end}}
+
+/* Personal maintenance dates are informational, never reservation blocks. */
+.bk-month-day.bk-maintenance-day { box-shadow: inset 0 2px 0 #b66a20; }
+.bk-maintenance-marker { color: #a15413; background: rgba(190,120,35,.13); border-radius: 4px; font-size: .70rem; font-weight: 650; line-height: 1.25; padding: 2px 4px; margin: 2px 3px; overflow-wrap: anywhere; }
+[data-theme=dark] .bk-maintenance-marker { color: #ffc47f; }
+.bk-legend .bk-maintenance-legend i { background: #b66a20; }
