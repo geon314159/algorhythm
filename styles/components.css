@@ -1586,3 +1586,18 @@ body.music-side #musicDock .music-external{margin:0}
  #app #content .my-team-columns .my-project-grid>.my-empty-team-card{min-height:0;padding:12px;overflow:hidden}
  #app #content .my-team-columns .my-project-grid[data-project-count="3"],#app #content .my-team-columns .my-project-grid[data-project-count="4"]{contain:none;grid-template-rows:none;grid-auto-rows:auto}
 }
+
+/* Team-building responses are a private full-width field inside the owner's profile. */
+#app .profile-card>.assignment-own{margin:12px 0 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--quiet-surface,var(--surface));min-width:0}
+#app .profile-card>.assignment-own>h3{font-size:15px;font-weight:700;line-height:1.4;margin:0 0 8px;color:var(--ink)}
+#app .profile-card>.assignment-own>p{margin:0 0 10px;line-height:1.6}
+#app .profile-card>.assignment-own>.assignment-own-fields{gap:6px}
+#app #content .my-compact-project-info{display:grid;gap:0;min-width:0;border:1px solid var(--line);border-radius:9px;padding:5px 10px;background:var(--quiet-surface,var(--surface))}
+#app #content .my-compact-project-info>*{margin:0;padding:4px 0;font-size:12px;line-height:1.45;min-width:0}
+#app #content .my-compact-project-info>*+*{border-top:1px solid var(--line)}
+#app #content .my-compact-project-meta>span{color:var(--ink)}
+#app #content .my-compact-project-description{color:var(--muted);white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#app #content .my-compact-project-description .project-description-label{margin-right:4px;font-weight:400;color:var(--muted)}
+#app #content .my-team-columns .my-compact-project{gap:6px;padding:10px 12px}
+#app #content .my-compact-project-songs{padding:3px 10px}
+#app #content .my-compact-project-songs .regular-setlist-row{min-height:24px;font-size:13px}
