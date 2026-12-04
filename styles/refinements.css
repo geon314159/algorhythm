@@ -55,3 +55,7 @@ dialog.maintenance-admin-dialog{width:min(94vw,620px);max-height:88vh;overflow:a
 .maintenance-roster th,.maintenance-roster td{text-align:left;border-bottom:1px solid var(--line);padding:7px 6px}
 .maintenance-roster th{position:sticky;top:0;background:var(--surface)}
 @media(max-width:700px){#app #content>.maintenance-card{padding:15px}#app .maintenance-people{grid-template-columns:1fr}#app .maintenance-head{gap:8px}#app .maintenance-actions{gap:6px}}
+
+#app .maintenance-note{line-height:1.6;color:var(--muted)}
+.maintenance-share{font-size:13px;line-height:1.6;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--quiet-surface,var(--surface));color:var(--ink);overflow-wrap:anywhere}
+.bk-dialog .maintenance-share{font-size:12px}
