@@ -136,3 +136,10 @@ dialog.maintenance-admin-dialog{width:min(94vw,620px);max-height:88vh;overflow:a
 
 /* Cleaning reminders use a single explicit acknowledgment. */
 .bk-dialog.maintenance-reminder-dialog .maintenance-reminder-hint{font-size:12px;line-height:1.5;color:var(--muted);text-align:center;margin:8px 0 0;}
+
+/* Explicit management dates and reset confirmation. */
+.bk-dialog .maintenance-period-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bk-dialog .maintenance-period-fields>label{min-width:0}
+.bk-dialog .maintenance-reset-confirm{border:1px solid var(--red,#b42318);border-radius:8px;padding:10px;color:var(--red,#b42318);font-size:13px;line-height:1.5}
+.bk-dialog .maintenance-reset-confirm[hidden]{display:none}
+@media(max-width:420px){.bk-dialog .maintenance-period-fields{grid-template-columns:minmax(0,1fr)}}
