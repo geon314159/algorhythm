@@ -162,3 +162,74 @@ dialog.maintenance-admin-dialog{width:min(94vw,620px);max-height:88vh;overflow:a
 html[data-theme=dark] #app .sidebar .nav-task-dot{background:#68b5f1}
 .bk-dialog .maintenance-replacement-result,.maintenance-replacement-result{font-size:13px;line-height:1.5;color:var(--brand);margin:8px 0}
 @media(max-width:900px){#app .sidebar nav button[data-task-pending]{padding-right:17px}#app .sidebar nav button .nav-task-dot{right:5px;top:7px;transform:none;width:6px;height:6px;min-width:6px}}
+
+/* Responsive layout safety: intrinsic control sizes must not widen their grid tracks.
+   Keep overflow local to data tables, calendars and navigation, not entire pages. */
+#app>.workspace,#app #content,#app #content :is(.panel,.tile,.editor,.profile-card,.team-edit-block,.team-song-fields,.editor-song,.concert-song-edit,.reg-song,.project-card-info,.project-card-tracks,.mini-track,.my-team-section,.collection-toolbar,.collection-controls,.collection-summary,.assignment-table-panel,.af-settings,.profile-public-fields,.profile-field,.concert-meta,.maintenance-card,.maintenance-people,.maintenance-person,.bk-rules,.bk-month-calendar){min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+#app #content :is(form,fieldset,legend,label),dialog:not(#busy) :is(form,fieldset,legend,label){min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+#app #content fieldset,dialog fieldset{min-width:0}
+#app #content :is(.row,.actions,.page-actions,.tile-footer,.controls,.collection-controls,.assignment-head-actions,.maintenance-actions,.maintenance-person-actions)>*,dialog :is(.row,.actions,.site-dialog-actions,.bk-detail-actions,.maintenance-admin-row)>*{min-inline-size:0;max-inline-size:100%}
+#app #content :is(.team-name,.profile-value,.project-list-description,.description,.blurb,.concert-description,.regular-setlist-row,.assignment-text,.maintenance-person-info,.team-summary-line,.notice-body,.pagehead-copy,.project-card-info,.mini-track,.club-info-editor) {overflow-wrap:anywhere}
+#app #content :is(img,video,iframe),dialog :is(img,video,iframe){max-inline-size:100%}
+#app #content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea),dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea){box-sizing:border-box;min-inline-size:0;max-inline-size:100%}
+/* WebKit date/time controls have a native intrinsic width independent of grid min-width. */
+#app #content input:is([type=date],[type=datetime-local],[type=time],[type=month],[type=week]),dialog input:is([type=date],[type=datetime-local],[type=time],[type=month],[type=week]){display:block;box-sizing:border-box;width:100%;inline-size:100%;min-width:0;min-inline-size:0;max-width:100%;max-inline-size:100%;margin-inline:0;text-align:start}
+input:is([type=date],[type=datetime-local],[type=time],[type=month],[type=week])::-webkit-date-and-time-value{min-width:0;max-width:100%;text-align:start}
+input:is([type=date],[type=datetime-local],[type=time],[type=month],[type=week])::-webkit-datetime-edit{min-width:0;max-width:100%}
+dialog:is(.bk-dialog,.site-dialog,.maintenance-admin-dialog,.bk-admin-dialog,.social-dialog,.guest-login-dialog){box-sizing:border-box;min-width:0;max-width:calc(100% - 24px);max-inline-size:calc(100% - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:auto;overflow-wrap:anywhere}
+dialog:is(.bk-dialog,.site-dialog,.maintenance-admin-dialog,.bk-admin-dialog) form{grid-template-columns:minmax(0,1fr)}
+dialog:is(.bk-dialog,.site-dialog,.maintenance-admin-dialog,.bk-admin-dialog)>*,dialog:is(.bk-dialog,.site-dialog,.maintenance-admin-dialog,.bk-admin-dialog) form>*{min-width:0;max-width:100%}
+.bk-dialog .bk-dialog-head>h2{flex:1;min-width:0;overflow-wrap:anywhere}
+.bk-dialog .bk-dialog-head>[data-bk-close]{flex:0 0 auto}
+.bk-dialog .bk-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bk-dialog .maintenance-period-fields{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;width:100%;align-items:start;gap:12px}
+.bk-dialog :is(.maintenance-period-fields,.bk-two,.bk-clock-pair,.bk-clock-field,.fixed-pref-field,.bk-assignment)>*{min-width:0;max-width:100%}
+.bk-dialog .maintenance-roster,#app #content .assignment-table-scroll,#app #content .bk-month-calendar,#app #content .bk-calendar{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.bk-dialog .maintenance-roster table{min-width:460px}
+.bk-dialog .maintenance-admin-row{flex-wrap:wrap}
+.bk-dialog .maintenance-admin-row>span{flex:1 1 140px;min-width:0}
+.bk-dialog .maintenance-admin-row>button{flex:0 0 auto;max-width:100%;white-space:normal}
+@media(max-width:760px){
+ #app #content :is(.collection-toolbar,.maintenance-card,.settings-grid,.profile-fields,.my-team-columns,.concert-grid,.member-grid,.tile-grid,.club-page){min-width:0;max-width:100%}
+ #app #content :is(.page-actions,.assignment-head-actions,.maintenance-actions,.maintenance-person-actions,.tile-footer,.concert-footer,.form-section-heading,.reg-section-head){flex-wrap:wrap;max-width:100%}
+ #app #content :is(.page-actions,.assignment-head-actions,.maintenance-actions,.maintenance-person-actions,.tile-footer,.concert-footer) button{max-width:100%;white-space:normal;height:auto}
+ #app #content .collection-controls input{min-width:0;max-width:100%}
+ #app #content .collection-controls :is(#filter,#instrument,#memberSort,#profileFilter){min-width:0;max-width:100%;white-space:nowrap;text-overflow:ellipsis}
+ #app #content .assignment-filters>label{min-width:0;max-width:100%}
+ #app #content .assignment-filters select{min-width:0;max-width:100%}
+ #app #content .assignment-own-fields>div{grid-template-columns:minmax(0,1fr);gap:2px}
+ #app #content .assignment-own-fields :is(dt,dd){min-width:0;overflow-wrap:anywhere}
+ #app #content .project-wide-card .project-list-admin{min-width:0;flex-wrap:wrap}
+ #app #content .project-slot-person{min-width:0;max-width:100%;flex-wrap:wrap}
+ #app #content .project-wide-card .mini-people>.project-inline-slot{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+ #app #content .maintenance-person-info{min-width:0}
+ #app #content .maintenance-card .maintenance-person-actions{flex:1 1 100%;justify-content:flex-end}
+ #app #content .maintenance-card .maintenance-person-status{max-width:100%;white-space:normal}
+ #app #content .editor :is(.fieldgrid,.concert-fields,.club-field-grid){grid-template-columns:minmax(0,1fr)}
+ #app #content .af-settings :is(.af-pair,.af-option){grid-template-columns:minmax(0,1fr)}
+ #app #content .editor .editor-slot{grid-template-columns:minmax(0,1fr) auto}
+ #app #content .editor .editor-slot .role-control{grid-column:1/-1}
+ #app #content .editor .profile-song-row,#app #content .editor .profile-song-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--form-control-height,42px)}
+ #app #content .editor .profile-song-row>*{min-width:0}
+ #app #content :is(.editor,.club-info-editor,.af-settings,.music-config) input:not([type=checkbox]):not([type=radio]):not([type=range]),#app #content :is(.editor,.club-info-editor,.af-settings,.music-config) :is(select,textarea),dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px}
+ dialog:is(.bk-dialog,.site-dialog,.maintenance-admin-dialog,.bk-admin-dialog,.social-dialog,.guest-login-dialog){width:calc(100% - 24px);max-width:calc(100% - 24px);padding:16px;max-height:calc(100dvh - 24px)}
+ .bk-dialog .maintenance-period-fields{grid-template-columns:minmax(0,1fr)}
+ .bk-dialog .bk-two{grid-template-columns:minmax(0,1fr)}
+ .bk-dialog .bk-clock{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto minmax(0,1fr) auto;gap:4px}
+ .bk-dialog .bk-clock select{min-width:0;max-width:100%;font-size:16px}
+ .bk-dialog .bk-clock-unit{font-size:11px}
+ .bk-dialog .maintenance-check>span{min-width:0;overflow-wrap:anywhere}
+ .bk-dialog .bk-detail-actions{gap:8px}
+ .bk-dialog .bk-detail-actions>button{min-width:0;max-width:100%;white-space:normal;height:auto}
+ .site-dialog-actions{flex-wrap:wrap}
+ .site-dialog-actions>button{flex:1 1 76px}
+}
+@media(max-width:380px){
+ dialog:is(.bk-dialog,.site-dialog,.maintenance-admin-dialog,.bk-admin-dialog,.social-dialog,.guest-login-dialog){width:calc(100% - 16px);max-width:calc(100% - 16px);padding:12px}
+ #app #content .collection-controls select,#app #content .collection-controls :is(#filter,#instrument,#memberSort,#profileFilter){flex:1 1 calc(50% - 4px);width:auto}
+ #app #content .project-limits-summary{grid-template-columns:minmax(0,1fr)}
+ #app #content .profile-card>.row{gap:8px}
+ #app #content .editor .profile-song-head,#app #content .editor .profile-song-row{gap:4px}
+ .bk-dialog .fixed-pref-field{padding:8px}
+ .bk-dialog .bk-clock select{padding-left:4px!important;padding-right:15px!important;background-position:right 2px center!important;background-size:10px 10px!important}
+}
