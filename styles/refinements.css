@@ -143,3 +143,5 @@ dialog.maintenance-admin-dialog{width:min(94vw,620px);max-height:88vh;overflow:a
 .bk-dialog .maintenance-reset-confirm{border:1px solid var(--red,#b42318);border-radius:8px;padding:10px;color:var(--red,#b42318);font-size:13px;line-height:1.5}
 .bk-dialog .maintenance-reset-confirm[hidden]{display:none}
 @media(max-width:420px){.bk-dialog .maintenance-period-fields{grid-template-columns:minmax(0,1fr)}}
+
+.bk-dialog .maintenance-roster td:last-child{white-space:nowrap}.bk-dialog .maintenance-roster td:last-child>button{min-height:28px;padding:4px 9px;font-size:12px}.bk-dialog .maintenance-admin-section details>summary{cursor:pointer;font-weight:650;padding:6px 0}

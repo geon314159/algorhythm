@@ -1643,3 +1643,21 @@ body.music-side #musicDock .music-external{margin:0}
  #app #content .my-team-columns .my-project-grid[data-project-count="1"]{grid-template-rows:minmax(0,1fr)}
  #app #content .my-team-columns .my-project-grid:not([data-project-count="1"]):not([data-project-count="2"]){contain:none;grid-template-rows:none;grid-auto-rows:minmax(150px,auto)}
 }
+
+/* Equal-height, compact session actions; avoid oversized or wrapped labels. */
+#app #content .project-wide-card .mini-people>.project-inline-slot{min-height:38px;padding-block:5px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:8px}
+#app #content .project-slot-person{flex-wrap:nowrap;gap:8px;min-width:0}
+#app #content .project-slot-person>b{min-width:0;overflow-wrap:anywhere}
+#app #content .project-slot-person>button:not(.profile-link){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none;min-width:64px;min-height:28px;height:28px;padding:0 9px;font-size:12px;line-height:1;white-space:nowrap;border-radius:6px;font-weight:650}
+#app #content .project-slot-person>button.project-slot-join:not(:disabled){background:#305f79;color:#fff;border:1px solid #305f79}
+#app #content .project-slot-person>button.project-slot-join:not(:disabled):hover{background:#234a61}
+#app #content .project-slot-person>button.project-slot-leave{border:1px solid var(--line);background:transparent;color:var(--muted)}
+#app .admin-settings-grid #recruit.danger{background:#b73737;color:#fff;border:1px solid #b73737}
+#app .admin-settings-grid #recruit.danger:hover:not(:disabled){background:#962929;border-color:#962929;color:#fff}
+#app .project-limits-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#app .project-limits-summary>div{display:flex;flex-direction:column;gap:5px;min-width:0;background:var(--quiet-surface);padding:10px 12px;border-radius:8px}
+#app .project-limits-summary>div>span{font-size:12px;color:var(--muted)}
+#app .project-limits-summary>div>strong{font-size:17px;color:var(--ink)}
+#app .project-limits-summary>button{grid-column:1/-1;justify-self:end;min-height:36px}
+#app #content .pagehead .page-actions>#ctOrder,#app #content .pagehead .page-actions>#ctReopen{order:10}
+@media(max-width:480px){#app #content .project-wide-card .mini-people>.project-inline-slot{gap:6px}#app #content .project-slot-person{flex-wrap:wrap}#app #content .project-slot-person>button:not(.profile-link){min-width:58px;padding-inline:6px}}
