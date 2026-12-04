@@ -1661,3 +1661,10 @@ body.music-side #musicDock .music-external{margin:0}
 #app .project-limits-summary>button{grid-column:1/-1;justify-self:end;min-height:36px}
 #app #content .pagehead .page-actions>#ctOrder,#app #content .pagehead .page-actions>#ctReopen{order:10}
 @media(max-width:480px){#app #content .project-wide-card .mini-people>.project-inline-slot{gap:6px}#app #content .project-slot-person{flex-wrap:wrap}#app #content .project-slot-person>button:not(.profile-link){min-width:58px;padding-inline:6px}}
+
+/* Match participation controls to the width of a three-character Korean name. */
+#app #content .project-slot-person>button.project-slot-join:not(.profile-link){min-width:0;width:3em;height:24px;min-height:24px;padding:0;font-size:inherit;font-weight:650;line-height:1;border-radius:5px}
+#app #content .project-slot-person>button.project-slot-join:disabled{width:auto;min-width:3em;padding-inline:4px;font-size:12px}
+#app #content .project-slot-person>button.project-slot-leave{min-width:0;width:auto;height:24px;min-height:24px;padding:0 5px;font-size:12px}
+#app #content .project-wide-card .mini-people>.project-inline-slot{min-height:30px;padding-block:4px}
+html[lang="en"] #app #content .project-slot-person>button.project-slot-join:not(.profile-link){width:auto;min-width:3em;padding-inline:4px}

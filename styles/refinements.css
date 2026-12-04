@@ -145,3 +145,11 @@ dialog.maintenance-admin-dialog{width:min(94vw,620px);max-height:88vh;overflow:a
 @media(max-width:420px){.bk-dialog .maintenance-period-fields{grid-template-columns:minmax(0,1fr)}}
 
 .bk-dialog .maintenance-roster td:last-child{white-space:nowrap}.bk-dialog .maintenance-roster td:last-child>button{min-height:28px;padding:4px 9px;font-size:12px}.bk-dialog .maintenance-admin-section details>summary{cursor:pointer;font-weight:650;padding:6px 0}
+
+/* Cleaning reminder: emphasize the dates and reserve whitespace above the acknowledgment. */
+.bk-dialog.maintenance-reminder-dialog{padding-bottom:20px}
+.bk-dialog.maintenance-reminder-dialog>p.maintenance-deadline{color:var(--red,#b42318);font-weight:650;margin-bottom:0}
+.bk-dialog.maintenance-reminder-dialog>p.maintenance-deadline strong{color:inherit}
+.bk-dialog.maintenance-reminder-dialog>.bk-detail-actions{margin:22px 0 0}
+.bk-dialog.maintenance-reminder-dialog>.maintenance-reminder-hint{margin:8px 0 0}
+.bk-dialog.maintenance-reminder-dialog>.bk-error:empty{display:none;margin:0;padding:0;min-height:0}
