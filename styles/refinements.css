@@ -130,3 +130,6 @@ dialog.maintenance-admin-dialog{width:min(94vw,620px);max-height:88vh;overflow:a
 [data-theme=dark] #app .maintenance-card .maintenance-person{--duty-bg:#1d3443;--duty-border:#36596c;--duty-accent:#75b4d6;--duty-name:#c0e6fa}
 [data-theme=dark] #app .maintenance-card .maintenance-person.is-done{--duty-bg:#203b30;--duty-border:#3b6550;--duty-accent:#7dc49a;--duty-name:#bce8cc}
 [data-theme=dark] #app .maintenance-card .maintenance-person.is-inactive{--duty-bg:var(--quiet-surface,var(--surface));--duty-border:var(--line);--duty-accent:var(--muted);--duty-name:inherit}
+
+/* The cleaning reminder has only one action; span both legacy action columns. */
+.bk-dialog .bk-detail-actions>button[data-maintenance-ok]:only-child{grid-column:1/-1;width:100%;justify-self:stretch}
