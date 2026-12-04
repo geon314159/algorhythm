@@ -1602,12 +1602,24 @@ body.music-side #musicDock .music-external{margin:0}
 #app #content .my-compact-project-songs{padding:3px 10px}
 #app #content .my-compact-project-songs .regular-setlist-row{min-height:24px;font-size:13px}
 
-/* Compact project cards: split metadata and setlist when the card itself has room. */
+/* Compact activity cards: consistent inset spacing and a setlist that occupies the remaining height. */
 #app #content .my-team-columns .my-project-grid{container-type:inline-size}
-@container (min-width:580px){
- #app #content .my-team-columns .my-compact-project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto minmax(0,1fr);column-gap:12px;row-gap:8px;align-content:start;align-items:stretch}
+#app #content .my-team-columns .my-compact-project{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(64px,1fr);gap:12px;padding:16px 18px;align-content:stretch;align-items:stretch}
+#app #content .my-compact-project-head{min-width:0;align-self:center;gap:8px}
+#app #content .my-compact-project-info{align-content:start;padding:8px 12px;min-width:0;min-height:0}
+#app #content .my-compact-project-info>*{padding:6px 0;font-size:13px;line-height:1.5}
+#app #content .my-compact-project-songs{display:grid;grid-auto-rows:minmax(40px,1fr);align-content:stretch;min-height:0;padding:8px 14px;overflow:auto}
+#app #content .my-compact-project-songs .regular-setlist-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-content:center;min-height:40px;padding:8px 2px;font-size:15px;font-weight:500;line-height:1.5;box-sizing:border-box}
+#app #content .my-compact-project-songs .regular-setlist-number{font-size:12px}
+#app #content .my-compact-project-songs .regular-setlist-row>a,#app #content .my-compact-project-songs .regular-setlist-row>span:not(.regular-setlist-number){white-space:normal;overflow-wrap:anywhere;font-weight:550;line-height:1.5}
+#app #content .my-compact-project-songs>p{align-self:center;text-align:center}
+@container (min-width:440px){
+ #app #content .my-team-columns .my-compact-project{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
  #app #content .my-compact-project-head{grid-column:1/-1;grid-row:1}
- #app #content .my-compact-project-info{grid-column:1;grid-row:2;align-content:start;min-height:0;overflow:auto}
- #app #content .my-compact-project-songs{grid-column:2;grid-row:2;min-height:0;overflow:auto;align-content:start;padding:5px 12px}
- #app #content .my-compact-project-songs .regular-setlist-row{min-height:28px}
+ #app #content .my-compact-project-info{grid-column:1;grid-row:2;grid-template-rows:auto auto minmax(0,1fr);align-content:stretch;overflow:auto}
+ #app #content .my-compact-project-songs{grid-column:2;grid-row:2;min-height:0}
+}
+@media(max-width:560px){
+ #app #content .my-team-columns .my-compact-project{padding:12px;gap:10px}
+ #app #content .my-compact-project-songs .regular-setlist-row{font-size:14px}
 }
