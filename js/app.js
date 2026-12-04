@@ -259,10 +259,12 @@ function assignmentOwnHtml(){
  const L=albumText,p=data.myTeamPreferences||{},sem=data.config.semester,label=assignmentCountLabel(p.songCount);
  return `<section class="panel assignment-own"><div class="row"><h2>${L('팀 빌딩 기간 공개 내용','Team-building information')}</h2><span class="spacer"></span><span class="muted">${esc(sem)}</span></div><p class="muted">${p.semester===sem&&p.avoid&&assignmentCountCurrent(p.songCount)?L('팀 빌딩 기간에만 편성표를 통해 공개됩니다.','Visible only through the published team-building table.'):L('이번 학기 필수 응답을 아직 완료하지 않았습니다. 프로필 수정에서 입력해 주세요.','Complete the required responses for this semester in Edit profile.')}</p>${p.semester===sem?`<dl class="assignment-own-fields"><div><dt>${esc(afText('avoidColumn'))}</dt><dd>${esc(p.avoid||L('미응답','Not answered'))}</dd></div><div><dt>${esc(afText('countColumn'))}</dt><dd>${esc(label||L('미응답','Not answered'))}</dd></div></dl>`:''}</section>`;
 }
-const assignmentExpanded={admin:true,regular:false};
+function assignmentDisclosureState(){const state={admin:true,regular:false};try{for(const key of Object.keys(state)){const value=localStorage.getItem('algAssignmentExpanded:'+key);if(value==='true'||value==='false')state[key]=value==='true';}}catch(_){}return state;}
+const assignmentExpanded=assignmentDisclosureState();
+function saveAssignmentDisclosure(key,show){if(key!=='admin'&&key!=='regular')return;assignmentExpanded[key]=show;try{localStorage.setItem('algAssignmentExpanded:'+key,String(show));}catch(_){}}
 function bindAssignmentDisclosure(){
  const toggle=$('assignmentToggle'),body=$('assignmentTableBody'),settingsToggle=$('assignmentSettingsToggle'),settings=$('assignmentSettingsPanel'),L=albumText;
- if(toggle&&body){const key=body.dataset.assignmentLocation;toggle.onclick=()=>{if(busy)return;const show=body.hidden;body.hidden=!show;assignmentExpanded[key]=show;toggle.setAttribute('aria-expanded',String(show));toggle.textContent=show?L('표 접기','Collapse table'):L('표 펼치기','Expand table');if(show)revealUI(body,210,5);};}
+ if(toggle&&body){const key=body.dataset.assignmentLocation;toggle.onclick=()=>{if(busy)return;const show=body.hidden;body.hidden=!show;saveAssignmentDisclosure(key,show);toggle.setAttribute('aria-expanded',String(show));toggle.textContent=show?L('표 접기','Collapse table'):L('표 펼치기','Expand table');if(show)revealUI(body,210,5);};}
  if(settingsToggle&&settings){settingsToggle.onclick=()=>{if(busy)return;const show=settings.hidden;settings.hidden=!show;settingsToggle.setAttribute('aria-expanded',String(show));settingsToggle.textContent=show?L('질문지 수정 닫기','Close question editor'):L('질문지 및 선택지 수정','Edit questions and options');if(show)revealUI(settings,210,5);};}
 }
 function assignmentTableHtml(location='regular'){
