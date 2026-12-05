@@ -254,5 +254,15 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
 #app #content .maintenance-card .maintenance-person-actions>button{white-space:nowrap}
 @media(max-width:370px){#app #content .maintenance-card .maintenance-person-actions{flex:1 1 100%;margin-left:auto;justify-content:flex-end}}
 
-#app #content .maintenance-card .maintenance-person>.maintenance-review-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:5px;min-height:28px;padding:4px 8px;font-size:11px;line-height:1.4;white-space:nowrap;border-radius:7px;background:#305f79;color:#fff;border-color:#305f79}
-#app #content .maintenance-card .maintenance-person>.maintenance-review-button:hover:not(:disabled){background:#234a61;border-color:#234a61}
+#app #content .maintenance-card .maintenance-person-controls>.maintenance-review-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:5px;min-height:28px;padding:4px 8px;font-size:11px;line-height:1.4;white-space:nowrap;border-radius:7px;background:#305f79;color:#fff;border-color:#305f79}
+#app #content .maintenance-card .maintenance-person-controls>.maintenance-review-button:hover:not(:disabled){background:#234a61;border-color:#234a61}
+
+/* The status/review and completion controls are one right-aligned group. */
+#app #content .maintenance-card .maintenance-person>.maintenance-person-info{flex:1 1 auto;min-width:0}
+#app #content .maintenance-card .maintenance-person-controls{display:flex;flex:0 1 auto;align-items:center;justify-content:flex-end;gap:8px;margin-inline-start:auto;min-width:0;max-width:100%;flex-wrap:wrap}
+#app #content .maintenance-card .maintenance-person-controls>.maintenance-person-status{margin:0;white-space:nowrap}
+#app #content .maintenance-card .maintenance-person-controls>.maintenance-person-actions{display:flex;flex:0 0 auto;margin:0;gap:5px;align-items:center}
+#app #content .maintenance-card .maintenance-person-controls :is(.maintenance-review-button,[data-maintenance-complete]){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:72px;min-height:28px;height:28px;padding:0 8px;font-size:11px;font-weight:650;line-height:1.4;border-radius:7px;white-space:nowrap;flex:0 0 auto}
+#app #content .maintenance-card .maintenance-person-controls>.maintenance-review-button{gap:4px}
+#app #content .maintenance-card .maintenance-review-button>.item-task-dot{flex:0 0 5px;width:5px;height:5px}
+@media(max-width:370px){#app #content .maintenance-card .maintenance-person-controls{gap:6px}#app #content .maintenance-card .maintenance-person-controls>.maintenance-person-actions{flex:0 1 auto}}
