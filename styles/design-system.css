@@ -184,7 +184,7 @@ dialog.site-dialog .site-dialog-form>[hidden],dialog .bk-error:empty{display:non
 #app #content .club-page :is(.notice-summary-card,.notice-body-section,.club-body.notice-markdown){padding:var(--ds-inner-pad);border-radius:var(--ds-radius-inner)}
 #app #content .club-page .notice-summary-card+.notice-body-section{margin-top:var(--nested-card-space);padding:var(--ds-inner-pad)}
 #app #content .club-page{--home-section-space:var(--card-space);--home-section-extra:0px;gap:var(--card-space)}
-#app #content .club-page>.home-contact-footer{margin-top:0;padding-top:var(--card-space)}
+
 #app #content .club-page .performance-head h3,#app #content .club-page .notice-card-head h3{font-size:var(--ds-text-section);line-height:var(--ds-leading-tight)}
 #app #content .profile-card .profile-fields{gap:var(--nested-card-space);margin-top:var(--nested-card-space)}
 #app #content .profile-card :is(.profile-field,.assignment-own){padding:var(--ds-inner-pad);border-radius:var(--ds-radius-inner)}
@@ -223,3 +223,11 @@ dialog.site-dialog .site-dialog-form>[hidden],dialog .bk-error:empty{display:non
  #app #content .collection-controls :is(input,select),#app #content .guide-search-label input,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:var(--ds-mobile-input-size)}
 }
 @media(max-width:560px){:root{--ds-dialog-gap:var(--ds-space-3)}}
+
+/* Shared footer: outside the content grid, exactly once for all views.
+   Home alone displays the existing editable contact details. */
+#app>.workspace>.site-footer{box-sizing:border-box;width:100%;max-width:var(--page-max);min-width:0;margin:var(--card-space) auto 0;padding:var(--nested-card-space) 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:var(--ds-text-caption);line-height:var(--ds-leading-prose);text-align:right}
+#app .site-footer .home-footer-credit{font-size:var(--ds-text-caption);line-height:var(--ds-leading-prose);gap:var(--ds-space-1)}
+#app #content .profile-card-title{margin:0;font-size:var(--ds-text-section);line-height:var(--ds-leading-tight)}
+#app #content .profile-card .profile-empty{margin:var(--nested-card-space) 0 0}
+dialog.site-dialog .form-error{color:var(--red);font-size:var(--ds-text-small)}
