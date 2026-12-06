@@ -417,3 +417,17 @@ html[data-theme=dark] [data-vinyl-theme="rose"]{--vinyl-bg:#3D3039}
 html[data-theme=dark] [data-vinyl-theme="amber"]{--vinyl-bg:#403429}
 [data-vinyl-theme="navy"]{--vinyl-bg:#E3E8F2}
 html[data-theme=dark] [data-vinyl-theme="navy"]{--vinyl-bg:#252D40}
+
+/* Vinyl tonearm: restrained brushed-metal profile with theme-matched accents.
+   Pivot geometry and the original cue/rotation timing remain unchanged. */
+.turntable-loader .record-arm{filter:drop-shadow(0 1px 1px rgb(0 0 0 / .23));}
+.turntable-loader[data-vinyl-color="blue"]{--alg-arm-accent:#8CA2B3}
+.turntable-loader[data-vinyl-color="green"]{--alg-arm-accent:#91AA99}
+.turntable-loader[data-vinyl-color="purple"]{--alg-arm-accent:#A69AB9}
+.turntable-loader[data-vinyl-color="red"]{--alg-arm-accent:#B68E99}
+.turntable-loader[data-vinyl-color="teal"]{--alg-arm-accent:#87ABA8}
+.turntable-loader[data-vinyl-color="olive"]{--alg-arm-accent:#A3AB85}
+.turntable-loader[data-vinyl-color="lavender"]{--alg-arm-accent:#B1A5CB}
+.turntable-loader[data-vinyl-color="rose"]{--alg-arm-accent:#BE9BAF}
+.turntable-loader[data-vinyl-color="amber"]{--alg-arm-accent:#C3A775}
+.turntable-loader[data-vinyl-color="navy"]{--alg-arm-accent:#91A3C3}
