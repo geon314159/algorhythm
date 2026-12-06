@@ -144,7 +144,7 @@ test('vinyl parts share a half-unit outline and disc has one outer circle withou
 
 test('login dialog has branded header, opt-in device guidance and preserves remember choice on retry',()=>{
  const login=extract('openGuestLogin');
- assert.ok(login.includes('guest-login-header')&&login.includes('guest-login-logo')&&login.includes('guest-login-brand'));
+ assert.ok(login.includes('guest-login-header')&&!login.includes('guest-login-logo')&&login.includes('guest-login-brand')&&login.includes('<h2 id="guest-login-title">Log in</h2>'));
  assert.ok(login.includes('rememberChecked=false')&&login.includes('aria-describedby="rememberLoginHint"'));
  assert.ok(login.includes('openGuestLogin(loginError,remember)'));
  assert.ok(login.includes("d.querySelector('#password').focus()"));

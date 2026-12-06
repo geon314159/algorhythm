@@ -270,8 +270,7 @@ dialog.site-dialog .form-error{color:var(--red);font-size:var(--ds-text-small)}
 
 /* Branded sign-in: shared shell, typography and controls; no decorative glow. */
 dialog.site-dialog.guest-login-dialog>.site-dialog-form{gap:var(--ds-space-5)}
-dialog.guest-login-dialog .guest-login-header{display:flex;align-items:center;gap:var(--ds-space-3);min-width:0;padding-bottom:var(--ds-space-4);border-bottom:1px solid var(--line)}
-dialog.guest-login-dialog .guest-login-logo{display:block;width:40px;height:40px;object-fit:contain;flex:none;border-radius:var(--ds-radius-inner)}
+dialog.guest-login-dialog .guest-login-header{display:block;min-width:0;padding-bottom:var(--ds-space-4);border-bottom:1px solid var(--line)}
 dialog.guest-login-dialog .guest-login-heading{display:grid;gap:var(--ds-space-1);min-width:0}
 dialog.guest-login-dialog .guest-login-brand{margin:0;font-size:var(--ds-text-caption);font-weight:550;line-height:var(--ds-leading-body);color:var(--muted);overflow-wrap:anywhere}
 dialog.guest-login-dialog .guest-login-heading>h2{margin:0;font-size:var(--ds-text-card);font-weight:700;line-height:var(--ds-leading-tight);letter-spacing:-.025em}
