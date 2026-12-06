@@ -431,3 +431,29 @@ html[data-theme=dark] [data-vinyl-theme="navy"]{--vinyl-bg:#252D40}
 .turntable-loader[data-vinyl-color="rose"]{--alg-arm-accent:#BE9BAF}
 .turntable-loader[data-vinyl-color="amber"]{--alg-arm-accent:#C3A775}
 .turntable-loader[data-vinyl-color="navy"]{--alg-arm-accent:#91A3C3}
+
+/* Booking label: reserve the same 13 monospace characters for every time range. */
+.bk-month-event .bk-event-time{display:inline-flex;flex:0 0 13ch;width:13ch;min-width:13ch;overflow:visible;white-space:pre;letter-spacing:0;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums;line-height:1.25}
+.bk-month-event .bk-event-time>span{flex:none;overflow:visible;white-space:pre;text-overflow:clip}
+.bk-month-event .bk-event-name{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .bk-month-day .bk-month-event{display:flex!important;justify-content:flex-start;align-items:center!important;gap:4px!important}
+.bk-day-detail .bk-month-event .bk-event-name{white-space:normal;overflow-wrap:anywhere}
+.bk-day-detail .bk-month-event .bk-event-time>span{white-space:pre}
+@container(max-width:1100px){
+ #app .bk-month-day .bk-month-event{display:grid!important;grid-template-columns:5px minmax(0,1fr);column-gap:4px!important;row-gap:2px!important;justify-content:stretch;align-items:start!important;font-size:11px!important}
+ #app .bk-month-day .bk-month-event i{grid-column:1;grid-row:1;align-self:start;margin-top:4px;min-width:5px;max-width:5px;width:5px;min-height:5px;max-height:5px;height:5px}
+ #app .bk-month-day .bk-event-time{grid-column:2;grid-row:1;overflow:visible}
+ #app .bk-month-day .bk-event-name{grid-column:2;grid-row:2}
+}
+@container(max-width:740px){
+ #app .bk-month-day .bk-event-time{display:grid;grid-template-columns:5ch 1.5ch;grid-template-rows:auto auto;width:6.5ch;min-width:6.5ch;max-width:100%;letter-spacing:0}
+ #app .bk-month-day .bk-time-start{grid-column:1;grid-row:1}
+ #app .bk-month-day .bk-time-dash{grid-column:2;grid-row:1;justify-self:start;white-space:nowrap;font-size:0}
+ #app .bk-month-day .bk-time-dash::after{content:"-";font-size:11px}
+ #app .bk-month-day .bk-time-end{grid-column:1;grid-row:2}
+}
+@container(max-width:440px){
+ #app .bk-month-day .bk-month-event{grid-template-columns:3px minmax(0,1fr);column-gap:2px!important;font-size:9px!important}
+ #app .bk-month-day .bk-month-event i{width:3px;min-width:3px;max-width:3px;height:3px;min-height:3px;max-height:3px;margin-top:4px}
+ #app .bk-month-day .bk-time-dash::after{font-size:9px}
+}
