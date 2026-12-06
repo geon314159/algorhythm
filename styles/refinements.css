@@ -366,9 +366,9 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
  body:has(#siteRefresh.is-refreshing) #busy .turntable-loader{--disc-size:clamp(44px,6vw,68px)}
 }
 
-/* Match the album-to-content separation to the footer section spacing. The divider
-   already has a grid gap on each side; subtract one gap from the extra margin. */
-#app #content .club-page{--home-section-space:48px}
-#app #content .club-page>.home-section-divider{margin-block:calc(max(0px,var(--home-section-space) - var(--card-space,14px)) / 2);}
-#app #content .club-page>.home-contact-footer{margin-top:var(--home-section-space)}
+/* Equal distance from each divider to both neighboring content areas.
+   The grid already contributes one row gap on either side. */
+#app #content .club-page{--home-section-space:48px;--home-section-extra:max(0px,calc(var(--home-section-space) - var(--card-space,14px)))}
+#app #content .club-page>.home-section-divider{margin-block:var(--home-section-extra)}
+#app #content .club-page>.home-contact-footer{margin-top:var(--home-section-extra);padding-top:var(--home-section-space)}
 @media(max-width:600px){#app #content .club-page{--home-section-space:32px}}
