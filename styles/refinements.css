@@ -370,5 +370,8 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
    The grid already contributes one row gap on either side. */
 #app #content .club-page{--home-section-space:48px;--home-section-extra:max(0px,calc(var(--home-section-space) - var(--card-space,14px)))}
 #app #content .club-page>.home-section-divider{margin-block:var(--home-section-extra)}
+/* The 24px pagination button has a centered 7px visible dot. Compensate
+   its 8.5px invisible bottom hit area, without shrinking the touch target. */
+#app #content .club-page:has(>.album-archive .album-dots:not([hidden]))>.home-section-divider{margin-block-start:max(0px,calc(var(--home-section-extra) - 8.5px))}
 #app #content .club-page>.home-contact-footer{margin-top:var(--home-section-extra);padding-top:var(--home-section-space)}
 @media(max-width:600px){#app #content .club-page{--home-section-space:32px}}
