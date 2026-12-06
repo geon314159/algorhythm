@@ -122,3 +122,6 @@ html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){-
 #app #content>.regular-overview{display:grid;gap:var(--nested-card-space);padding:var(--ds-panel-pad);border-radius:var(--ds-radius-card);min-width:0}
 #app #content .regular-overview>.regular-principles{margin:0;padding:0;border:0;background:transparent;border-radius:0}
 #app #content .regular-overview>.coverage{margin:0;padding:var(--nested-card-space) 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+
+/* Emphasize the key selection principle without introducing a new visual hierarchy. */
+#app #content .regular-principles .regular-principles-emphasis{font-weight:650;color:var(--brand)}
