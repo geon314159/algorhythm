@@ -68,7 +68,7 @@ function hideBoot(){window.algVinyl.hideBoot();}
 
 
 async function finishInitialBoot(){
- const boot=$('bootScreen');if(boot.hidden)return;const remaining=Math.min(120,Number(boot.dataset.spinReadyAt||0)-Date.now());if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));if(boot.hidden)return;
+ const boot=$('bootScreen');if(boot.hidden)return;const shownAt=Number(boot.dataset.shownAt)||Date.now(),minimum=data?.guest?1000:0;const remaining=Math.max(minimum-(Date.now()-shownAt),Math.min(120,Number(boot.dataset.spinReadyAt||0)-Date.now()));if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));if(boot.hidden)return;
  // The album has its own loading state; never block the entire workspace on Drive.
  // Fade the same overlay away; never rebuild or change its record during this wait.
  if(!boot.hidden&&typeof boot.animate==='function'){
@@ -710,7 +710,7 @@ let albumAnchor=0;
 let albumPaused=false;
 const ALBUM_INTERVAL=10000, ALBUM_FADE_MS=900, ALBUM_CACHE_LIMIT=16, ALBUM_WARM_COUNT=1;
 let albumSession=null, loginAlbumRoot=null, initialPublic=null;
-function ensureAlbumBootstrap(){if(!initialPublic)initialPublic=startupRPC('publicBootstrap',{albumOnly:true,compactFirst:matchMedia('(max-width:600px)').matches||navigator.connection?.saveData===true}).catch(()=>null);return initialPublic;}
+function ensureAlbumBootstrap(){if(!initialPublic){const early=window.algTakePublicPrefetch?.('publicBootstrap');initialPublic=(early||startupRPC('publicBootstrap',{albumOnly:true,compactFirst:matchMedia('(max-width:600px)').matches||navigator.connection?.saveData===true})).catch(()=>null);}return initialPublic;}
 function albumText(ko,en){return lang==='en'?en:ko;}
 // Shared public album, in-memory only. Never persist photo bytes in browser storage.
 function resetAlbumCache(){albumSession=null;albumSelectedYear='';albumSelectedIndex=0;albumAnchor=0;albumPaused=false;}
@@ -1356,7 +1356,7 @@ const bkOriginalAdmin=renderAdmin;renderAdmin=function(){
  document.documentElement.lang=lang;initActionPolish();
  token=readSession();const saved=token;const initialRoute=siteRouteRead();if(initialRoute.tab!=='club'||initialRoute.project||initialRoute.profile)pendingLoginRoute=initialRoute;
  // Both requests are dispatched before either is awaited. Public response never contains member data.
- const homeRequest=saved?null:startupRPC('publicHome').catch(()=>null);
+ const homeRequest=saved?null:(window.algTakePublicPrefetch?.('publicHome')||startupRPC('publicHome')).catch(()=>null);
  if(!saved||initialRoute.tab==='club')ensureAlbumBootstrap();
  if(saved){showBoot();try{data=await startupRPC('snapshot');semester=data.config.semester;siteRouteApply(initialRoute);pendingLoginRoute=null;}catch(e){enterGuest();err=lang==='en'?'Please log in again.':'다시 로그인해 주세요.';}}
  else enterGuest();
@@ -1365,5 +1365,5 @@ const bkOriginalAdmin=renderAdmin;renderAdmin=function(){
   let publicData=r;if(!publicData?.music){try{publicData=await startupRPC('publicHome');}catch(_){} }
   if(data?.guest&&publicData){data.music=publicData.music||data.music;data.clubNotice=publicData.clubNotice||null;data.social=publicData.social||data.social;data.footerContacts=publicData.footerContacts||null;data.publicReady=true;refreshPublicNotice();syncMusicDock();bindMusic();}
  });
- try{render();window.algStartupReady();bkWarm();}catch(e){window.algStartupError(e.message||e);}finally{await finishInitialBoot();}
+ try{render();window.algStartupReady();if(data?.guest)warmAlbums();else bkWarm();}catch(e){window.algStartupError(e.message||e);}finally{await finishInitialBoot();}
 })();
