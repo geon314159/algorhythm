@@ -359,3 +359,9 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
 #app #content #footerContactsEdit{align-self:flex-end;flex:none;min-height:28px;font-size:11px;padding:3px 8px;margin:0}
 .footer-contacts-dialog{max-height:calc(100dvh - 32px);overflow:auto}
 @media(max-width:600px){#app #content .club-page>.home-contact-footer{margin-top:32px;padding-top:14px}#app #content .home-footer-contact{gap:2px 6px}#app #content .home-footer-main{gap:8px}}
+
+/* Slightly smaller refresh vinyl on mobile; desktop and other loaders stay unchanged. */
+@media(max-width:760px){
+ #bootScreen .turntable-loader{--disc-size:min(240px,55vw,52vh)}
+ body:has(#siteRefresh.is-refreshing) #busy .turntable-loader{--disc-size:clamp(44px,6vw,68px)}
+}
