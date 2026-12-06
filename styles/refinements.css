@@ -347,19 +347,19 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
 }
 
 /* Quiet public home footer: a separate, right-aligned final grid row. */
-#app #content .club-page>.home-contact-footer{grid-column:1/-1;justify-self:stretch;align-self:end;box-sizing:border-box;min-width:0;width:100%;margin:48px 0 0;padding:18px 0 4px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.6;text-align:right}
-#app #content .home-footer-main{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 8px;min-width:0}
-#app #content .home-footer-contacts{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:0;max-width:100%}
-#app #content .home-footer-contact{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:3px 9px;min-width:0;max-width:100%}
-#app #content .home-footer-label{font-size:12px;font-weight:600;color:var(--muted)}
-#app #content .home-footer-value{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px 8px;min-width:0;max-width:100%}
-#app #content .home-footer-value a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;word-break:break-word}
-#app #content .home-footer-value a:hover{color:var(--ink)}
-#app #content .home-footer-credit{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:11px;color:var(--muted)}
-#app #content .home-footer-main>.footer-edit-control{display:flex;flex:0 0 auto;align-self:center;align-items:center;justify-content:center;margin:0;min-height:0}
-#app #content .home-footer-main:has(.footer-edit-control) .home-footer-contacts{max-width:calc(100% - 40px)}
+
+#app .site-footer .home-footer-main{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 8px;min-width:0}
+#app .site-footer .home-footer-contacts{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:0;max-width:100%}
+#app .site-footer .home-footer-contact{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:3px 9px;min-width:0;max-width:100%}
+#app .site-footer .home-footer-label{font-size:12px;font-weight:600;color:var(--muted)}
+#app .site-footer .home-footer-value{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px 8px;min-width:0;max-width:100%}
+#app .site-footer .home-footer-value a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;word-break:break-word}
+#app .site-footer .home-footer-value a:hover{color:var(--ink)}
+#app .site-footer .home-footer-credit{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:11px;color:var(--muted)}
+#app .site-footer .home-footer-main>.footer-edit-control{display:flex;flex:0 0 auto;align-self:center;align-items:center;justify-content:center;margin:0;min-height:0}
+#app .site-footer .home-footer-main:has(.footer-edit-control) .home-footer-contacts{max-width:calc(100% - 40px)}
 .footer-contacts-dialog{max-height:calc(100dvh - 32px);overflow:auto}
-@media(max-width:600px){#app #content .club-page>.home-contact-footer{margin-top:32px;padding-top:14px}#app #content .home-footer-contact{gap:2px 6px}#app #content .home-footer-main{gap:8px}}
+@media(max-width:600px){#app .site-footer .home-footer-contact{gap:2px 6px}#app .site-footer .home-footer-main{gap:8px}}
 
 /* Slightly smaller refresh vinyl on mobile; desktop and other loaders stay unchanged. */
 @media(max-width:760px){
@@ -377,8 +377,8 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
 /* Keep the lower divider aligned to the visible card edge and first footer text.
    Small footer text has approximately 3px of invisible leading above its glyphs. */
 #app #content .club-page :is(.home-link-row,.performance-card){margin-block-end:0}
-#app #content .club-page>.home-contact-footer{margin-top:var(--home-section-extra);padding-top:calc(var(--home-section-space) - 3px)}
-#app #content .home-footer-contact,#app #content .home-footer-credit{line-height:1.5}
+
+#app .site-footer .home-footer-contact,#app .site-footer .home-footer-credit{line-height:1.5}
 @media(max-width:600px){#app #content .club-page{--home-section-space:32px}}
 
 /* Shared static record art for empty cards and notice whitespace only. */
