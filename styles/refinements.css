@@ -266,3 +266,20 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
 #app #content .maintenance-card .maintenance-person-controls>.maintenance-review-button{gap:4px}
 #app #content .maintenance-card .maintenance-review-button>.item-task-dot{flex:0 0 5px;width:5px;height:5px}
 @media(max-width:370px){#app #content .maintenance-card .maintenance-person-controls{gap:6px}#app #content .maintenance-card .maintenance-person-controls>.maintenance-person-actions{flex:0 1 auto}}
+
+/* Administrator reference guide, responsive and searchable. */
+#app #content .guide-intro,#app #content .guide-section{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#app #content .guide-intro h2{margin:0 0 8px}
+#app #content .guide-search-label{display:grid;gap:6px;font-size:13px;font-weight:600;margin:16px 0 12px}
+#app #content #guideSearch{box-sizing:border-box;width:100%;max-width:440px;min-width:0;min-height:40px}
+#app #content .guide-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+#app #content .guide-index>button{text-align:left;font-size:13px;white-space:normal;font-weight:500}
+#app #content .guide-sections{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+#app #content .guide-section{scroll-margin-top:145px}
+#app #content .guide-section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#app #content .guide-section-head h2{margin:0;min-width:0;font-size:20px}
+#app #content .guide-entry{border-top:1px solid var(--line);padding:12px 0 0;margin:12px 0 0}
+#app #content .guide-entry h3{font-size:14px;margin:0 0 6px;color:var(--ink)}
+#app #content .guide-entry p{font-size:13px;line-height:1.75;color:var(--muted);margin:0;white-space:normal}
+#app #content .guide-section[hidden],#app #content .guide-entry[hidden]{display:none!important}
+@media(max-width:760px){#app #content #guideSearch{font-size:16px}#app #content .guide-section{scroll-margin-top:190px}#app #content .guide-section-head h2{font-size:17px}}
