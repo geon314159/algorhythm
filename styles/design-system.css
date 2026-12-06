@@ -9,6 +9,7 @@
  --ds-row-pad:var(--ds-space-2);--ds-row-pad-compact:7px;
  --ds-inner-pad:var(--ds-space-3);--ds-inner-pad-compact:10px;
  --ds-card-pad:var(--ds-space-4);--ds-panel-pad:var(--ds-space-6);--ds-compact-pad:var(--ds-space-3);
+ --ds-action-gap:var(--ds-space-3);
  --ds-control-height:42px;--ds-action-height:40px;--ds-small-control-height:36px;
  --ds-roster-row-height:42px;--ds-setlist-row-height:24px;--ds-setlist-height:162px;
  --card-space:var(--ds-space-6);--group-space:var(--ds-space-8);--nested-card-space:var(--ds-space-4);
@@ -101,7 +102,21 @@ html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){-
 #app #content .concert-meta>.concert-application-deadline>strong{color:var(--red);font-weight:700}
 
 /* Booking guidelines follow the calendar and legend. */
-#app #content>details.bk-rules-unified{margin:var(--card-space) 0 0}
+/* Booking page: one spacing owner for major blocks; no accumulated margins. */
+#app>.workspace[data-view=booking]>#content{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--card-space);align-content:start}
+#app>.workspace[data-view=booking]>#content>:is(.pagehead,.maintenance-card,.bk-month-toolbar,#bkCalendar,details.bk-rules-unified){margin-block:0;min-width:0}
+#app>.workspace[data-view=booking]>.topbar{margin-bottom:var(--nested-card-space)}
+#app>.workspace .pagehead>.page-actions,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead>.page-actions{gap:var(--ds-action-gap)}
+#app>.workspace[data-view=booking] #content>.pagehead{gap:var(--nested-card-space)}
+#app>.workspace[data-view=booking] #content>.maintenance-card{padding:var(--ds-card-pad);gap:var(--ds-space-3);border-radius:var(--ds-radius-card)}
+#app>.workspace[data-view=booking] #content .maintenance-head{gap:var(--ds-action-gap)}
+#app>.workspace[data-view=booking] #content .maintenance-head>div:first-child{gap:var(--ds-space-1) var(--ds-action-gap)}
+#app>.workspace[data-view=booking] #content :is(.maintenance-actions,.maintenance-person-controls,.maintenance-person-actions){gap:var(--ds-action-gap)}
+#app>.workspace[data-view=booking] #content>.bk-month-toolbar{gap:var(--ds-action-gap)}
+#app>.workspace[data-view=booking] #content>.bk-month-toolbar #bkRange{margin:0}
+#app>.workspace[data-view=booking] #content #bkCalendar .bk-legend{margin-block:var(--nested-card-space) 0;gap:var(--ds-space-2) var(--nested-card-space)}
+#app>.workspace[data-view=booking] #content>details.bk-rules-unified{padding-inline:var(--ds-card-pad)}
+@media(max-width:560px){:root{--ds-action-gap:var(--ds-space-2)}}
 
 /* Regular team overview: principles and live coverage share one panel. */
 #app #content>.regular-overview{display:grid;gap:var(--nested-card-space);padding:var(--ds-panel-pad);border-radius:var(--ds-radius-card);min-width:0}

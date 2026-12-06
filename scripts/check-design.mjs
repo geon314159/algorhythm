@@ -23,4 +23,6 @@ assert(app.includes('class="concert-application-deadline"'));
 assert(design.includes('.concert-application-deadline>strong{color:var(--red)'));
 assert(app.includes('<div id="bkCalendar"></div>${bkRules()}'),'Booking guidelines must follow the calendar');
 assert(app.includes('regularPrinciplesHtml()+coverageHtml()+\'</section>\''),'Regular overview combines principles and coverage');
+assert(design.includes('grid-template-columns:minmax(0,1fr);gap:var(--card-space);align-content:start'),'Booking major sections use shared spacing');
+assert(design.includes('--ds-action-gap:var(--ds-space-3)'),'Shared action spacing missing');
 console.log('Design contract PASS: '+known.size+' tokens, '+managed.length+' aliases. Browser visual QA still required.');
