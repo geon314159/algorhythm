@@ -104,3 +104,16 @@ test('home footer pairs credit and contacts without extra scroll clearance',()=>
  assert.ok(css.includes('>.site-footer>.home-footer-credit{grid-column:1;grid-row:1'));
  assert.ok(css.includes('>.site-footer>.home-footer-main{grid-column:2;grid-row:1'));
 });
+
+test('temporary startup failures retain credentials and only actual auth failures clear them',()=>{
+ const check=new Function(extract('isAuthFailure')+';return isAuthFailure;')();
+ assert.ok(check(new Error('로그인 세션이 만료되었습니다. 다시 로그인하세요.')));
+ assert.ok(!check(new Error('Server HTTP 503'))&&!check(new Error('서버 응답이 지연되었습니다.')));
+ assert.ok(src.includes('data=await restoreSessionSnapshot(initialRoute)'));
+ assert.ok(src.includes("if(isAuthFailure(e)){enterGuest();"));
+ assert.ok(src.includes("keepSession(token,remember,Number(r.expiresAt))"));
+ assert.ok(src.includes("localStorage.removeItem('algRememberSession')"));
+ const boot=fs.readFileSync(path.join(root,'js/bootstrap.js'),'utf8');
+ assert.ok(boot.includes('window.algStartupBegin')&&boot.includes('if(!started&&!ready)'));
+ assert.ok(!boot.includes('resetStartup'));
+});

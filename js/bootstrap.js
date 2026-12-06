@@ -73,7 +73,7 @@ let last='';try{last=sessionStorage.getItem('algLastVinylTheme')||'';}catch(_){}
 let pageTheme=null;
 function standardTheme(){return palette.find(t=>t.id===DEFAULT_VINYL_THEME);}
 function pick(){const options=palette.filter(t=>t.id!==last);const theme=options[Math.floor(Math.random()*options.length)];last=theme.id;try{sessionStorage.setItem('algLastVinylTheme',last);}catch(_){}return theme;}
-function markup(theme){return `<span class="turntable-loader" data-vinyl-color="${theme.id}" aria-hidden="true"><span class="boot-record" style="--alg-active-vinyl:url('${vinylArt(theme)}')"></span><svg class="record-arm" viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false"><circle cx="101" cy="15" r="8" fill="#222c35" stroke="#121212" stroke-width="2"/><circle cx="101" cy="15" r="8" fill="none" stroke="var(--alg-arm-accent,#8ca2b3)" stroke-width="1.1"/><circle cx="101" cy="15" r="5.3" fill="var(--alg-arm-accent,#8ca2b3)" fill-opacity=".27" stroke="var(--alg-arm-accent,#8ca2b3)" stroke-width=".6"/><path d="M101 15 L103 54 Q103 62 98 69 L87 81" stroke="#121212" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M101 15 L103 54 Q103 62 98 69 L87 81" stroke="var(--alg-arm-accent,#8ca2b3)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M101 19 L102 54 Q102 61 97 68 L87 80" stroke="#e1ebf0" stroke-opacity=".42" stroke-width=".75" stroke-linecap="round"/><circle cx="101" cy="15" r="2.5" fill="#28333d" stroke="var(--alg-arm-accent,#8ca2b3)" stroke-width=".7"/><path d="M90 76 L81 85 L86 90 L95 82Z" fill="var(--alg-arm-accent,#8ca2b3)" stroke="#121212" stroke-width=".5" stroke-linejoin="round"/><path d="M84 89 L81 92" stroke="#121212" stroke-width="2" stroke-linecap="round"/><path d="M84 89 L81 92" stroke="#c1d2dc" stroke-width="1.1" stroke-linecap="round"/></svg></span>`;}
+function markup(theme){return `<span class="turntable-loader" data-vinyl-color="${theme.id}" aria-hidden="true"><span class="boot-record" style="--alg-active-vinyl:url('${vinylArt(theme)}')"></span><svg class="record-arm" viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false"><circle cx="101" cy="15" r="8" fill="#222c35" stroke="#121212" stroke-width="2"/><circle cx="101" cy="15" r="8" fill="none" stroke="var(--alg-arm-accent,#8ca2b3)" stroke-width="1.1"/><circle cx="101" cy="15" r="5.3" fill="var(--alg-arm-accent,#8ca2b3)" fill-opacity=".27" stroke="var(--alg-arm-accent,#8ca2b3)" stroke-width=".6"/><path d="M99.5 15 L101.55 54 Q102 61 96.8 67.8 L91.65 75.9 L90 76 L81 85 L83.5 87.5 L80.25 91.25 Q79.5 92 80.25 92.75 Q81 93.5 81.75 92.75 L85 89.5 L86 90 L95 82 L94.15 80.9 L99.2 69.6 Q105 62 104.45 54 L102.5 15Z" fill="var(--alg-arm-accent,#8ca2b3)" stroke="#121212" stroke-width=".8" stroke-linejoin="round"/><path d="M100.8 20 L102.8 54 Q103.2 61.8 98 68 L92.5 79" stroke="#e1ebf0" stroke-opacity=".42" stroke-width=".65" stroke-linecap="round"/><path d="M84 89 L81 92" stroke="#c1d2dc" stroke-width="1.05" stroke-linecap="round"/><circle cx="101" cy="15" r="2.5" fill="#28333d" stroke="var(--alg-arm-accent,#8ca2b3)" stroke-width=".7"/></svg></span>`;}
 
 function spinRecord(record){
  if(!record||record._algCueStarted)return;
@@ -112,28 +112,30 @@ showBoot();
 
 
 (function(){
-  var ready=false, timer;
+  var ready=false, started=false, failed=false, timer;
   function report(message){
-    clearTimeout(timer);
+    if(failed)return;
+    failed=true;ready=true;clearTimeout(timer);
     var app=document.getElementById('app');
-    var boot=document.getElementById('bootScreen');
-    var busy=document.getElementById('busy');
-    if(boot)boot.hidden=true;if(busy)busy.hidden=true;
-    app.innerHTML='<section class="login"><div class="eyebrow">ALGORHYTHM</div><h1>페이지를 불러오지 못했습니다.</h1><p class="muted" id="startupError"></p><div class="actions"><button type="button" id="retryStartup" class="primary">다시 시도</button><button type="button" id="resetStartup">로그인 세션 초기화</button></div></section>';
+    if(window.algVinyl)window.algVinyl.hideBoot();
+    var busy=document.getElementById('busy');if(busy)busy.hidden=true;
+    app.innerHTML='<section class="login"><div class="eyebrow">ALGORHYTHM</div><h1>페이지를 불러오지 못했습니다.</h1><p class="muted" id="startupError"></p><div class="actions"><button type="button" id="retryStartup" class="primary">다시 시도</button></div></section>';
     document.getElementById('startupError').textContent=String(message||'페이지 초기화 오류').slice(0,300);
     document.getElementById('retryStartup').onclick=function(){location.reload();};
-    document.getElementById('resetStartup').onclick=function(){try{sessionStorage.removeItem('algToken');}catch(e){}location.reload();};
   }
+  window.algStartupBegin=function(){started=true;clearTimeout(timer);};
   window.algStartupReady=function(){ready=true;clearTimeout(timer);};
   window.algStartupError=report;
-  window.addEventListener('error',function(e){if(!ready&&e.message)report(e.message);});
-  window.addEventListener('unhandledrejection',function(e){if(!ready)report(e.reason&&e.reason.message||e.reason);});
-  timer=setTimeout(function(){report('초기화 응답이 지연되고 있습니다.');},35000);
+  // Only fatal app loading errors use this page. Background album/music failures
+  // must not replace a workspace whose session is still being restored.
+  window.addEventListener('error',function(e){if(!ready&&!started&&e.message)report(e.message);});
+  window.addEventListener('unhandledrejection',function(e){if(!ready&&!started)report(e.reason&&e.reason.message||e.reason);});
+  timer=setTimeout(function(){if(!started&&!ready)report('초기화 응답이 지연되고 있습니다.');},35000);
 })();
 
 /* Guest startup prefetch. No credentials or member data are requested. */
 (function(){
- let saved=false;try{saved=!!sessionStorage.getItem('algToken');}catch(_){}
+ let saved=false;try{const remembered=JSON.parse(localStorage.getItem('algRememberSession')||'null');saved=!!sessionStorage.getItem('algToken')||!!(remembered?.token&&remembered.expiresAt>Date.now());}catch(_){}
  if(saved||!window.ALG_API_URL||typeof fetch!=='function')return;
  if(typeof google!=='undefined'&&google.script&&google.script.run)return;
  const requests=new Map();

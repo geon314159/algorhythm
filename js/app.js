@@ -59,7 +59,11 @@ function bindLanguage(){bindTheme();bindRefresh();const b=document.getElementByI
 Object.defineProperty(Element.prototype,'localizedHTML',{configurable:true,set(value){this.innerHTML=tr(value)}});
 
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/[가-힣]/g,c=>lang==='en'?'&#'+c.charCodeAt(0)+';':c);const statuses=['모집 중','활동 중','활동 완료'],roles=['보컬','기타','베이스','건반','드럼'];let profileEdit=null,profileDetail=null,profileScroll=0;let token='',data=null,tab='club',semester='',filter='전체',query='',instrument='',edit=null,memberEdit=null,err='',notice='',busy=false;
-function readSession(){try{return sessionStorage.getItem('algToken')||''}catch(_){return ''}}function keepSession(t){try{sessionStorage.setItem('algToken',t)}catch(_){}}function clearSession(){try{sessionStorage.removeItem('algToken')}catch(_){}}
+function readSession(){let current='';try{current=sessionStorage.getItem('algToken')||'';}catch(_){}if(current)return current;try{const saved=JSON.parse(localStorage.getItem('algRememberSession')||'null');if(saved&&typeof saved.token==='string'&&saved.expiresAt>Date.now())return saved.token;localStorage.removeItem('algRememberSession');}catch(_){}return '';}
+function keepSession(t,remember=false,expiresAt=0){try{sessionStorage.setItem('algToken',t);}catch(_){}try{if(remember&&Number.isFinite(expiresAt)&&expiresAt>Date.now())localStorage.setItem('algRememberSession',JSON.stringify({token:t,expiresAt}));else localStorage.removeItem('algRememberSession');}catch(_){}}
+function clearSession(){try{sessionStorage.removeItem('algToken');}catch(_){}try{localStorage.removeItem('algRememberSession');}catch(_){}}
+function isAuthFailure(e){const message=String(e?.message||e||'').replace(/^Error:\s*/,'');return e?.code==='SESSION_EXPIRED'||e?.code==='MEMBER_ACCESS_CHANGED'||message==='로그인 세션이 만료되었습니다. 다시 로그인하세요.'||message==='활동 회원 자격이 변경되었습니다. 다시 로그인하세요.'||message==='다시 로그인하세요.';}
+async function restoreSessionSnapshot(route){let error;for(let i=0;i<2;i++){try{const v=await rpc('snapshot',refreshSnapshotArgs(route),{timeout:25000});if(!v?.config?.semester||!v?.me||v.guest)throw Error(albumText('회원 정보를 확인할 수 없습니다.','Invalid member snapshot.'));return v;}catch(e){if(isAuthFailure(e))throw e;error=e;if(i===0)await new Promise(resolve=>setTimeout(resolve,350));}}throw error;}
 const canWrite=()=>!!data&&!data.guest&&(data.me.admin||data.me.readOnly!==true);
 const selfName=()=>data?.me.name||memberName(data?.me.memberId);
 function vinylLoader(theme){return window.algVinyl.markup(theme||window.algVinyl.pick());}
@@ -120,7 +124,7 @@ async function rpc(action,payload={},options={}){
  finally{if(track)endMutationLoading();}
 }
 function setBusy(v){busy=v;runLoading=v;syncMutationLoader();const full=!$('bootScreen').hidden;const form=$('loginForm');if(form){form.classList.toggle('is-authenticating',v);form.setAttribute('aria-busy',String(v));const btn=form.querySelector('button.primary');if(v&&!full&&btn&&!btn.querySelector('.turntable-loader')){btn.dataset.label=btn.textContent;btn.innerHTML=vinylLoader();window.algVinyl.spinWithin(btn);btn.setAttribute('aria-label',btn.dataset.label);}else if(!v&&btn?.dataset.label){btn.textContent=btn.dataset.label;delete btn.dataset.label;btn.removeAttribute('aria-label');}}document.querySelectorAll('button').forEach(b=>{if(b.closest('#musicDock'))return;if(v){b.dataset.wasDisabled=b.disabled?'1':'0';b.disabled=true}else if(b.dataset.wasDisabled!==undefined){b.disabled=b.dataset.wasDisabled==='1';delete b.dataset.wasDisabled}})}
-async function run(fn){if(busy)return;err='';notice='';setBusy(true);try{await fn()}catch(e){err=String(e.message||e);if(err.includes('세션이 만료')||err.includes('활동 회원 자격이 변경')){token='';data=null;profileEdit=null;profileDetail=null;edit=null;regularEdit=null;memberEdit=null;clubEdit=null;clubInfoEdit=null;concertEdit=null;detail=null;clearSession();await loadGuest();warmAlbums()}}finally{setBusy(false);try{render()}catch(e){console.error(e);window.algStartupError(e.message||e);}finally{await finishInitialBoot();bkWarm()}}}
+async function run(fn){if(busy)return;err='';notice='';setBusy(true);try{await fn()}catch(e){err=String(e.message||e);if(isAuthFailure(e)){token='';data=null;profileEdit=null;profileDetail=null;edit=null;regularEdit=null;memberEdit=null;clubEdit=null;clubInfoEdit=null;concertEdit=null;detail=null;clearSession();await loadGuest();warmAlbums()}}finally{setBusy(false);try{render()}catch(e){console.error(e);window.algStartupError(e.message||e);}finally{await finishInitialBoot();bkWarm()}}}
 const opt=(v,l,s)=>`<option value="${esc(v)}" ${v===s?'selected':''}>${uiEsc(l)}</option>`;const member=id=>data?.members.find(m=>m.id===id),memberName=id=>member(id)?.name||(id?'비활동 회원':'미정');function profileName(id){const m=member(id);return m&&m.active?`<button type="button" class="profile-link" data-profile="${esc(m.id)}" title="${esc(m.name)} 프로필 보기">${esc(m.name)}</button>`:uiEsc(memberName(id))}function activeOptions(selected,empty='모집 중'){return opt('',empty,selected)+(selected&&!member(selected)?opt(selected,'비활동 회원 (기존 배정)',selected):'')+data.members.filter(m=>m.active).sort(bySession).map(m=>`<option value="${esc(m.id)}" ${m.id===selected?'selected':''}>${esc(m.name)}${m.session?' · '+displayRole(m.session):''}</option>`).join('')}
 function msg(){return (err?`<div class="alert error" role="alert">${uiEsc(err)}</div>`:'')+(notice?`<div class="alert" role="status">${uiEsc(notice)}</div>`:'')}
 function participates(p,id){return !!id&&(p.leaderId===id||p.songs.some(s=>s.slots.some(t=>t.memberId===id)))}function currentProjects(){return data.projects.filter(p=>p.semester===data.config.semester)}function participation(id){return currentProjects().filter(p=>participates(p,id))}function canEdit(p){return canWrite()&&p.semester===data.config.semester&&(data.me.admin||p.leaderId===data.me.memberId)}function title(p){return p.name||p.songs[0].title}function recruitmentLabel(s){return s===statuses[1]||s==='모집 완료 (활동 중)'?albumText('활동 중','Active'):s===statuses[2]?albumText('활동 완료','Completed'):albumText('모집 중','Recruiting');}
@@ -588,11 +592,11 @@ function openGuestLogin(initialError=''){
  if(activeDialog||busy||!$('bootScreen').hidden)return;
  const d=document.createElement('dialog');d.className='site-dialog guest-login-dialog';d.setAttribute('aria-labelledby','guest-login-title');
  const L=albumText;
- d.innerHTML=`<form id="loginForm" class="site-dialog-form"><h2 id="guest-login-title">${L('로그인','Log in')}</h2><label>${L('학번 또는 관리자 비밀번호','Student ID or administrator password')}<input id="password" type="password" required autocomplete="current-password" placeholder="${L('학번 또는 비밀번호','Student ID or password')}"></label><p id="guestLoginError" role="alert" class="form-error" hidden></p><div class="site-dialog-actions"><button type="button" data-cancel>${L('취소','Cancel')}</button><button class="primary" type="submit">${L('로그인','Log in')}</button></div></form>`;
+ d.innerHTML=`<form id="loginForm" class="site-dialog-form"><h2 id="guest-login-title">${L('로그인','Log in')}</h2><label>${L('학번 또는 관리자 비밀번호','Student ID or administrator password')}<input id="password" type="password" required autocomplete="current-password" placeholder="${L('학번 또는 비밀번호','Student ID or password')}"></label><label class="remember-login"><input id="rememberLogin" type="checkbox">${L('로그인 유지','Keep me signed in')}</label><p id="guestLoginError" role="alert" class="form-error" hidden></p><div class="site-dialog-actions"><button type="button" data-cancel>${L('취소','Cancel')}</button><button class="primary" type="submit">${L('로그인','Log in')}</button></div></form>`;
  activeDialog=d;document.body.append(d);d.querySelector('[data-cancel]').onclick=()=>d.close();d.addEventListener('close',()=>{if(activeDialog===d)activeDialog=null;d.remove();},{once:true});
  d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
  d.querySelector('form').onsubmit=async e=>{e.preventDefault();if(busy)return;
-  const input=d.querySelector('input'),password=input.value,loginRoute=pendingLoginRoute||siteRouteCurrent();
+  const input=d.querySelector('input'),password=input.value,remember=d.querySelector('#rememberLogin').checked,loginRoute=pendingLoginRoute||siteRouteCurrent();
   busy=true;
   // Close the modal before showing the full-screen loader: native dialogs
   // occupy the top layer and would otherwise cover the vinyl overlay.
@@ -602,8 +606,8 @@ function openGuestLogin(initialError=''){
   try{
    showBoot();
    await window.algVinyl.afterPaint();
-   const r=await startupRPC('login',{password,...refreshSnapshotArgs(loginRoute)});if(!r?.token||!r?.data)throw new Error(L('로그인에 실패했습니다.','Login failed.'));
-   loginAlbumRoot=$('albumArchive');token=r.token;data=r.data;keepSession(token);authenticated=true;semester=data.config.semester;tab='club';pendingLoginRoute=null;siteRouteApply(loginRoute);consumeBookingSnapshot();err='';notice='';
+   const r=await startupRPC('login',{password,remember,...refreshSnapshotArgs(loginRoute)});if(!r?.token||!r?.data)throw new Error(L('로그인에 실패했습니다.','Login failed.'));
+   loginAlbumRoot=$('albumArchive');token=r.token;data=r.data;keepSession(token,remember,Number(r.expiresAt));authenticated=true;semester=data.config.semester;tab='club';pendingLoginRoute=null;siteRouteApply(loginRoute);consumeBookingSnapshot();err='';notice='';
    render();
   }catch(e){if(!authenticated)loginError=String(e.message||e);else{console.error(e);window.algStartupError(e.message||e);}}
   finally{
@@ -1380,12 +1384,12 @@ const bkOriginalAdmin=renderAdmin;renderAdmin=function(){
 };
 
 (async()=>{
- document.documentElement.lang=lang;initActionPolish();
+ window.algStartupBegin?.();document.documentElement.lang=lang;initActionPolish();
  token=readSession();const saved=token;const initialRoute=siteRouteRead();if(initialRoute.tab!=='club'&&initialRoute.tab!=='booking'||initialRoute.project||initialRoute.profile)pendingLoginRoute=initialRoute;
  // Both requests are dispatched before either is awaited. Public response never contains member data.
  const homeRequest=saved?null:(window.algTakePublicPrefetch?.('publicHome')||startupRPC('publicHome')).catch(()=>null);
  if(!saved||initialRoute.tab==='club')ensureAlbumBootstrap();
- if(saved){showBoot();try{data=await startupRPC('snapshot',refreshSnapshotArgs(initialRoute));semester=data.config.semester;siteRouteApply(initialRoute);consumeBookingSnapshot();pendingLoginRoute=null;}catch(e){enterGuest();err=lang==='en'?'Please log in again.':'다시 로그인해 주세요.';}}
+ if(saved){showBoot();try{data=await restoreSessionSnapshot(initialRoute);semester=data.config.semester;siteRouteApply(initialRoute);consumeBookingSnapshot();pendingLoginRoute=null;}catch(e){if(isAuthFailure(e)){enterGuest();err=lang==='en'?'Please log in again.':'다시 로그인해 주세요.';}else{window.algStartupError(albumText('로그인 정보를 확인하지 못했습니다. 로그인 정보는 유지됩니다. 다시 시도해 주세요.','Could not verify your session. Your sign-in is preserved. Please retry.'));return;}}}
  else enterGuest();
  if(data?.guest&&initialRoute.tab==='booking')siteRouteApply(initialRoute);
  (homeRequest||Promise.resolve(null)).then(async r=>{
@@ -1393,5 +1397,5 @@ const bkOriginalAdmin=renderAdmin;renderAdmin=function(){
   let publicData=r;if(!publicData?.music){try{publicData=await startupRPC('publicHome');}catch(_){} }
   if(data?.guest&&publicData){data.music=publicData.music||data.music;data.clubNotice=publicData.clubNotice||null;data.social=publicData.social||data.social;data.footerContacts=publicData.footerContacts||null;data.publicReady=true;refreshPublicNotice();syncMusicDock();bindMusic();}
  });
- try{render();window.algStartupReady();if(data?.guest)warmAlbums();else bkWarm();}catch(e){window.algStartupError(e.message||e);}finally{await finishInitialBoot();}
+ try{render();window.algStartupReady();if(data?.guest)warmAlbums();else bkWarm();}catch(e){window.algStartupError(e.message||e);return;}finally{if(!$('startupError'))await finishInitialBoot();}
 })();

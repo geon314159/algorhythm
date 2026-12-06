@@ -267,3 +267,7 @@ dialog.site-dialog .form-error{color:var(--red);font-size:var(--ds-text-small)}
  #app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer>.home-footer-main{grid-column:1;grid-row:2;justify-self:start;text-align:left}
  #app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer :is(.home-footer-contacts,.home-footer-contact,.home-footer-value){align-items:flex-start;justify-content:flex-start}
 }
+
+/* Opt-in persistent sign-in uses a compact, ordinary checkbox. */
+#app .remember-login,dialog.guest-login-dialog form label.remember-login{display:flex;align-items:center;gap:var(--ds-space-2);font-size:var(--ds-text-small);line-height:var(--ds-leading-body);font-weight:400;margin:0}
+dialog.guest-login-dialog .remember-login>input[type=checkbox]{width:16px;height:16px;min-height:0;min-width:0;margin:0;padding:0;accent-color:var(--brand);flex:none}
