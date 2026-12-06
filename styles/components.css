@@ -33,7 +33,7 @@
 @media(max-width:430px){.club-social-links,.has-performance .club-social-links{grid-template-columns:1fr}.club-fee-details div{grid-template-columns:68px minmax(0,1fr)}}
 
 /* Booking v15 — unified interface and accessibility refinements */
-:root{--brand:var(--alg-fg-305f79,var(--alg-brand-steel-blue));--ui-gap:clamp(12px,1.15vw,18px);--ui-pad:clamp(15px,1.45vw,22px)}
+:root{--brand:var(--alg-fg-305f79,var(--alg-brand-steel-blue));}
 #app .pagehead{margin-bottom:var(--ui-gap);gap:12px;align-items:flex-end}
 #app .pagehead h1{line-height:1.14;letter-spacing:-.035em}
 #app .pagehead p{max-width:70ch;line-height:1.55}
@@ -192,7 +192,7 @@ html[data-theme=dark] .member-genres .profile-chip{background:#303840;color:#dbe
 @media(max-width:345px){.club-social-grid.has-performance .club-social-links,.club-social-grid:not(.has-performance) .club-social-links{grid-template-columns:1fr}}
 
 /* Booking v17 — editorial layout, clear page hierarchy and purposeful motion */
-:root{--layout-space:clamp(16px,2.1vw,30px);--section-space:clamp(22px,3vw,36px);--panel-radius:14px;--quiet-surface:var(--alg-bg-f7f7f9,#f7f7f9)}
+
 #app>.workspace:not([data-view=club]):not([data-view=booking]){padding-top:20px;padding-inline:var(--layout-space);padding-bottom:64px}
 
 #app .topbar{padding-bottom:8px;margin-bottom:8px;min-height:40px}
@@ -1055,7 +1055,7 @@ body.music-open #app{scrollbar-gutter:stable}
 
 
 /* Shared form metrics; artist always precedes song title in structured song displays. */
-:root{--form-label-size:13px;--form-text-size:14px;--form-control-height:42px;--form-label-gap:6px;--form-gap:16px;--form-inner-gap:12px;--form-control-radius:9px;--status-track-width:280px;--status-track-height:6px}
+
 #app :is(.editor,.club-notice,.music-config,.af-settings) form,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form{min-width:0;font-size:var(--form-text-size);line-height:1.5}
 #app .editor>h2,#app .profile-editor>h2,#app .club-info-editor>h2,#app .club-info-editor form>h2{font-size:21px;line-height:1.4;margin:0 0 14px;font-weight:700}
 #app .editor>p.muted,#app .editor .form-intro{font-size:12px;line-height:1.6;margin:0 0 18px}
@@ -1229,7 +1229,7 @@ body.music-open #app{scrollbar-gutter:stable}
 #app #content .assignment-table-scroll .assignment-table tbody tr[data-assignment-row]>*{padding-block:7px}
 #app #content .regular-tile{--roster-row-height:42px;gap:0;min-width:0}
 #app #content .regular-tile>h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:27px;margin:0 0 5px}
-#app #content .regular-tile>.team-info-section{box-sizing:border-box;height:60px;min-height:60px;margin:8px 0 12px;padding:8px 12px;align-content:center}
+#app #content .regular-tile>.team-info-section{box-sizing:border-box;margin:8px 0 12px;padding:8px 12px;align-content:center}
 #app #content .regular-tile>.team-info-section .subline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;overflow-wrap:anywhere}
 #app #content .regular-tile>.people{box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--roster-rows,3),var(--roster-row-height));grid-auto-rows:var(--roster-row-height);align-content:start;align-items:stretch;gap:0 12px;padding:8px 11px;margin:0 0 9px;flex:none}
 #app #content .regular-tile>.people>.person{box-sizing:border-box;height:var(--roster-row-height);min-height:0;padding:3px 0;gap:6px;align-items:center}
@@ -1306,7 +1306,7 @@ body.music-open #app{scrollbar-gutter:stable}
 #app #content .regular-tile .regular-setlist-row>a:is(:hover,:focus-visible){color:var(--brand);text-decoration:none}
 #app #content .regular-tile .people .profile-link{color:var(--brand)}
 #app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-info-section{gap:0}
-#app #content .regular-tile>.team-info-section{height:94px;min-height:94px;padding:9px 12px;grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;align-items:stretch}
+#app #content .regular-tile>.team-info-section{padding:9px 12px;grid-template-rows:auto auto;align-content:start;align-items:start}
 #app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-leader-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;font-size:13px;line-height:1.5;color:var(--muted)}
 #app #content .regular-tile .team-leader-line{display:flex;overflow:hidden}
 #app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-summary-line{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;border-top:1px solid var(--line);font-size:13px;font-weight:400;line-height:1.5;color:var(--muted);min-width:0;margin:0;padding:9px 0}
@@ -1356,7 +1356,7 @@ html[data-theme=dark] #app #content :is(.project-wide-card,.project-detail-hero)
 @media(max-width:650px){#app>.workspace .pagehead,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead{grid-template-columns:minmax(0,1fr)}#app>.workspace .pagehead>.page-actions{justify-self:end;justify-content:flex-end;max-width:100%}#app>.workspace .pagehead>.page-actions>:is(button,select){max-width:100%;white-space:normal;height:auto;min-height:40px}#app #content .project-wide-card .project-card-info>.team-info-section{margin-top:12px}}
 
 /* One layout frame for every tab, independent of viewport height and content type. */
-:root{--navigation-rail:268px;--page-max:1832px}
+
 html{scrollbar-gutter:stable}
 #app>.sidebar{width:var(--navigation-rail);box-sizing:border-box}
 #app>.workspace,#app>.workspace:not([data-view=club]):not([data-view=booking]),#app>.workspace.home-wide{width:calc(100% - var(--navigation-rail));margin:0 0 0 var(--navigation-rail);padding:20px var(--layout-space) 64px;max-width:none;min-width:0;box-sizing:border-box}
@@ -1395,9 +1395,9 @@ html{scrollbar-gutter:stable}
 #app #content .project-detail-hero:has(.tag.closed)+.project-detail-tracks .slot .name .muted{font-weight:400;color:var(--muted)}
 
 /* Shared spacing rhythm: separate peer cards from larger content sections. */
-:root{--card-space:24px;--group-space:32px;--nested-card-space:16px;--card-edge:color-mix(in srgb,var(--line) 88%,var(--ink) 12%)}
-@media(max-width:900px){:root{--card-space:18px;--group-space:26px;--nested-card-space:14px}}
-@media(max-width:560px){:root{--card-space:16px;--group-space:24px;--nested-card-space:12px}}
+
+@media(max-width:900px){}
+@media(max-width:560px){}
 #app #content :is(.tile-grid,.member-grid,.concert-grid,.settings-grid,.detail-grid,.club-grid),#app #content #projectGrid,#app #content .my-regular-grid,#app #content .tile-grid.my-project-grid{gap:var(--card-space)}
 #app #content :is(.tile-grid,.member-grid,.concert-grid,.settings-grid,.detail-grid,.club-grid)>:is(.tile,.panel,.club-card){margin-block:0}
 #app #content :is(.tile-grid,.member-grid,.concert-grid,.settings-grid,.detail-grid,.club-grid)>:is(.tile,.panel,.club-card):not(.dangerZone),#app #content>.panel:not(.dangerZone),#app #content>.detail-hero,#app #content .club-page :is(.club-notice,.performance-card,.club-social-link),#app #content>.bk-policy-notice,#app #content .bk-month-calendar{border-color:var(--card-edge,var(--line))}

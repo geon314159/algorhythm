@@ -1,0 +1,98 @@
+/* ALGORHYTHM design system. Canonical shared UI metrics. See DESIGN.md.
+   Official brand Steel Blue (#305F79); theme colors remain in base.css/theme.css.
+   Loaded last to enforce component contracts over legacy styles. */
+:root{
+ --ds-space-1:4px;--ds-space-2:8px;--ds-space-3:12px;--ds-space-4:16px;--ds-space-5:20px;--ds-space-6:24px;--ds-space-8:32px;
+ --ds-text-caption:12px;--ds-text-small:13px;--ds-text-body:14px;--ds-text-section:18px;--ds-text-card:22px;--ds-text-editor:24px;
+ --ds-leading-tight:1.35;--ds-leading-body:1.5;--ds-leading-prose:1.6;
+ --ds-radius-card:14px;--ds-radius-inner:10px;--ds-radius-control:9px;
+ --ds-row-pad:var(--ds-space-2);--ds-row-pad-compact:7px;
+ --ds-inner-pad:var(--ds-space-3);--ds-inner-pad-compact:10px;
+ --ds-card-pad:var(--ds-space-4);--ds-panel-pad:var(--ds-space-6);--ds-compact-pad:var(--ds-space-3);
+ --ds-control-height:42px;--ds-action-height:40px;--ds-small-control-height:36px;
+ --ds-roster-row-height:42px;--ds-setlist-row-height:24px;--ds-setlist-height:162px;
+ --card-space:var(--ds-space-6);--group-space:var(--ds-space-8);--nested-card-space:var(--ds-space-4);
+ --card-edge:color-mix(in srgb,var(--line) 88%,var(--ink) 12%);
+ --panel-radius:var(--ds-radius-card);--quiet-surface:var(--alg-bg-f7f7f9,#f7f7f9);
+ --layout-space:clamp(16px,2.1vw,30px);--section-space:clamp(22px,3vw,36px);
+ --ui-gap:clamp(12px,1.15vw,18px);--ui-pad:clamp(15px,1.45vw,22px);--navigation-rail:268px;--page-max:1832px;
+ --form-label-size:var(--ds-text-small);--form-text-size:var(--ds-text-body);--form-control-height:var(--ds-control-height);--form-label-gap:6px;
+ --form-gap:var(--ds-space-4);--form-inner-gap:var(--ds-space-3);--form-control-radius:var(--ds-radius-control);--status-track-width:280px;--status-track-height:6px;
+}
+@media(max-width:900px){:root{--card-space:18px;--group-space:26px;--nested-card-space:14px;--ds-panel-pad:18px}}
+@media(max-width:560px){:root{--card-space:var(--ds-space-4);--group-space:var(--ds-space-6);--nested-card-space:var(--ds-space-3);--ds-card-pad:var(--ds-space-3);--ds-panel-pad:var(--ds-space-4)}}
+#app #content :is(.regular-tile,.project-wide-card,.member-tile,.concert-tile,.my-compact-project,.my-empty-team-card){border-radius:var(--ds-radius-card);padding:var(--ds-card-pad);min-width:0;box-sizing:border-box}
+#app #content :is(.profile-card,.concert-hero,.project-detail-hero,.team-track-panel,.guide-intro,.guide-section){border-radius:var(--ds-radius-card);padding:var(--ds-panel-pad);min-width:0;box-sizing:border-box}
+#app #content :is(.team-info-section,.my-compact-project-info,.my-compact-project-songs,.regular-tile>.people,.regular-tile>.setlist,.mini-track,.detail-slots,.profile-field,.notice-summary-card,.notice-body-section,.concert-meta>div){border-radius:var(--ds-radius-inner)}
+#app #content .regular-tile{--roster-row-height:var(--ds-roster-row-height)}
+#app #content .regular-tile>.setlist{grid-auto-rows:var(--ds-setlist-row-height);height:var(--ds-setlist-height);min-height:var(--ds-setlist-height);max-height:var(--ds-setlist-height)}
+#app #content :is(.tile,.panel,.detail-hero,.club-notice) :is(h2,h3,h4){overflow-wrap:anywhere}
+#app #content :is(.profile-field,.notice-body-section,.regular-principles,.concert-description,.guide-entry)>:first-child{margin-block-start:0}
+#app #content :is(.profile-field,.notice-body-section,.regular-principles,.concert-description,.guide-entry)>:last-child{margin-block-end:0}
+#app #content .editor>h2{font-size:var(--ds-text-editor);line-height:var(--ds-leading-tight);margin-bottom:var(--card-space)}
+#app #content :is(.form-group-heading>h3,.editor .form-group-title,.team-editor .team-edit-block>h3,.team-editor .form-section-heading h3){font-size:var(--ds-text-section)}
+/* Card rhythm: use explicit row padding, not a fixed-height metadata box
+   or accumulated legacy margins. Preserve established card/section hierarchy. */
+#app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-info-section,
+#app #content .my-compact-project-info{
+ --team-meta-label-width:2.7em;
+ --team-meta-row-padding:var(--ds-row-pad);
+ padding:0 var(--ds-inner-pad);gap:0;align-content:start;
+}
+html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){--team-meta-label-width:3.7em}
+#app #content .regular-tile>.team-info-section{height:auto;min-height:0;grid-template-rows:auto auto;margin:12px 0 10px;align-items:start;flex:none}
+#app #content .project-wide-card .project-card-info>.team-info-section,
+#app #content .project-detail-hero .team-info-section{padding:0 var(--ds-inner-pad)}
+#app #content .my-compact-project-info{grid-template-rows:auto auto auto;align-content:start}
+#app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-info-section>:is(.team-leader-line,.team-summary-line),
+#app #content .my-compact-project-info>.my-compact-project-meta{
+ display:grid;grid-template-columns:var(--team-meta-label-width) minmax(0,1fr);
+ column-gap:8px;row-gap:2px;align-items:baseline;align-content:center;
+ margin:0;padding:var(--team-meta-row-padding) 0;min-height:0;
+ font-size:var(--ds-text-small);line-height:var(--ds-leading-body);font-weight:400;overflow:visible;
+}
+#app #content :is(.team-info-section,.my-compact-project-info) .team-meta-label{color:var(--muted);font-weight:400;white-space:nowrap}
+#app #content :is(.team-info-section,.my-compact-project-info) .team-meta-value{color:var(--ink);min-width:0;line-height:inherit;overflow-wrap:anywhere}
+#app #content :is(.team-info-section,.my-compact-project-info) .team-meta-value>.profile-link{display:inline;padding:0;margin:0;min-height:0;height:auto;line-height:inherit;font-size:inherit;vertical-align:baseline;white-space:normal}
+#app #content :is(.team-info-section,.my-compact-project-info) .team-meta-value:is(b){font-weight:600}
+#app #content :is(.team-info-section,.my-compact-project-info) :is(.project-list-description,.full-description,.my-compact-project-description,.blurb){margin:0;padding:8px 0;line-height:1.6}
+#app #content .regular-tile>.sectionLabel{margin:12px 0 8px;line-height:1.5}
+#app #content .regular-tile>.people{margin-bottom:4px}
+#app #content .regular-tile>.setlist .regular-setlist-empty{margin:0;line-height:1.5}
+#app #content .member-tile .member-meta{row-gap:6px;line-height:1.5}
+#app #content .profile-card .profile-field>strong{display:block;margin:0 0 6px;line-height:1.45}
+#app #content .profile-card .profile-field>.profile-value{margin-top:0}
+#app #content .profile-card .profile-field>.profile-chips{margin-top:0}
+#app #content .concert-meta>div{gap:6px}
+#app #content .concert-hero>h2{line-height:1.35;margin:12px 0 16px}
+#app #content .admin-settings-grid>.panel:not(.assignment-admin-panel)>h2{margin-bottom:10px;line-height:1.45}
+#app #content .admin-settings-grid>.panel:not(.assignment-admin-panel)>.description{margin-top:10px}
+#app #content .club-page .club-notice .notice-body-section{padding-block:14px}
+#app #content .club-page .club-notice .notice-summary-card+.notice-body-section{padding-top:14px}
+#app #content .club-page .notice-body-section>:first-child{margin-top:0}
+#app #content .club-page .notice-body-section>:last-child{margin-bottom:0}
+#app #content .guide-section-head{margin-bottom:10px}
+#app #content .guide-entry{line-height:1.65}
+@media(max-width:760px){
+ #app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-info-section,
+ #app #content .my-compact-project-info{--team-meta-row-padding:var(--ds-row-pad-compact);padding-inline:var(--ds-inner-pad-compact)}
+}
+
+/* Descriptions are natural-height rows with a divider and equal top/bottom padding. */
+#app #content .project-wide-card .team-info-section>.project-list-description,
+#app #content .project-detail-hero .team-info-section>.full-description,
+#app #content .my-compact-project-info>.my-compact-project-description{
+ display:block;max-height:none;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere;
+ border-top:1px solid var(--line);margin:0;padding-block:var(--ds-row-pad);line-height:var(--ds-leading-prose);
+}
+#app #content .my-compact-project-info{overflow:visible;grid-template-rows:auto auto auto}
+#app #content .concert-tile>p{margin:var(--ds-space-1) 0 var(--ds-space-3);line-height:var(--ds-leading-body)}
+#app #content :is(.concert-tile,.concert-order-main)>.concert-songs{border-top:1px solid var(--line);margin:0;padding:0;line-height:var(--ds-leading-body)}
+#app #content .concert-order-main>.concert-songs{margin-top:var(--ds-space-3)}
+#app #content .concert-songs>li:first-child{border-top:0}
+#app #content .concert-songs>li{padding-block:var(--ds-row-pad)}
+#app #content .concert-songs>.concert-songs-empty{display:block;font-size:var(--ds-text-small);counter-increment:none;line-height:var(--ds-leading-body)}
+#app #content .concert-songs>.concert-songs-empty::before{content:none}
+#app #content .concert-tile>.actions{padding-top:var(--ds-space-4)}
+/* Passive artwork must not compete with content. */
+#app :is(.static-vinyl,.notice-vinyl){filter:none;box-shadow:none}

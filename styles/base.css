@@ -337,7 +337,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brand,#305f79);outl
 .album-stage .album-photos .album-layer,.album-stage .album-photos .album-layer.is-front{mix-blend-mode:normal;background:var(--alg-bg-bacbd5,#bacbd5);transition:none!important;will-change:opacity;}
 
 /* v4.0: center the page in the space remaining after the navigation rail. */
-.workspace{--page-max:1832px;max-width:none;min-width:0;}
+.workspace{max-width:none;min-width:0;}
 .workspace> :is(.topbar,.viewer-banner,#content){width:100%;max-width:var(--page-max);margin-inline:auto;min-width:0;}
 /* Collection grids retain all column tracks, even when the final row is incomplete. */
 #content .concert-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));}
