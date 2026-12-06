@@ -85,3 +85,15 @@ test('expired past months are unavailable before clicking navigation',()=>{
  assert.equal(min('2026-12-07'),'2026-12');assert.equal(min('2026-12-06'),'2026-11');
  assert.ok(extract('bkBindMonthNav').includes('candidate<bkEarliestRetainedMonth(today)'));
 });
+
+test('project placeholders are LP only and preserve accessible empty labels',()=>{
+ const render=new Function('albumText','esc','projectEmptyTrack',extract('myEmptyTeamCard')+';return myEmptyTeamCard;')((ko,en)=>ko,s=>s,()=>'<div class="project-empty-track"></div>');
+ const project=render('project');assert.ok(project.includes('my-empty-project-card')&&project.includes('aria-label=')&&!project.includes('<p'));assert.ok(render('regular').includes('<p'));
+});
+test('footer is below initial viewport and desktop activity columns stretch to the same height',()=>{
+ const css=fs.readFileSync(path.join(root,'styles/design-system.css'),'utf8');
+ assert.ok(css.includes('min-height:calc(100svh + var(--ds-footer-scroll-tail))'));
+ assert.ok(css.includes('margin-block-end:var(--ds-footer-clearance)'));
+ assert.ok(css.includes('margin-inline-start:auto;text-align:right;align-items:flex-end'));
+ assert.ok(css.includes('grid-auto-rows:minmax(min-content,1fr);align-self:stretch;align-content:stretch;align-items:stretch'));
+});

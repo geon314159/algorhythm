@@ -226,7 +226,13 @@ dialog.site-dialog .site-dialog-form>[hidden],dialog .bk-error:empty{display:non
 
 /* Shared footer: outside the content grid, exactly once for all views.
    Home alone displays the existing editable contact details. */
-#app>.workspace>.site-footer{box-sizing:border-box;width:100%;max-width:var(--page-max);min-width:0;margin:var(--card-space) auto 0;padding:var(--nested-card-space) 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:var(--ds-text-caption);line-height:var(--ds-leading-prose);text-align:right}
+/* Keep site credit below the initial viewport even on short pages; no fixed overlay. */
+:root{--ds-footer-clearance:clamp(64px,10svh,112px);--ds-footer-scroll-tail:160px}
+#app>.workspace[data-view]{display:flex;flex-direction:column;min-height:calc(100vh + var(--ds-footer-scroll-tail));min-height:calc(100svh + var(--ds-footer-scroll-tail))}
+#app>.workspace[data-view]>#content{flex:1 0 auto;margin-block-end:var(--ds-footer-clearance)}
+#app>.workspace>.site-footer{box-sizing:border-box;width:100%;max-width:var(--page-max);min-width:0;flex:0 0 auto;margin:0 auto;padding:var(--nested-card-space) 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:var(--ds-text-caption);line-height:var(--ds-leading-prose);text-align:right}
+#app>.workspace>.site-footer>.home-footer-credit{width:max-content;max-width:100%;margin-inline-start:auto;text-align:right;align-items:flex-end}
+@media(max-width:900px){:root{--ds-footer-scroll-tail:112px;--ds-footer-clearance:64px}}
 #app .site-footer .home-footer-credit{font-size:var(--ds-text-caption);line-height:var(--ds-leading-prose);gap:var(--ds-space-1)}
 #app #content .profile-card-title{margin:0;font-size:var(--ds-text-section);line-height:var(--ds-leading-tight)}
 #app #content .profile-card .profile-empty{margin:var(--nested-card-space) 0 0}
@@ -236,3 +242,15 @@ dialog.site-dialog .form-error{color:var(--red);font-size:var(--ds-text-small)}
 #app #content .bk-public-event{cursor:default;pointer-events:none;user-select:text;min-width:0}
 #app #content .bk-public-date{display:inline-flex;align-items:center;justify-content:center;cursor:default;pointer-events:none}
 #app #content .bk-public-event .bk-event-time{white-space:normal}
+
+/* Member detail and My activity: desktop columns share the same bottom edge.
+   Flexible rows expand instead of hiding long project content in an inner scroll. */
+#app #content .my-team-columns .my-regular-grid{grid-template-columns:minmax(0,1fr)}
+#app #content .my-team-columns .my-empty-project-card{min-height:clamp(148px,18vw,200px);justify-content:center;align-items:center}
+@media(min-width:1051px){
+ #app #content .my-team-columns .my-regular-grid{align-self:stretch;align-items:stretch;align-content:stretch;grid-auto-rows:minmax(min-content,1fr)}
+ #app #content .my-team-columns .tile-grid.my-project-grid{grid-template-rows:none;grid-auto-rows:minmax(min-content,1fr);align-self:stretch;align-content:stretch;align-items:stretch}
+ #app #content .my-team-columns .my-project-grid[data-project-count="1"],#app #content .my-team-columns .my-project-grid[data-project-count="2"],#app #content .my-team-columns .my-project-grid:not([data-project-count="1"]):not([data-project-count="2"]){grid-template-rows:none;grid-auto-rows:minmax(min-content,1fr)}
+ #app #content .my-team-columns :is(.my-regular-grid,.my-project-grid)>.tile{align-self:stretch;height:auto;max-height:none}
+ #app #content .my-team-columns .my-project-grid>.my-compact-project{min-height:min-content;overflow:visible}
+}
