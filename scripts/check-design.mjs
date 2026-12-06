@@ -18,4 +18,7 @@ assert(!app.slice(app.indexOf('function renderConcert(){')).includes('<span clas
 const art=decodeURIComponent(ref.match(/--alg-static-vinyl:url\("data:image\/svg\+xml,([^"]+)"\)/)[1]);
 assert(!/Gradient|url\(#shine\)/.test(art));
 for(const f of ['js/app.js','js/bootstrap.js'])execFileSync(process.execPath,['--check',f],{stdio:'inherit'});
+assert(!app.split('\n').filter(l=>!l.trimStart().startsWith('//')).join('\n').includes('(KST)'),'Visible KST suffix');
+assert(app.includes('class="concert-application-deadline"'));
+assert(design.includes('.concert-application-deadline>strong{color:var(--red)'));
 console.log('Design contract PASS: '+known.size+' tokens, '+managed.length+' aliases. Browser visual QA still required.');

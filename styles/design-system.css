@@ -96,3 +96,6 @@ html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){-
 #app #content .concert-tile>.actions{padding-top:var(--ds-space-4)}
 /* Passive artwork must not compete with content. */
 #app :is(.static-vinyl,.notice-vinyl){filter:none;box-shadow:none}
+
+/* Deadline emphasis uses the existing light/dark semantic danger color. */
+#app #content .concert-meta>.concert-application-deadline>strong{color:var(--red);font-weight:700}
