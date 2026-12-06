@@ -117,3 +117,14 @@ test('temporary startup failures retain credentials and only actual auth failure
  assert.ok(boot.includes('window.algStartupBegin')&&boot.includes('if(!started&&!ready)'));
  assert.ok(!boot.includes('resetStartup'));
 });
+
+test('tonearm cartridge and stylus preserve separate outlines with cartridge painted last',()=>{
+ const boot=fs.readFileSync(path.join(root,'js/bootstrap.js'),'utf8');
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const arm=s=>s.match(/<svg class="record-arm"[\s\S]*?<\/svg>/)?.[0];
+ const a=arm(boot);assert.ok(a);assert.equal(a,arm(html));
+ for(const cls of ['tonearm-outline','tonearm-fill','stylus-outline','stylus-fill','cartridge-body'])assert.equal((a.match(new RegExp('class="'+cls+'"','g'))||[]).length,1);
+ assert.ok(a.indexOf('class="tonearm-outline"')<a.indexOf('class="cartridge-body"'));
+ assert.ok(a.indexOf('class="stylus-outline"')<a.indexOf('class="cartridge-body"'));
+ assert.ok(a.includes('92.5 79 L91.3 80')&&a.includes('M90 76 L81 85 L86 90 L95 82Z'));
+});
