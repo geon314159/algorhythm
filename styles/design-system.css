@@ -231,3 +231,8 @@ dialog.site-dialog .site-dialog-form>[hidden],dialog .bk-error:empty{display:non
 #app #content .profile-card-title{margin:0;font-size:var(--ds-text-section);line-height:var(--ds-leading-tight)}
 #app #content .profile-card .profile-empty{margin:var(--nested-card-space) 0 0}
 dialog.site-dialog .form-error{color:var(--red);font-size:var(--ds-text-small)}
+
+/* Public calendar contains static time blocks, not disabled interactive controls. */
+#app #content .bk-public-event{cursor:default;pointer-events:none;user-select:text;min-width:0}
+#app #content .bk-public-date{display:inline-flex;align-items:center;justify-content:center;cursor:default;pointer-events:none}
+#app #content .bk-public-event .bk-event-time{white-space:normal}

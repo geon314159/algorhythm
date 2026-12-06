@@ -21,7 +21,7 @@ for(const f of ['js/app.js','js/bootstrap.js'])execFileSync(process.execPath,['-
 assert(!app.split('\n').filter(l=>!l.trimStart().startsWith('//')).join('\n').includes('(KST)'),'Visible KST suffix');
 assert(app.includes('class="concert-application-deadline"'));
 assert(design.includes('.concert-application-deadline>strong{color:var(--red)'));
-assert(app.includes('<div id="bkCalendar"></div>${bkRules()}'),'Booking guidelines must follow the calendar');
+assert(app.includes('<div id="bkCalendar"></div>${guest?\'\':bkRules()}'),'Booking guidelines must follow the calendar for signed-in members only');
 assert(app.includes('regularPrinciplesHtml()+coverageHtml()+\'</section>\''),'Regular overview combines principles and coverage');
 assert(design.includes('grid-template-columns:minmax(0,1fr);gap:var(--card-space);align-content:start'),'Booking major sections use shared spacing');
 assert(design.includes('--ds-action-gap:var(--ds-space-3)'),'Shared action spacing missing');
