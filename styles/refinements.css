@@ -306,3 +306,42 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
 #app #content .regular-principles-compact{margin:0 0 12px;padding:12px 14px}
 #app #content .regular-principles-compact h3{font-size:13px;margin-bottom:4px}
 @media(max-width:760px){#app #content .regular-principles{padding:12px 14px;margin-bottom:12px}}
+
+/* Shared hierarchy for long forms: page title > section title > field label. */
+#app #content :is(.editor,.af-settings,.music-config){--section-form-gap:24px;--section-form-padding:22px;--section-field-gap:18px}
+#app #content .editor>h2{font-size:24px;line-height:1.35;margin:0 0 24px;font-weight:700}
+#app #content .editor form>.form-group,#app #content .team-editor form>:is(.team-edit-block,.team-song-fields){display:grid;min-width:0;gap:var(--section-field-gap);margin:0;padding:var(--section-form-padding);border:1px solid var(--card-edge,var(--line));border-radius:12px;background:var(--quiet-surface,var(--surface));box-sizing:border-box}
+#app #content .editor form{gap:var(--section-form-gap)}
+#app #content .editor form>.form-group>:is(.form-group-title,.form-group-heading),#app #content .team-editor form>:is(.team-edit-block,.team-song-fields)>:is(h3,.form-section-heading){margin:0;padding:0 0 12px;border-bottom:1px solid var(--line);min-width:0}
+#app #content .form-group-heading>h3,#app #content .editor .form-group-title,#app #content .team-editor .team-edit-block>h3,#app #content .team-editor .form-section-heading h3,#app #content .concert-song-group .concert-section h2{font-size:18px;line-height:1.4;font-weight:700;color:var(--ink);margin:0}
+#app #content .form-group-heading>p{font-size:13px;line-height:1.55;color:var(--muted);margin:6px 0 0}
+#app #content #profileForm{gap:28px}
+#app #content #profileForm>.profile-public-section,#app #content #profileForm>.assignment-editor{padding:var(--section-form-padding);gap:20px}
+#app #content .profile-public-fields{display:grid;gap:22px}
+#app #content #profileForm>.assignment-editor .regular-principles{margin:0;background:var(--surface);padding:12px 14px}
+#app #content #profileForm>.assignment-editor .regular-principles h3{font-size:13px}
+#app #content #profileForm>.assignment-editor .regular-principles p{font-size:13px;line-height:1.65}
+#app #content .editor :is(.form-group,.team-edit-block,.team-song-fields) label:not(.member):not(:has(>input[type=checkbox],>input[type=radio])){font-size:14px;line-height:1.5;gap:8px}
+#app #content .editor .profile-public-fields>fieldset>legend{font-size:14px;line-height:1.5;margin-bottom:9px;font-weight:600}
+#app #content .editor :is(.editor-song,.concert-song-edit,.reg-song){background:var(--surface);padding:16px;gap:14px}
+#app #content .team-editor .team-song-fields>.regular-principles{margin:0;background:var(--surface)}
+#app #content .concert-song-group>.concert-section{margin:0;padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+#app #content .form-group>p.muted,#app #content .form-group>.muted{margin:0;line-height:1.6}
+#app #content .editor form>.actions,#app #content .editor form>.concert-footer{padding-top:18px;margin:0}
+#app #content .af-settings #afForm{gap:18px}
+#app #content .af-settings #afForm>fieldset{min-width:0;margin:0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+#app #content .af-settings #afForm>fieldset>legend{padding:0 6px;font-size:15px;font-weight:650}
+#app #content .music-config #musicForm>:is(.music-playlist-settings,.performance-setting){min-width:0;margin:0;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--quiet-surface,var(--surface));display:grid;gap:14px;align-content:start}
+#app #content .music-config #musicForm>:is(.music-playlist-settings,.performance-setting)>h3{font-size:17px;line-height:1.45;margin:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.bk-dialog form>.fixed-pref-field{padding:14px;gap:12px;border-radius:10px}
+.bk-dialog form>.fixed-pref-field>legend{font-size:15px;font-weight:650;padding:0 6px}
+@media(max-width:760px){
+ #app #content :is(.editor,.af-settings,.music-config){--section-form-gap:20px;--section-form-padding:14px;--section-field-gap:16px}
+ #app #content .editor>h2{font-size:22px;margin-bottom:18px}
+ #app #content #profileForm{gap:22px}
+ #app #content #profileForm>.profile-public-section,#app #content #profileForm>.assignment-editor{gap:16px}
+ #app #content .profile-public-fields{gap:18px}
+ #app #content .form-group-heading>h3,#app #content .editor .form-group-title,#app #content .team-editor .team-edit-block>h3,#app #content .team-editor .form-section-heading h3,#app #content .concert-song-group .concert-section h2{font-size:17px}
+ #app #content .music-config #musicForm>:is(.music-playlist-settings,.performance-setting){padding:14px}
+ #app #content .editor :is(.editor-song,.concert-song-edit,.reg-song){padding:12px}
+}
