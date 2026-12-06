@@ -94,6 +94,6 @@ test('footer is below initial viewport and desktop activity columns stretch to t
  const css=fs.readFileSync(path.join(root,'styles/design-system.css'),'utf8');
  assert.ok(css.includes('min-height:calc(100svh + var(--ds-footer-scroll-tail))'));
  assert.ok(css.includes('margin-block-end:var(--ds-footer-clearance)'));
- assert.ok(css.includes('margin-inline-start:auto;text-align:right;align-items:flex-end'));
+ assert.ok(css.includes('margin-inline-end:auto;text-align:left;align-items:flex-start'));
  assert.ok(css.includes('grid-auto-rows:minmax(min-content,1fr);align-self:stretch;align-content:stretch;align-items:stretch'));
 });
