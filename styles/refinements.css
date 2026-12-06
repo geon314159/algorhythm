@@ -345,3 +345,17 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
  #app #content .music-config #musicForm>:is(.music-playlist-settings,.performance-setting){padding:14px}
  #app #content .editor :is(.editor-song,.concert-song-edit,.reg-song){padding:12px}
 }
+
+/* Quiet public home footer: contacts and creator credit. */
+#app #content .home-contact-footer{box-sizing:border-box;min-width:0;width:100%;margin:24px 0 0;padding:20px 2px 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.6}
+#app #content .home-footer-main{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 0 12px}
+#app #content .home-footer-contacts{display:flex;flex-wrap:wrap;gap:12px 32px;min-width:0}
+#app #content .home-footer-contact{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-width:0}
+#app #content .home-footer-label{font-size:12px;font-weight:650;color:var(--ink)}
+#app #content .home-footer-value{display:flex;flex-wrap:wrap;gap:4px 8px;min-width:0}
+#app #content .home-footer-value a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;word-break:break-word}
+#app #content .home-footer-value a:hover{color:var(--ink)}
+#app #content .home-footer-credit{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-size:11px;color:var(--muted)}
+#app #content #footerContactsEdit{flex:none;min-height:30px;font-size:12px;padding:4px 9px;margin:0}
+.footer-contacts-dialog{max-height:calc(100dvh - 32px);overflow:auto}
+@media(max-width:600px){#app #content .home-contact-footer{margin-top:18px;padding-top:16px}#app #content .home-footer-main{flex-wrap:wrap;gap:10px}#app #content .home-footer-contacts{flex-direction:column;gap:8px}#app #content .home-footer-credit{justify-content:flex-start}}
