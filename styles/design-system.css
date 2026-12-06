@@ -103,11 +103,9 @@ html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){-
 
 /* Booking guidelines follow the calendar and legend. */
 /* Booking page: one spacing owner for major blocks; no accumulated margins. */
-#app>.workspace[data-view=booking]>#content{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--card-space);align-content:start}
-#app>.workspace[data-view=booking]>#content>:is(.pagehead,.maintenance-card,.bk-month-toolbar,#bkCalendar,details.bk-rules-unified){margin-block:0;min-width:0}
-#app>.workspace[data-view=booking]>.topbar{margin-bottom:var(--nested-card-space)}
-#app>.workspace .pagehead>.page-actions,#app>.workspace:not([data-view=club]):not([data-view=booking]) .pagehead>.page-actions{gap:var(--ds-action-gap)}
-#app>.workspace[data-view=booking] #content>.pagehead{gap:var(--nested-card-space)}
+#app>.workspace>#content[data-layout=overview]{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--card-space);align-content:start}
+#app>.workspace>#content[data-layout=overview]>*{margin-block:0;min-width:0}
+
 #app>.workspace[data-view=booking] #content>.maintenance-card{padding:var(--ds-card-pad);gap:var(--ds-space-3);border-radius:var(--ds-radius-card)}
 #app>.workspace[data-view=booking] #content .maintenance-head{gap:var(--ds-action-gap)}
 #app>.workspace[data-view=booking] #content .maintenance-head>div:first-child{gap:var(--ds-space-1) var(--ds-action-gap)}
@@ -128,3 +126,37 @@ html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){-
 
 /* Emphasize the key selection principle without introducing a new visual hierarchy. */
 #app #content .regular-principles .regular-principles-emphasis{font-weight:650;color:var(--brand)}
+
+/* Canonical frame and page heading. Same layout for all tabs. */
+:root{--ds-page-title:34px;--ds-page-subtitle:var(--ds-text-small);--ds-frame-top:20px;--ds-frame-bottom:64px;--ds-frame-inline:var(--layout-space);--ds-topbar-gap:var(--nested-card-space);--ds-topbar-height:40px;--ds-button-inline:14px;--ds-button-block:var(--ds-space-2);--ds-card-title-gap:var(--ds-space-2)}
+#app>.workspace:is([data-view],.home-wide){width:calc(100% - var(--navigation-rail));margin:0 0 0 var(--navigation-rail);padding:var(--ds-frame-top) var(--ds-frame-inline) var(--ds-frame-bottom);max-width:none;min-width:0;box-sizing:border-box}
+#app>.workspace>:is(.topbar,.viewer-banner,#content){width:100%;max-width:var(--page-max);margin-inline:auto;min-width:0;box-sizing:border-box}
+#app>.workspace>.topbar{display:flex;align-items:center;justify-content:flex-end;gap:var(--ds-action-gap);min-height:var(--ds-topbar-height);margin-block:0 var(--ds-topbar-gap);padding:0 0 var(--ds-space-2)}
+#app>.workspace>.topbar .top-actions{gap:var(--ds-action-gap)}
+#app>.workspace #content .pagehead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;justify-content:space-between;gap:var(--nested-card-space);width:100%;max-width:100%;min-width:0;margin:0;box-sizing:border-box}
+#app>.workspace #content .pagehead>.pagehead-copy{min-width:0}
+#app>.workspace #content .pagehead h1{font-size:var(--ds-page-title);font-weight:740;line-height:1.2;letter-spacing:-.035em;margin:0}
+#app>.workspace #content .pagehead p{font-size:var(--ds-page-subtitle);line-height:var(--ds-leading-prose);color:var(--muted);margin:var(--ds-card-title-gap) 0 0;max-width:70ch}
+#app>.workspace #content .pagehead>.page-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;justify-self:end;gap:var(--ds-action-gap);margin:0;min-width:0;max-width:100%}
+#app>.workspace #content .pagehead>.page-actions>:is(button,select){min-height:var(--ds-action-height);height:auto;box-sizing:border-box;padding:var(--ds-button-block) var(--ds-button-inline);font-size:var(--ds-text-small);line-height:1.4;white-space:normal;max-width:100%}
+#app>.workspace #content>.club-page>.pagehead{grid-column:1/-1;margin:0}
+#app>.workspace #content[data-layout=overview]>.collection-results{margin:0;min-height:0;padding:0}
+#app>.workspace #content[data-layout=overview]>.collection-results[hidden]{display:none}
+#app>.workspace #content[data-layout=overview]>.guide-sections{gap:var(--card-space);margin:0}
+#app>.workspace #content[data-layout=overview]>:is(.guide-intro,.guide-sections,#guideEmpty){max-width:none;margin-inline:0}
+#app>.workspace #content[data-layout=overview]>.dangerZone{margin-block:0}
+#app>.workspace #content[data-layout=overview]>.admin-settings-grid{gap:var(--card-space);margin:0}
+/* Shared setting card contract: heading, description, values, actions. */
+#app #content .setting-card,#app #content .admin-settings-grid>.setting-card:not(.assignment-admin-panel){display:grid;grid-template-rows:auto 1fr auto;align-items:start;align-content:start;gap:var(--nested-card-space);padding:var(--ds-panel-pad);border-radius:var(--ds-radius-card);min-width:0}
+#app #content .setting-card>.setting-card-heading{display:grid;gap:var(--ds-card-title-gap);min-width:0}
+#app #content .setting-card .setting-card-heading>:is(.eyebrow,h2,p){margin:0;min-height:0}
+#app #content .setting-card .setting-card-heading>h2{font-size:var(--ds-text-section);line-height:var(--ds-leading-tight)}
+#app #content .setting-card .setting-card-heading>.description{font-size:var(--ds-text-small);line-height:var(--ds-leading-prose);color:var(--muted)}
+#app #content .setting-card>.setting-card-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));align-content:start;gap:var(--ds-space-3);border-top:1px solid var(--line);padding:var(--nested-card-space) 0 0;margin:0;min-width:0}
+#app #content .setting-card>.setting-card-values>div{display:grid;gap:var(--ds-space-1);padding:var(--ds-inner-pad);border-radius:var(--ds-radius-inner);background:var(--quiet-surface);min-width:0}
+#app #content .setting-card>.setting-card-values>div>span{font-size:var(--ds-text-caption);line-height:var(--ds-leading-body);color:var(--muted)}
+#app #content .setting-card>.setting-card-values>div>strong{font-size:var(--ds-text-body);line-height:var(--ds-leading-body);color:var(--ink);overflow-wrap:anywhere}
+#app #content .setting-card>.setting-card-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:var(--ds-action-gap);margin:0;align-self:end}
+#app #content .setting-card>.setting-card-actions>button{box-sizing:border-box;min-height:var(--ds-action-height);height:auto;padding:var(--ds-button-block) var(--ds-button-inline);font-size:var(--ds-text-small);line-height:1.4;border-radius:var(--ds-radius-control);white-space:normal;max-width:100%}
+@media(max-width:900px){:root{--ds-page-title:29px;--ds-page-subtitle:var(--ds-text-caption);--ds-frame-top:14px;--ds-frame-bottom:40px;--ds-frame-inline:15px}#app>.workspace:is([data-view],.home-wide){width:100%;margin:0}}
+@container(max-width:700px){#app>.workspace #content .pagehead{grid-template-columns:minmax(0,1fr)}#app>.workspace #content .pagehead>.page-actions{justify-self:end}}

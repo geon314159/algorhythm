@@ -268,7 +268,7 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
 @media(max-width:370px){#app #content .maintenance-card .maintenance-person-controls{gap:6px}#app #content .maintenance-card .maintenance-person-controls>.maintenance-person-actions{flex:0 1 auto}}
 
 /* Administrator guide: a single readable, consistently aligned column. */
-#app #content .guide-intro,#app #content .guide-sections,#app #content #guideEmpty{box-sizing:border-box;width:100%;max-width:1040px;margin-inline:auto;min-width:0}
+#app #content .guide-intro,#app #content .guide-sections,#app #content #guideEmpty{box-sizing:border-box;width:100%;margin-inline:0;min-width:0}
 #app #content .guide-intro,#app #content .guide-section{box-sizing:border-box;min-width:0;overflow-wrap:anywhere;padding:20px 24px}
 #app #content .guide-intro{margin-block:0}
 #app #content .guide-intro h2{margin:0 0 6px;font-size:19px}
@@ -277,7 +277,7 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
 #app #content #guideSearch{box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:40px}
 #app #content .guide-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #app #content .guide-index>button{box-sizing:border-box;width:100%;min-width:0;margin:0;text-align:left;justify-content:flex-start;font-size:13px;line-height:1.4;white-space:normal;font-weight:500;min-height:36px;padding:8px 12px}
-#app #content .guide-sections{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px;align-items:stretch}
+#app #content .guide-sections{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--card-space);margin:0;align-items:stretch}
 #app #content .guide-section{width:100%;max-width:100%;margin:0;scroll-margin-top:145px}
 #app #content .guide-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;margin-bottom:12px}
 #app #content .guide-section-head h2{margin:0;min-width:0;font-size:17px;line-height:1.45}

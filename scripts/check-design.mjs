@@ -26,4 +26,13 @@ assert(app.includes('regularPrinciplesHtml()+coverageHtml()+\'</section>\''),'Re
 assert(design.includes('grid-template-columns:minmax(0,1fr);gap:var(--card-space);align-content:start'),'Booking major sections use shared spacing');
 assert(design.includes('--ds-action-gap:var(--ds-space-3)'),'Shared action spacing missing');
 assert(design.includes('.bk-legend{margin-block:var(--card-space) 0;gap:var(--ds-action-gap) var(--card-space)'),'Legend uses shared section spacing');
+assert(app.includes("'가이드':'Guide'"));
+assert(app.includes('0_부서별 → 1_총무부 → 0_알고리듬 사이트 DB'));
+assert(!app.includes('현재 geon314159/algorhythm → Settings'));
+assert(app.includes('content.dataset.layout='));
+assert(!app.slice(app.indexOf('function centerWorkspace()'),app.indexOf('let siteRouteInitialized')).includes('.style.'));
+assert(design.includes('#app>.workspace>#content[data-layout=overview]>*{margin-block:0'));
+assert(design.includes('.setting-card>.setting-card-actions{display:flex;justify-content:flex-end'));
+assert(!read('styles/components.css').includes('border-left:3px solid var(--brand);margin-bottom:24px'));
+assert(!read('js/bootstrap.js').includes('M90 79 L85 84')&&!html.includes('M90 79 L85 84'));
 console.log('Design contract PASS: '+known.size+' tokens, '+managed.length+' aliases. Browser visual QA still required.');
