@@ -102,7 +102,8 @@ test('home footer pairs credit and contacts without extra scroll clearance',()=>
  const css=fs.readFileSync(path.join(root,'styles/design-system.css'),'utf8');
  assert.ok(css.includes('>#content[data-layout=home]{flex:0 0 auto;margin-block-end:var(--card-space)}'));
  assert.ok(css.includes('>.site-footer>.home-footer-credit{grid-column:1;grid-row:1'));
- assert.ok(css.includes('>.site-footer>.home-footer-main{grid-column:2;grid-row:1'));
+ assert.ok(css.includes('>.site-footer>.home-footer-main{grid-column:2;grid-row:1;justify-self:end'));
+ assert.ok(css.includes('>.site-footer>.home-footer-main{grid-column:1;grid-row:2;justify-self:end;text-align:right}'));
 });
 
 test('temporary startup failures retain credentials and only actual auth failures clear them',()=>{
