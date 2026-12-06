@@ -420,7 +420,7 @@ html[data-theme=dark] [data-vinyl-theme="navy"]{--vinyl-bg:#252D40}
 
 /* Vinyl tonearm: restrained brushed-metal profile with theme-matched accents.
    Pivot geometry and the original cue/rotation timing remain unchanged. */
-.turntable-loader .record-arm{filter:drop-shadow(0 1px 1px rgb(0 0 0 / .15));}
+.turntable-loader .record-arm{filter:none;}
 .turntable-loader[data-vinyl-color="blue"]{--alg-arm-accent:#8CA2B3}
 .turntable-loader[data-vinyl-color="green"]{--alg-arm-accent:#91AA99}
 .turntable-loader[data-vinyl-color="purple"]{--alg-arm-accent:#A69AB9}

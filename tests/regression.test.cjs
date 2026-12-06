@@ -128,3 +128,16 @@ test('tonearm cartridge and stylus preserve separate outlines with cartridge pai
  assert.ok(a.indexOf('class="stylus-outline"')<a.indexOf('class="cartridge-body"'));
  assert.ok(a.includes('92.5 79 L91.3 80')&&a.includes('M90 76 L81 85 L86 90 L95 82Z'));
 });
+
+test('vinyl parts share a half-unit outline and disc has one outer circle without legacy shadows',()=>{
+ const boot=fs.readFileSync(path.join(root,'js/bootstrap.js'),'utf8');
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const svg=boot.match(/<svg class="record-arm"[\s\S]*?<\/svg>/)[0];
+ const width=cls=>Number(svg.match(new RegExp('class="'+cls+'"[^>]*stroke-width="([^"]+)"'))[1]);
+ assert.ok(Math.abs((width('tonearm-outline')-width('tonearm-fill'))/2-.5)<1e-8);
+ assert.ok(Math.abs((width('stylus-outline')-width('stylus-fill'))/2-.5)<1e-8);
+ assert.equal(width('cartridge-body'),.5);
+ assert.equal((boot.split('const activeVinylSvg=')[1].split('\n')[0].match(/r=\\"156\\"/g)||[]).length,1);
+ assert.ok(!fs.readFileSync(path.join(root,'styles/base.css'),'utf8').includes('box-shadow:0 12px 34px #1d1d1f23'));
+ assert.ok(html.includes(svg));
+});
