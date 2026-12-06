@@ -457,3 +457,11 @@ html[data-theme=dark] [data-vinyl-theme="navy"]{--vinyl-bg:#252D40}
  #app .bk-month-day .bk-month-event i{width:3px;min-width:3px;max-width:3px;height:3px;min-height:3px;max-height:3px;margin-top:4px}
  #app .bk-month-day .bk-time-dash::after{font-size:9px}
 }
+
+/* Compact month-calendar rows: override the site's shared control minimum height. */
+#app .bk-month-day .bk-month-event{min-height:0;height:auto;max-height:none;padding:3px 4px!important;line-height:1.25;align-content:center;margin:0}
+#app .bk-month-day .bk-events{gap:2px}
+#app .bk-month-day{min-height:90px}
+@container(max-width:1100px){#app .bk-month-day .bk-month-event{padding:2px 2px!important;row-gap:1px!important}}
+@container(max-width:440px){#app .bk-month-day{min-height:80px}#app .bk-month-day .bk-month-event{padding:2px 1px!important}}
+.bk-day-detail .bk-month-event{min-height:36px}

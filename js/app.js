@@ -41,15 +41,16 @@ function bindRefresh(){const b=document.getElementById('siteRefresh');if(!b)retu
  try{
   if((edit||regularEdit||memberEdit||profileEdit||clubEdit||clubInfoEdit||concertEdit)&&!await ask('작성 중인 내용을 닫을까요?'))return;
   if(busy)return;
-  edit=null;regularEdit=null;memberEdit=null;profileEdit=null;profileDetail=null;clubEdit=null;clubInfoEdit=null;concertEdit=null;detail=null;
+  const refreshRoute=siteRouteCurrent();
+  edit=null;regularEdit=null;memberEdit=null;profileEdit=null;clubEdit=null;clubInfoEdit=null;concertEdit=null;
   b.classList.add('is-refreshing');b.setAttribute('aria-busy','true');
   await run(async()=>{
    await window.algVinyl.afterPaint();
    const guest=data.guest,oldSeason=data.config?.semester;
    if(guest){const r=await startupRPC('publicHome');data.music=r.music||data.music;data.clubNotice=r.clubNotice||null;data.social=r.social||data.social;data.footerContacts=r.footerContacts||null;data.publicReady=true;}
-   else {const next=await startupRPC('snapshot');data=next;if(!semester||semester===oldSeason)semester=data.config.semester;if(!siteRouteAllowed(tab))tab='club';maintenanceInvalidate();bkInvalidate();}
+   else {const next=await startupRPC('snapshot',refreshSnapshotArgs(refreshRoute));data=next;maintenanceInvalidate();bkInvalidate();if(!semester||semester===oldSeason)refreshRoute.semester=data.config.semester;siteRouteApply(refreshRoute);consumeBookingSnapshot();actionTaskAt=Date.now();}
    const root=$('albumArchive');if(tab==='club'&&root&&validAlbumSession(albumSession))loginAlbumRoot=root;
-   initialPublic=null;
+   if(tab==='club')initialPublic=null;
   });
  }finally{siteRefreshPending=false;b.classList.remove('is-refreshing');b.removeAttribute('aria-busy');const root=$('albumArchive');if(root?._algRefreshAlbum)root._algRefreshAlbum();}
  };}
@@ -588,8 +589,8 @@ function openGuestLogin(){
   const form=d.querySelector('form'),input=d.querySelector('input'),submit=form.querySelector('button.primary'),cancel=form.querySelector('[data-cancel]'),error=$('guestLoginError'),password=input.value;
   busy=true;error.hidden=true;form.setAttribute('aria-busy','true');submit.disabled=cancel.disabled=input.disabled=true;submit.textContent=L('로그인 중…','Signing in…');
   try{
-   const r=await startupRPC('login',{password});if(!r?.token||!r?.data)throw new Error(L('로그인에 실패했습니다.','Login failed.'));
-   loginAlbumRoot=$('albumArchive');token=r.token;data=r.data;keepSession(token);semester=data.config.semester;tab='club';if(pendingLoginRoute){const route=pendingLoginRoute;pendingLoginRoute=null;siteRouteApply(route);}err='';notice='';
+   const r=await startupRPC('login',{password,...refreshSnapshotArgs(pendingLoginRoute)});if(!r?.token||!r?.data)throw new Error(L('로그인에 실패했습니다.','Login failed.'));
+   loginAlbumRoot=$('albumArchive');token=r.token;data=r.data;keepSession(token);semester=data.config.semester;tab='club';if(pendingLoginRoute){const route=pendingLoginRoute;pendingLoginRoute=null;siteRouteApply(route);}consumeBookingSnapshot();err='';notice='';
    d.close();render();
   }catch(e){if(d.open){error.textContent=String(e.message||e);error.hidden=false;}else{console.error(e);window.algStartupError(e.message||e);}}
   finally{busy=false;if(d.open){form.removeAttribute('aria-busy');submit.disabled=cancel.disabled=input.disabled=false;submit.textContent=L('로그인','Log in');input.focus();}else if(data&&!data.guest&&token){bkWarm();maintenanceMaybeReminder();}}
@@ -1021,6 +1022,8 @@ function bkInvalidate(){bookingEpoch++;bookingRequest++;bookingCache.clear();boo
 function bkKey(month){return token+'|'+data.config.semester+'|'+month;}
 function bkSession(){if(bookingSession!==token){maintenanceClear();bkInvalidate();bookingSession=token;bookingMonth=bkToday().slice(0,7);}}
 function bkRemember(v){if(bkAllowed()&&v?.month&&v.semester===data?.config?.semester){if(v.month<bkToday().slice(0,7)&&Array.isArray(v.events))bkPastMonths.set(v.month,{today:bkToday(),has:bkMonthHasRecords(v)});bookingCache.set(bkKey(v.month),{v,at:Date.now()});while(bookingCache.size>8)bookingCache.delete(bookingCache.keys().next().value);}}
+function refreshSnapshotArgs(route){if(route?.tab!=='booking')return {};const today=bkToday(),now=today.slice(0,7),m=route.month;return {bookingMonth:/^\d{4}-(0[1-9]|1[0-2])$/.test(m||'')&&m>=bkShiftMonth(now,-12)&&m<=bkLastDate(today).slice(0,7)?m:now};}
+function consumeBookingSnapshot(){const v=data?.bookingSnapshot;if(!v)return;delete data.bookingSnapshot;if(!bkAllowed()||v.semester!==data.config.semester||v.today!==bkToday()||v.lastDate!==bkLastDate(v.today)||!Array.isArray(v.events))return;bkSession();bkRemember(v);}
 function bkCached(month){const c=bookingCache.get(bkKey(month));return c&&c.v.today===bkToday()&&Date.now()-c.at<BOOKING_STALE_MS?c:null;}
 function bkFetch(month){const key=bkKey(month),epoch=bookingEpoch,session=token;if(bookingPending.has(key))return bookingPending.get(key);const p=startupRPC('bookingMonth',{month}).then(v=>{if(v.lastDate!==bkLastDate(v.today))throw Error(bookingL('예약 서버 버전이 일치하지 않습니다. Apps Script를 새 버전으로 배포하세요.','Booking server version mismatch. Deploy the latest Apps Script version.'));if(epoch===bookingEpoch&&session===token)bkRemember(v);return v;}).finally(()=>{if(bookingPending.get(key)===p)bookingPending.delete(key);});bookingPending.set(key,p);return p;}
 // Navigation dots are derived from outstanding obligations, never from tab visits.
@@ -1058,18 +1061,17 @@ let bkWarmTimer=null;
 function bkWarm(){
  if(bkWarmTimer!==null){clearTimeout(bkWarmTimer);bkWarmTimer=null;}
  if(!bkAllowed()||!token||document.hidden)return;
- if(tab==='booking'){bkWarmNow();return;}
- const session=token;bkWarmTimer=setTimeout(()=>{bkWarmTimer=null;if(session===token&&!document.hidden&&!busy&&!mutationLoading)bkWarmNow();},1800);
+ const session=token;bkWarmTimer=setTimeout(()=>{bkWarmTimer=null;if(session===token&&!document.hidden&&!busy&&!mutationLoading)bkWarmNow();},tab==='booking'?1000:1800);
 }
 function bkWarmNow(){
  if(!bkAllowed()||!token||document.hidden)return;bkSession();if(maintenanceVisible())maintenanceLoad();if(data.actionTasks===undefined)refreshActionTasks();const now=bkToday().slice(0,7),epoch=bookingEpoch,session=token;
- const months=(tab==='booking'?[0,1,2]:[0]).map(i=>bkShiftMonth(now,i)).filter(m=>{const c=bkCached(m);return (!c||Date.now()-c.at>=(tab==='booking'?BOOKING_CACHE_MS:BOOKING_STALE_MS))&&!bookingPending.has(bkKey(m));});
+ const months=(tab==='booking'?[0,1,2]:[0]).map(i=>bkShiftMonth(now,i)).filter(m=>{const c=bkCached(m);return (!c||Date.now()-c.at>=BOOKING_STALE_MS)&&!bookingPending.has(bkKey(m));});
  if(!months.length)return;
  // Reserve every key before yielding; a tab click can join the in-flight batch instead of starting a duplicate RPC.
  const batch=startupRPC('bookingMonths',{months}).then(r=>{if(epoch!==bookingEpoch||session!==token)throw Error('Booking session changed');for(const v of r.months||[])bkRemember(v);return r.months||[];});
  for(const m of months){const key=bkKey(m);const p=batch.then(v=>{const month=v.find(x=>x.month===m);if(!month)throw Error('Missing booking month');return month;}).finally(()=>{if(bookingPending.get(key)===p)bookingPending.delete(key);});bookingPending.set(key,p);p.catch(()=>{});}
 }
-function bkRefreshVisible(){if(!bkAllowed()||document.hidden)return;refreshActionTasks();bkSession();if(tab==='booking'&&$('bkCalendar')&&!document.querySelector('dialog.bk-dialog[open]')){const c=bkCached(bookingMonth);if(!c||Date.now()-c.at>=BOOKING_CACHE_MS)bkReload();}bkWarm();}
+function bkRefreshVisible(){if(!bkAllowed()||document.hidden||busy||siteRefreshPending)return;refreshActionTasks();bkSession();if(tab==='booking'&&$('bkCalendar')&&!document.querySelector('dialog.bk-dialog[open]')){const c=bkCached(bookingMonth);if(!c||Date.now()-c.at>=BOOKING_CACHE_MS)bkReload();}bkWarm();}
 document.addEventListener('visibilitychange',bkRefreshVisible);
 setInterval(()=>{if(!document.hidden&&data&&!data.guest&&!data.me.readOnly&&!busy&&!mutationLoading){refreshActionTasks();if(maintenanceVisible())maintenanceLoad();}},60000);
 const bkDays=['월','화','수','목','금','토','일'],bkDaysEn=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -1121,9 +1123,9 @@ function bkBindMonthNav(month,today){
  for(const [id,dir] of [['bkPrev',-1],['bkNext',1]]){
   const b=$(id);if(!b)continue;
   const active=()=>epoch===bookingEpoch&&session===token&&tab==='booking'&&bookingMonth===month&&$(id)===b;
-  const load=async()=>{b.disabled=true;b.setAttribute('aria-busy','true');try{const dest=await bkFindMonth(month,dir,today,epoch,session);if(!active())return;b.disabled=!dest;b.title='';b.onclick=dest?()=>{bookingMonth=dest;bkReload();}:null;}catch(_){if(active()){b.disabled=false;b.title=bookingL('예약 기록 조회 실패 · 다시 시도','Could not check history · retry');b.onclick=load;}}finally{if(active())b.removeAttribute('aria-busy');}};
+  const load=async()=>{if(b.disabled)return;b.disabled=true;b.setAttribute('aria-busy','true');try{const dest=await bkFindMonth(month,dir,today,epoch,session);if(!active())return;b.title='';if(dest){bookingMonth=dest;bkReload();}else{b.disabled=true;b.title=bookingL('이전 예약 기록 없음','No earlier bookings');}}catch(_){if(active()){b.disabled=false;b.title=bookingL('예약 기록 조회 실패 · 다시 시도','Could not check history · retry');}}finally{if(active())b.removeAttribute('aria-busy');}};
   const candidate=bkShiftMonth(month,dir);
-  if(candidate>=now){b.disabled=candidate>bkLastDate(today).slice(0,7);b.onclick=b.disabled?null:()=>{bookingMonth=candidate;bkReload();};}else load();
+  if(candidate>=now){b.disabled=candidate>bkLastDate(today).slice(0,7);b.onclick=b.disabled?null:()=>{bookingMonth=candidate;bkReload();};}else{b.disabled=false;b.onclick=load;}
  }
 }
 function bkRedirectEmptyPast(v,today){if(v?.month<today.slice(0,7)&&Array.isArray(v.events)&&!bkMonthHasRecords(v)){bookingMonth=today.slice(0,7);renderBooking();siteRouteSync(true);return true;}return false;}
@@ -1358,7 +1360,7 @@ const bkOriginalAdmin=renderAdmin;renderAdmin=function(){
  // Both requests are dispatched before either is awaited. Public response never contains member data.
  const homeRequest=saved?null:(window.algTakePublicPrefetch?.('publicHome')||startupRPC('publicHome')).catch(()=>null);
  if(!saved||initialRoute.tab==='club')ensureAlbumBootstrap();
- if(saved){showBoot();try{data=await startupRPC('snapshot');semester=data.config.semester;siteRouteApply(initialRoute);pendingLoginRoute=null;}catch(e){enterGuest();err=lang==='en'?'Please log in again.':'다시 로그인해 주세요.';}}
+ if(saved){showBoot();try{data=await startupRPC('snapshot',refreshSnapshotArgs(initialRoute));semester=data.config.semester;siteRouteApply(initialRoute);consumeBookingSnapshot();pendingLoginRoute=null;}catch(e){enterGuest();err=lang==='en'?'Please log in again.':'다시 로그인해 주세요.';}}
  else enterGuest();
  (homeRequest||Promise.resolve(null)).then(async r=>{
   if(!data?.guest)return;
