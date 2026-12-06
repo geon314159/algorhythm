@@ -269,20 +269,20 @@ dialog.site-dialog .form-error{color:var(--red);font-size:var(--ds-text-small)}
 }
 
 /* Branded sign-in: shared shell, typography and controls; no decorative glow. */
-dialog.site-dialog.guest-login-dialog>.site-dialog-form{gap:var(--ds-space-5)}
-dialog.guest-login-dialog .guest-login-header{display:block;min-width:0;padding-bottom:var(--ds-space-4);border-bottom:1px solid var(--line)}
+dialog.site-dialog.guest-login-dialog>.site-dialog-form{gap:var(--ds-dialog-gap)}
+dialog.guest-login-dialog .guest-login-header{display:block;min-width:0;padding-bottom:var(--ds-dialog-gap);border-bottom:1px solid var(--line)}
 dialog.guest-login-dialog .guest-login-heading{display:grid;gap:var(--ds-space-1);min-width:0}
 dialog.guest-login-dialog .guest-login-brand{margin:0;font-size:var(--ds-text-caption);font-weight:550;line-height:var(--ds-leading-body);color:var(--muted);overflow-wrap:anywhere}
 dialog.guest-login-dialog .guest-login-heading>h2{margin:0;font-size:var(--ds-text-card);font-weight:700;line-height:var(--ds-leading-tight);letter-spacing:-.025em}
 dialog.guest-login-dialog form .guest-login-field>input{min-height:var(--ds-control-height);border-radius:var(--ds-radius-control);padding-inline:var(--ds-space-3)}
 dialog.guest-login-dialog form .guest-login-field>input:focus{border-color:var(--brand)}
-dialog.guest-login-dialog form label.remember-login{display:flex;align-items:center;gap:var(--ds-space-3);font-size:var(--ds-text-small);line-height:var(--ds-leading-body);font-weight:400;margin:0;padding:var(--ds-inner-pad);background:var(--quiet-surface);border:1px solid var(--line);border-radius:var(--ds-radius-inner);cursor:pointer}
-dialog.guest-login-dialog .remember-login>input[type=checkbox]{width:16px;height:16px;min-height:0;min-width:0;margin:0;padding:0;accent-color:var(--brand);flex:none;cursor:pointer}
-dialog.guest-login-dialog .remember-login-copy{display:grid;gap:var(--ds-space-1);min-width:0}
-dialog.guest-login-dialog .remember-login-title{font-weight:600;color:var(--ink)}
+dialog.guest-login-dialog form label.remember-login{display:flex;align-items:flex-start;gap:var(--ds-space-2);font-size:var(--ds-text-small);line-height:var(--ds-leading-body);font-weight:400;margin:0;padding:0;background:transparent;border:0;cursor:pointer;min-width:0}
+dialog.guest-login-dialog .remember-login>input[type=checkbox]{width:16px;height:16px;min-height:0;min-width:0;margin:2px 0 0;padding:0;accent-color:var(--brand);flex:none;cursor:pointer}
+dialog.guest-login-dialog .remember-login-copy{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--ds-space-1) var(--ds-space-2);min-width:0}
+dialog.guest-login-dialog .remember-login-title{font-size:var(--ds-text-small);font-weight:500;color:var(--ink)}
 dialog.guest-login-dialog .remember-login-hint{font-size:var(--ds-text-caption);font-weight:400;color:var(--muted);line-height:var(--ds-leading-body)}
 dialog.guest-login-dialog .site-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--ds-action-gap);margin:0}
 dialog.guest-login-dialog .site-dialog-actions>button{min-width:0;width:100%;min-height:var(--ds-action-height)}
 dialog.guest-login-dialog .site-dialog-actions>button[data-cancel]{background:transparent;color:var(--muted);border:1px solid var(--line)}
 dialog.guest-login-dialog .site-dialog-actions>button[data-cancel]:hover{background:var(--quiet-surface);color:var(--ink)}
-@media(max-width:560px){dialog.site-dialog.guest-login-dialog>.site-dialog-form{gap:var(--ds-space-4)}dialog.guest-login-dialog .guest-login-header{padding-bottom:var(--ds-space-3)}}
+

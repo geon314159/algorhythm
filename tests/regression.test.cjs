@@ -157,3 +157,12 @@ test('initial HTML has no visible redundant startup title',()=>{
  assert.ok(html.includes('<main id="app"><noscript>'));
  assert.ok(html.includes('id="bootScreen"'));
 });
+
+test('login form uses shared spacing and a subordinate unboxed remember row',()=>{
+ const css=fs.readFileSync(path.join(root,'styles/design-system.css'),'utf8');
+ assert.ok(css.includes('dialog.site-dialog.guest-login-dialog>.site-dialog-form{gap:var(--ds-dialog-gap)}'));
+ const row=css.match(/dialog\.guest-login-dialog form label\.remember-login\{([^}]+)\}/)[1];
+ assert.ok(row.includes('padding:0;background:transparent;border:0'));
+ assert.ok(css.includes('.remember-login-copy{display:flex;align-items:baseline;flex-wrap:wrap;'));
+ assert.ok(css.includes('.remember-login-title{font-size:var(--ds-text-small);font-weight:500'));
+});
