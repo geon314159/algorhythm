@@ -42,5 +42,5 @@ assert(design.includes('.my-team-columns .tile-grid.my-project-grid{contain:none
 assert(app.includes("ws.insertAdjacentHTML('beforeend',tr(footerContactsHtml(content.dataset.layout==='home')))"));
 assert(!app.includes('${footerContactsHtml()}'),'Footer must be mounted by shared workspace, not home');
 assert(design.includes('#app>.workspace>.site-footer{'));
-assert(app.includes('ALGORHYTHM · KAIST CS Band')&&app.includes('Site by Geon Kang'));
+assert(app.includes('ALGORHYTHM · KAIST CS Band')&&app.includes('Site by Geon K.'));
 console.log('Design contract PASS: '+known.size+' tokens, '+managed.length+' aliases. Browser visual QA still required.');
