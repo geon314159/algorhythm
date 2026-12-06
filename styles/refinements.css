@@ -432,8 +432,8 @@ html[data-theme=dark] [data-vinyl-theme="navy"]{--vinyl-bg:#252D40}
 .turntable-loader[data-vinyl-color="amber"]{--alg-arm-accent:#C3A775}
 .turntable-loader[data-vinyl-color="navy"]{--alg-arm-accent:#91A3C3}
 
-/* Booking label: reserve the same 13 monospace characters for every time range. */
-.bk-month-event .bk-event-time{display:inline-flex;flex:0 0 13ch;width:13ch;min-width:13ch;overflow:visible;white-space:pre;letter-spacing:0;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums;line-height:1.25}
+/* Booking labels use the site font with tabular figures and fixed time columns. */
+.bk-month-event .bk-event-time{display:inline-flex;flex:0 0 13ch;width:13ch;min-width:13ch;overflow:visible;white-space:pre;letter-spacing:0;font-family:inherit;font-variant-numeric:tabular-nums;line-height:1.35}
 .bk-month-event .bk-event-time>span{flex:none;overflow:visible;white-space:pre;text-overflow:clip}
 .bk-month-event .bk-event-name{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app .bk-month-day .bk-month-event{display:flex!important;justify-content:flex-start;align-items:center!important;gap:4px!important}
@@ -465,3 +465,29 @@ html[data-theme=dark] [data-vinyl-theme="navy"]{--vinyl-bg:#252D40}
 @container(max-width:1100px){#app .bk-month-day .bk-month-event{padding:2px 2px!important;row-gap:1px!important}}
 @container(max-width:440px){#app .bk-month-day{min-height:80px}#app .bk-month-day .bk-month-event{padding:2px 1px!important}}
 .bk-day-detail .bk-month-event{min-height:36px}
+
+/* Aligned time, booker and headcount; retain compact calendar density. */
+#app .bk-month-event{font-family:inherit}
+.bk-month-event .bk-event-time{display:inline-grid;grid-template-columns:4.8ch 2ch 4.8ch;flex:0 0 11.6ch;width:11.6ch;min-width:11.6ch;font-family:inherit;font-variant-numeric:tabular-nums;line-height:inherit}
+.bk-month-event .bk-time-dash{text-align:center}
+.bk-month-event .bk-event-name{display:flex;align-items:baseline;justify-content:flex-start;gap:0;min-width:0}
+.bk-month-event .bk-event-booker{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-month-event .bk-event-people{flex:0 0 auto;white-space:pre;overflow:visible;font-variant-numeric:tabular-nums}
+.bk-day-detail .bk-month-event .bk-event-name{flex-wrap:wrap}
+.bk-day-detail .bk-month-event .bk-event-booker{white-space:normal;overflow-wrap:anywhere;overflow:visible}
+#app .bk-month-day .bk-month-event{padding:5px 4px!important;line-height:1.35}
+#app .bk-month-day .bk-events{gap:3px}
+#app .bk-month-day{min-height:100px}
+@container(max-width:1100px){
+ #app .bk-month-day .bk-month-event{padding:4px 2px!important;row-gap:2px!important}
+}
+@container(max-width:740px){
+ #app .bk-month-day .bk-event-time{display:grid;grid-template-columns:4.8ch 1.5ch;grid-template-rows:auto auto;width:6.3ch;min-width:6.3ch}
+}
+@container(max-width:440px){
+ #app .bk-month-day{min-height:88px}
+ #app .bk-month-day .bk-month-event{padding:3px 1px!important}
+ #app .bk-month-day .bk-event-name{display:block;white-space:normal;overflow-wrap:anywhere}
+ #app .bk-month-day .bk-event-booker{white-space:normal;overflow-wrap:anywhere}
+ #app .bk-month-day .bk-event-people{white-space:normal}
+}
