@@ -598,9 +598,9 @@ function openGuestLogin(){
 }
 let noticeVinylState=null;
 function noticeVinylPlacement(top,bottom,occupiedBottom,diameter,gap=16){
- const first=Math.max(top+gap,occupiedBottom+gap)+diameter/2,last=bottom-gap-diameter/2;
- if(first>last)return null;
- return Math.min(last,Math.max(first,(top+bottom)/2));
+ const freeTop=Math.max(top,occupiedBottom);
+ if(bottom-freeTop<diameter+gap*2)return null;
+ return (freeTop+bottom)/2;
 }
 function syncNoticeVinyl(){
  const card=document.querySelector('.club-page .club-notice'),content=card?.querySelector(':scope > .notice-card-content');
