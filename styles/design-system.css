@@ -68,12 +68,12 @@ html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){-
 #app #content .concert-hero>h2{line-height:1.35;margin:12px 0 16px}
 #app #content .admin-settings-grid>.panel:not(.assignment-admin-panel)>h2{margin-bottom:10px;line-height:1.45}
 #app #content .admin-settings-grid>.panel:not(.assignment-admin-panel)>.description{margin-top:10px}
-#app #content .club-page .club-notice .notice-body-section{padding-block:14px}
-#app #content .club-page .club-notice .notice-summary-card+.notice-body-section{padding-top:14px}
+#app #content .club-page .club-notice .notice-body-section{padding-block:var(--ds-inner-pad)}
+#app #content .club-page .club-notice .notice-summary-card+.notice-body-section{padding-top:var(--ds-inner-pad)}
 #app #content .club-page .notice-body-section>:first-child{margin-top:0}
 #app #content .club-page .notice-body-section>:last-child{margin-bottom:0}
 #app #content .guide-section-head{margin-bottom:10px}
-#app #content .guide-entry{line-height:1.65}
+#app #content .guide-entry{line-height:var(--ds-leading-prose)}
 @media(max-width:760px){
  #app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-info-section,
  #app #content .my-compact-project-info{--team-meta-row-padding:var(--ds-row-pad-compact);padding-inline:var(--ds-inner-pad-compact)}
@@ -160,3 +160,66 @@ html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){-
 #app #content .setting-card>.setting-card-actions>button{box-sizing:border-box;min-height:var(--ds-action-height);height:auto;padding:var(--ds-button-block) var(--ds-button-inline);font-size:var(--ds-text-small);line-height:1.4;border-radius:var(--ds-radius-control);white-space:normal;max-width:100%}
 @media(max-width:900px){:root{--ds-page-title:29px;--ds-page-subtitle:var(--ds-text-caption);--ds-frame-top:14px;--ds-frame-bottom:40px;--ds-frame-inline:15px}#app>.workspace:is([data-view],.home-wide){width:100%;margin:0}}
 @container(max-width:700px){#app>.workspace #content .pagehead{grid-template-columns:minmax(0,1fr)}#app>.workspace #content .pagehead>.page-actions{justify-self:end}}
+
+/* Cross-page contract: same roles, same tokens; calendar and artwork retain their
+   dedicated layout/density. Mobile form text stays at 16px to prevent iOS zoom. */
+:root{--ds-dialog-pad:var(--ds-panel-pad);--ds-dialog-gap:var(--ds-space-4);--ds-label-gap:var(--ds-space-2);--ds-dialog-width:440px;--ds-booking-dialog-width:500px;--ds-mobile-input-size:16px}
+dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog){box-sizing:border-box;padding:var(--ds-dialog-pad);border-radius:var(--ds-radius-card);font-size:var(--ds-text-body);line-height:var(--ds-leading-body)}
+dialog.site-dialog:not(.social-dialog):not(.footer-contacts-dialog){width:min(var(--ds-dialog-width),calc(100% - 24px))}
+dialog.site-dialog.guest-login-dialog{width:min(var(--ds-dialog-width),calc(100% - 24px))}
+dialog.site-dialog>.site-dialog-form{display:grid;gap:var(--ds-dialog-gap);margin:0}
+dialog.site-dialog .site-dialog-form>h2,dialog.bk-dialog .bk-dialog-head>h2,dialog.bk-admin-dialog h2{font-size:var(--ds-text-section);line-height:var(--ds-leading-tight);margin:0;overflow-wrap:anywhere}
+dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form label:not(:has(>input[type=checkbox],>input[type=radio])){gap:var(--ds-label-gap);font-size:var(--ds-text-small);line-height:var(--ds-leading-body);margin:0}
+dialog.site-dialog .site-dialog-actions,dialog.bk-dialog .bk-dialog-head,dialog.bk-dialog .bk-detail-actions{gap:var(--ds-action-gap)}
+dialog.bk-dialog .bk-dialog-head{margin:0 0 var(--ds-dialog-gap)}
+dialog.site-dialog .site-dialog-actions>button,dialog.bk-dialog .bk-detail-actions>button{min-height:var(--ds-action-height);height:auto;padding:var(--ds-button-block) var(--ds-button-inline);font-size:var(--ds-text-small);line-height:1.4;border-radius:var(--ds-radius-control);white-space:normal}
+dialog.site-dialog .site-dialog-form>:is(p,.form-hint,.form-error){margin:0}
+dialog.site-dialog .site-dialog-form>[hidden],dialog .bk-error:empty{display:none}
+#app #content :is(.sectionTitle,.member-group h2,.concert-section h2,.guide-intro h2,.guide-section-head h2){font-size:var(--ds-text-section);line-height:var(--ds-leading-tight)}
+#app #content :is(.regular-tile .team-name,.project-wide-card .project-card-info>.team-name,.my-compact-project-head>.team-name,.concert-tile h3){font-size:var(--ds-text-card);line-height:var(--ds-leading-tight);overflow-wrap:anywhere}
+#app #content :is(.club-notice,.performance-card,.music-config,.detail-hero,.editor,.maintenance-card,.concert-empty,.restricted-activity){border-radius:var(--ds-radius-card);box-sizing:border-box;min-width:0}
+#app #content :is(.club-page .club-notice,.club-page .performance-card){padding:var(--ds-card-pad)}
+#app #content :is(.music-config,.editor,.detail-hero){padding:var(--ds-panel-pad)}
+#app #content .club-page .notice-card-content{padding:var(--ds-space-3) 0 0}
+#app #content .club-page :is(.notice-summary-card,.notice-body-section,.club-body.notice-markdown){padding:var(--ds-inner-pad);border-radius:var(--ds-radius-inner)}
+#app #content .club-page .notice-summary-card+.notice-body-section{margin-top:var(--nested-card-space);padding:var(--ds-inner-pad)}
+#app #content .club-page{--home-section-space:var(--card-space);--home-section-extra:0px;gap:var(--card-space)}
+#app #content .club-page>.home-contact-footer{margin-top:0;padding-top:var(--card-space)}
+#app #content .club-page .performance-head h3,#app #content .club-page .notice-card-head h3{font-size:var(--ds-text-section);line-height:var(--ds-leading-tight)}
+#app #content .profile-card .profile-fields{gap:var(--nested-card-space);margin-top:var(--nested-card-space)}
+#app #content .profile-card :is(.profile-field,.assignment-own){padding:var(--ds-inner-pad);border-radius:var(--ds-radius-inner)}
+#app #content .collection-toolbar>.collection-controls{gap:var(--ds-action-gap)}
+#app #content .collection-controls :is(input,select),#app #content .guide-search-label input{min-height:var(--ds-control-height);border-radius:var(--ds-radius-control);box-sizing:border-box;font-size:var(--ds-text-body)}
+#app #content .guide-intro h2{margin:0 0 var(--ds-card-title-gap)}
+#app #content .guide-section-head{gap:var(--ds-action-gap);margin-bottom:var(--ds-card-title-gap)}
+#app #content .guide-section-head button,#app #content .guide-index>button{min-height:var(--ds-small-control-height);font-size:var(--ds-text-small);border-radius:var(--ds-radius-control)}
+#app #content .guide-entry{padding:var(--ds-row-pad) 0;gap:var(--nested-card-space)}
+#app #content .guide-entry h3{font-size:var(--ds-text-small);line-height:var(--ds-leading-body)}
+#app #content .guide-entry p{font-size:var(--ds-text-body);line-height:var(--ds-leading-prose)}
+#app #content .guide-index{gap:var(--ds-action-gap)}
+#app #content .my-team-columns .my-compact-project{padding:var(--ds-card-pad);gap:var(--nested-card-space);overflow:visible}
+#app #content .my-team-columns .my-empty-team-card{min-height:0;padding:var(--ds-card-pad);overflow:visible}
+#app #content .my-team-columns .tile-grid.my-project-grid{contain:none;grid-auto-rows:auto;grid-template-rows:none;overflow:visible;align-content:start;align-items:start}
+#app #content .my-team-columns .my-compact-project-info{padding-inline:var(--ds-inner-pad);overflow:visible}
+#app #content .my-compact-project-songs{padding:var(--ds-inner-pad);overflow-wrap:anywhere}
+#app #content .my-compact-project-songs .regular-setlist-row{font-size:var(--ds-text-body)}
+#app #content :is(.concert-tile,.regular-tile,.project-wide-card,.member-tile) :is(.actions,.tile-footer){gap:var(--ds-action-gap)}
+#app #content :is(.concert-tile,.regular-tile,.project-wide-card,.member-tile) :is(.actions,.tile-footer)>button:not(.action-icon):not(.bk-fixed-button):not(.small){min-height:var(--ds-action-height);font-size:var(--ds-text-small);padding:var(--ds-button-block) var(--ds-button-inline);border-radius:var(--ds-radius-control)}
+#app #content .concert-meta{gap:var(--nested-card-space);padding:var(--ds-inner-pad);border-radius:var(--ds-radius-inner)}
+#app #content :is(.editor,.af-settings,.music-config){--section-form-gap:var(--card-space);--section-form-padding:var(--ds-card-pad);--section-field-gap:var(--form-gap)}
+#app #content :is(.editor form>.form-group,.team-editor form>.team-edit-block,.team-editor form>.team-song-fields,.editor .editor-song,.editor .concert-song-edit,.editor .reg-song){border-radius:var(--ds-radius-inner);padding:var(--ds-card-pad)}
+#app #content .editor :is(.form-group,.team-edit-block,.team-song-fields) label:not(.member):not(:has(>input[type=checkbox],>input[type=radio])){font-size:var(--ds-text-small);line-height:var(--ds-leading-body);gap:var(--ds-label-gap)}
+#app #content .editor :is(.actions,.concert-footer),#app #content #clubForm>.actions{margin:0;gap:var(--ds-action-gap);padding-top:var(--nested-card-space)}
+#app #content .editor :is(.form-section-heading,.reg-section-head) h3,#app #content .editor .profile-public-section>h3,#app #content .editor .assignment-editor legend{font-size:var(--ds-text-section);line-height:var(--ds-leading-tight)}
+#app #content .music-config #musicForm>:is(.music-playlist-settings,.performance-setting){padding:var(--ds-card-pad);gap:var(--nested-card-space);border-radius:var(--ds-radius-inner)}
+#app #content .music-config #musicForm>:is(.music-playlist-settings,.performance-setting)>h3{font-size:var(--ds-text-section);line-height:var(--ds-leading-tight)}
+#app #content .bk-rules-unified>.bk-rules-heading{font-size:var(--ds-text-section);line-height:var(--ds-leading-tight)}
+#app #content .bk-rules-unified .bk-rule-item{padding-block:var(--ds-row-pad);font-size:var(--ds-text-small);line-height:var(--ds-leading-prose)}
+/* Focus is visible on dark and light surfaces, without changing pointer behavior. */
+#app :is(button,a,input,select,textarea,summary):focus-visible,dialog :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media(max-width:760px){
+ #app #content .guide-entry{gap:var(--ds-space-1);padding-block:var(--ds-row-pad-compact)}
+ #app #content .bk-rules-unified .bk-rule-item{padding-block:var(--ds-row-pad-compact)}
+ #app #content .collection-controls :is(input,select),#app #content .guide-search-label input,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:var(--ds-mobile-input-size)}
+}
+@media(max-width:560px){:root{--ds-dialog-gap:var(--ds-space-3)}}
