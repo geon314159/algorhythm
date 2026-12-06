@@ -179,3 +179,12 @@ test('login backdrop dismisses only clicks starting and ending outside the dialo
  handlers.pointerdown(outside);handlers.click(outside);assert.equal(closed,1);
  run(d,true);handlers.pointerdown(outside);handlers.click(outside);assert.equal(closed,1);
 });
+
+test('footer contacts use shared role name email columns without double width deduction',()=>{
+ const css=fs.readFileSync(path.join(root,'styles/refinements.css'),'utf8');
+ assert.ok(css.includes('grid-template-columns:max-content minmax(0,max-content) minmax(0,1fr)'));
+ assert.ok(css.includes('grid-template-columns:subgrid'));
+ assert.ok(!css.includes('max-width:calc(100% - 40px)')||!css.includes('.home-footer-contacts{max-width:calc(100% - 40px)}'));
+ assert.ok(css.includes('.home-footer-email{grid-column:1;grid-row:2}'));
+ assert.ok(src.includes('class="home-footer-name"')&&src.includes('class="home-footer-email"'));
+});

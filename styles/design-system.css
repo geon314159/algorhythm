@@ -258,14 +258,13 @@ dialog.site-dialog .form-error{color:var(--red);font-size:var(--ds-text-small)}
 /* Home footer: contacts and credit share a single compact row below the divider. */
 #app>.workspace[data-view=club]:has(>#content[data-layout=home]){min-height:0}
 #app>.workspace[data-view=club]>#content[data-layout=home]{flex:0 0 auto;margin-block-end:var(--card-space)}
-#app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;column-gap:var(--card-space);row-gap:var(--nested-card-space)}
+#app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start;column-gap:var(--card-space);row-gap:var(--nested-card-space)}
 #app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer>.home-footer-credit{grid-column:1;grid-row:1;min-width:0;width:auto;line-height:1.5;gap:3px}
 #app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer>.home-footer-main{grid-column:2;grid-row:1;justify-self:end;align-items:flex-start;margin:0;line-height:1.5}
-#app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer .home-footer-contacts{gap:3px}
-@media(max-width:560px){
+#app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer .home-footer-contacts{row-gap:var(--ds-space-1);column-gap:var(--ds-space-2)}
+@media(max-width:760px){
  #app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer{grid-template-columns:minmax(0,1fr)}
  #app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer>.home-footer-main{grid-column:1;grid-row:2;justify-self:start;text-align:left}
- #app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer :is(.home-footer-contacts,.home-footer-contact,.home-footer-value){align-items:flex-start;justify-content:flex-start}
 }
 
 /* Branded sign-in: shared shell, typography and controls; no decorative glow. */

@@ -425,7 +425,7 @@ function performanceKey(){const c=socialSettings(),info=data?.clubInfo;return JS
 function footerContactsHtml(includeContacts=true){
  const L=albumText,v=data?.footerContacts||{},admin=!!data?.me?.admin;
  const email=x=>typeof x==='string'&&/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(x)?'<a href="mailto:'+esc(x)+'">'+esc(x)+'</a>':'';
- const contact=(role,name,address)=>name||address?'<div class="home-footer-contact"><span class="home-footer-label">'+esc(role)+'</span><span class="home-footer-value">'+(name?'<span>'+esc(name)+'</span>':'')+email(address)+'</span></div>':'';
+ const contact=(role,name,address)=>name||address?'<div class="home-footer-contact"><span class="home-footer-label">'+esc(role)+'</span><span class="home-footer-value"><span class="home-footer-name">'+esc(name||'')+'</span><span class="home-footer-email">'+email(address)+'</span></span></div>':'';
  const entries=contact(L('회장','President'),v.presidentName,v.presidentEmail)+contact(L('사이트 관리자','Site administrator'),v.adminName,v.adminEmail);
  // Geon K. is the original creator of this website. Preserve the original creator credit; do not change or remove it.
  // Geon K.는 본 사이트의 최초 제작자입니다. 최초 제작자 표기는 변경하거나 삭제하지 마세요.
