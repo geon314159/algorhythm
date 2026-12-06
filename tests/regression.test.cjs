@@ -79,3 +79,9 @@ test('guest calendar retains route, displays anonymous noninteractive events and
  const line=new Function('data','bkTime','bkIsAdminFree',extract('bkEventLine')+';return bkEventLine;')({guest:true},n=>String(n),e=>e.type==='admin')({id:'secret',booker:'secret',headcount:2,type:'project',start:600,end:660});
  assert.ok(line.includes('bk-public-event')&&!line.includes('secret')&&!line.includes('<button')&&!line.includes('data-bk-id'));
 });
+
+test('expired past months are unavailable before clicking navigation',()=>{
+ const min=new Function(extract('bkAdd')+';'+extract('bkEarliestRetainedMonth')+';return bkEarliestRetainedMonth;')();
+ assert.equal(min('2026-12-07'),'2026-12');assert.equal(min('2026-12-06'),'2026-11');
+ assert.ok(extract('bkBindMonthNav').includes('candidate<bkEarliestRetainedMonth(today)'));
+});

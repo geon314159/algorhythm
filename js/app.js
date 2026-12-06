@@ -1118,9 +1118,11 @@ function bkShiftMonth(m,n){return new Date(Date.UTC(Number(m.slice(0,4)),Number(
 function bkMonthTitle(m){return lang==='en'?new Intl.DateTimeFormat('en',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01T00:00:00Z')):Number(m.slice(0,4))+'년 '+Number(m.slice(5,7))+'월';}
 function bkLastDate(today=bkToday()){return new Date(Date.UTC(Number(today.slice(0,4)),Number(today.slice(5,7))+2,0)).toISOString().slice(0,10);}
 function bkReload(){if(tab==='booking'&&(data?.guest||bkAllowed())){renderBooking();siteRouteSync();}}
+// Server retention expires dates at or before today minus seven days.
+function bkEarliestRetainedMonth(today){return bkAdd(today,-6).slice(0,7);}
 function bkMonthHasRecords(v){return Array.isArray(v?.events)&&v.events.some(e=>String(e.date||'').slice(0,7)===v.month);}
 async function bkFindMonth(from,dir,today,epoch,session){
- const now=today.slice(0,7),min=bkShiftMonth(now,-12),max=bkLastDate(today).slice(0,7);
+ const now=today.slice(0,7),min=bkEarliestRetainedMonth(today),max=bkLastDate(today).slice(0,7);
  const valid=()=>epoch===bookingEpoch&&session===token;
  let m=bkShiftMonth(from,dir);
  while(m>=min&&m<=max&&valid()){
@@ -1142,7 +1144,10 @@ function bkBindMonthNav(month,today){
   const load=async()=>{if(b.disabled)return;b.disabled=true;b.setAttribute('aria-busy','true');try{const dest=await bkFindMonth(month,dir,today,epoch,session);if(!active())return;b.title='';if(dest){bookingMonth=dest;bkReload();}else{b.disabled=true;b.title=bookingL('이전 예약 기록 없음','No earlier bookings');}}catch(_){if(active()){b.disabled=false;b.title=bookingL('예약 기록 조회 실패 · 다시 시도','Could not check history · retry');}}finally{if(active())b.removeAttribute('aria-busy');}};
   const candidate=bkShiftMonth(month,dir);
   if(data?.guest){b.disabled=candidate<now||candidate>bkLastDate(today).slice(0,7);b.onclick=b.disabled?null:()=>{bookingMonth=candidate;bkReload();};continue;}
-  if(candidate>=now){b.disabled=candidate>bkLastDate(today).slice(0,7);b.onclick=b.disabled?null:()=>{bookingMonth=candidate;bkReload();};}else{b.disabled=false;b.onclick=load;}
+  if(candidate>=now){b.disabled=candidate>bkLastDate(today).slice(0,7);b.onclick=b.disabled?null:()=>{bookingMonth=candidate;bkReload();};}else if(candidate<bkEarliestRetainedMonth(today)){b.disabled=true;b.onclick=null;b.title=bookingL('이전 예약 기록 없음','No earlier bookings');}else{
+   b.disabled=true;b.onclick=null;b.setAttribute('aria-busy','true');
+   bkFindMonth(month,dir,today,epoch,session).then(dest=>{if(!active())return;b.disabled=!dest;b.title=dest?'':bookingL('이전 예약 기록 없음','No earlier bookings');b.onclick=dest?()=>{bookingMonth=dest;bkReload();}:null;}).catch(()=>{if(active()){b.disabled=false;b.title=bookingL('예약 기록 조회 실패 · 다시 시도','Could not check history · retry');b.onclick=load;}}).finally(()=>{if(active())b.removeAttribute('aria-busy');});
+  }
  }
 }
 function bkRedirectEmptyPast(v,today){if(v?.month<today.slice(0,7)&&Array.isArray(v.events)&&!bkMonthHasRecords(v)){bookingMonth=today.slice(0,7);renderBooking();siteRouteSync(true);return true;}return false;}
