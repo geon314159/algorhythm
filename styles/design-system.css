@@ -114,7 +114,10 @@ html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){-
 #app>.workspace[data-view=booking] #content :is(.maintenance-actions,.maintenance-person-controls,.maintenance-person-actions){gap:var(--ds-action-gap)}
 #app>.workspace[data-view=booking] #content>.bk-month-toolbar{gap:var(--ds-action-gap)}
 #app>.workspace[data-view=booking] #content>.bk-month-toolbar #bkRange{margin:0}
-#app>.workspace[data-view=booking] #content #bkCalendar .bk-legend{margin-block:var(--nested-card-space) 0;gap:var(--ds-space-2) var(--nested-card-space)}
+/* The legend is a separate visual row: equal clear space above and below. */
+#app>.workspace[data-view=booking] #content #bkCalendar .bk-legend{margin-block:var(--card-space) 0;gap:var(--ds-action-gap) var(--card-space);align-items:center}
+#app>.workspace[data-view=booking] #content #bkCalendar .bk-legend>span{align-items:center;gap:var(--ds-space-1);min-width:0}
+@container booking-calendar (max-width:440px){#app>.workspace[data-view=booking] #content #bkCalendar .bk-legend>span{gap:2px}}
 #app>.workspace[data-view=booking] #content>details.bk-rules-unified{padding-inline:var(--ds-card-pad)}
 @media(max-width:560px){:root{--ds-action-gap:var(--ds-space-2)}}
 

@@ -25,4 +25,5 @@ assert(app.includes('<div id="bkCalendar"></div>${bkRules()}'),'Booking guidelin
 assert(app.includes('regularPrinciplesHtml()+coverageHtml()+\'</section>\''),'Regular overview combines principles and coverage');
 assert(design.includes('grid-template-columns:minmax(0,1fr);gap:var(--card-space);align-content:start'),'Booking major sections use shared spacing');
 assert(design.includes('--ds-action-gap:var(--ds-space-3)'),'Shared action spacing missing');
+assert(design.includes('.bk-legend{margin-block:var(--card-space) 0;gap:var(--ds-action-gap) var(--card-space)'),'Legend uses shared section spacing');
 console.log('Design contract PASS: '+known.size+' tokens, '+managed.length+' aliases. Browser visual QA still required.');
