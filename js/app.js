@@ -595,6 +595,13 @@ function openGuestLogin(initialError='',rememberChecked=false){
  d.innerHTML=`<form id="loginForm" class="site-dialog-form"><header class="guest-login-header"><div class="guest-login-heading"><p class="guest-login-brand">ALGORHYTHM · KAIST CS Band</p><h2 id="guest-login-title">Log in</h2></div></header><label class="guest-login-field" for="password">${L('학번을 입력해 주세요.','Enter your student ID.')}<input id="password" type="password" required autocomplete="current-password" placeholder="${L('학번 8자리','8-digit student ID')}"></label><label class="remember-login" for="rememberLogin"><input id="rememberLogin" type="checkbox" aria-describedby="rememberLoginHint" ${rememberChecked?'checked':''}><span class="remember-login-copy"><span class="remember-login-title">${L('로그인 유지','Keep me signed in')}</span><span id="rememberLoginHint" class="remember-login-hint">${L('개인 기기에서만 사용하세요.','Use only on your personal device.')}</span></span></label><p id="guestLoginError" role="alert" class="form-error" hidden></p><div class="site-dialog-actions"><button type="button" data-cancel>${L('취소','Cancel')}</button><button class="primary" type="submit">${L('로그인','Log in')}</button></div></form>`;
  activeDialog=d;document.body.append(d);d.querySelector('[data-cancel]').onclick=()=>d.close();d.addEventListener('close',()=>{if(activeDialog===d)activeDialog=null;d.remove();},{once:true});
  d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+ // Native dialog backdrop events target the dialog itself; exclude its padding
+ // and drags beginning within the form.
+ const outside=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);};
+ let backdropPress=false;
+ d.addEventListener('pointerdown',e=>{backdropPress=e.button===0&&outside(e);});
+ d.addEventListener('pointercancel',()=>{backdropPress=false;});
+ d.addEventListener('click',e=>{const dismiss=backdropPress&&outside(e);backdropPress=false;if(dismiss&&!busy&&d.open)d.close();});
  d.querySelector('form').onsubmit=async e=>{e.preventDefault();if(busy)return;
   const input=d.querySelector('#password'),password=input.value,remember=d.querySelector('#rememberLogin').checked,loginRoute=pendingLoginRoute||siteRouteCurrent();
   busy=true;

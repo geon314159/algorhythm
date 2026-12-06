@@ -166,3 +166,16 @@ test('login form uses shared spacing and a subordinate unboxed remember row',()=
  assert.ok(css.includes('.remember-login-copy{display:flex;align-items:baseline;flex-wrap:wrap;'));
  assert.ok(css.includes('.remember-login-title{font-size:var(--ds-text-small);font-weight:500'));
 });
+
+test('login backdrop dismisses only clicks starting and ending outside the dialog',()=>{
+ const login=extract('openGuestLogin');
+ const code=login.slice(login.indexOf(' const outside=e=>'),login.indexOf(" d.querySelector('form').onsubmit"));
+ const handlers={};let closed=0;const d={open:true,getBoundingClientRect:()=>({left:10,right:100,top:20,bottom:120}),addEventListener:(n,fn)=>handlers[n]=fn,close:()=>closed++};
+ const run=new Function('d','busy',code);run(d,false);
+ const inside={target:d,clientX:30,clientY:40,button:0},outside={target:d,clientX:5,clientY:10,button:0};
+ handlers.pointerdown(inside);handlers.click(outside);assert.equal(closed,0);
+ handlers.pointerdown(outside);handlers.click(inside);assert.equal(closed,0);
+ handlers.pointerdown(outside);handlers.pointercancel();handlers.click(outside);assert.equal(closed,0);
+ handlers.pointerdown(outside);handlers.click(outside);assert.equal(closed,1);
+ run(d,true);handlers.pointerdown(outside);handlers.click(outside);assert.equal(closed,1);
+});
