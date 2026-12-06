@@ -285,3 +285,18 @@ dialog.guest-login-dialog .site-dialog-actions>button{min-width:0;width:100%;min
 dialog.guest-login-dialog .site-dialog-actions>button[data-cancel]{background:transparent;color:var(--muted);border:1px solid var(--line)}
 dialog.guest-login-dialog .site-dialog-actions>button[data-cancel]:hover{background:var(--quiet-surface);color:var(--ink)}
 
+
+/* Compact mobile header: preserve the existing account nodes and event handlers.
+   Desktop music rail is intentionally excluded. */
+@media(max-width:900px){
+ body:not(.music-side) #app>.sidebar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--ds-space-2)}
+ body:not(.music-side) #app>.sidebar>.brand{grid-column:1;grid-row:1;min-width:0;max-width:100%;justify-self:start}
+ body:not(.music-side) #app>.sidebar>.brand>div{min-width:0;overflow-wrap:anywhere}
+ body:not(.music-side) #app>.sidebar>.semester-label{display:none}
+ body:not(.music-side) #app>.sidebar>nav{grid-column:1/-1;grid-row:2;min-width:0;width:100%}
+ body:not(.music-side) #app>.sidebar>.side-bottom{display:contents}
+ body:not(.music-side) #app>.sidebar>.side-bottom>:is(#guestLogin,#logout){position:static;grid-column:2;grid-row:1;justify-self:end;align-self:center;width:auto;min-width:0;min-height:var(--ds-small-control-height);height:auto;margin:0;padding:var(--ds-space-1) var(--ds-space-2);font-size:var(--ds-text-caption);white-space:nowrap}
+ body:not(.music-side) #app>.sidebar>.side-bottom>.userbox{grid-column:1/-1;grid-row:3;margin:0;padding:var(--ds-space-1) 0 var(--ds-space-2);min-width:0;display:flex;align-items:center;gap:var(--ds-space-2);border-top:1px solid var(--line)}
+ body:not(.music-side) #app>.sidebar>.side-bottom>.userbox #adminNav{margin-inline-start:auto}
+ body:not(.music-side) #app>.sidebar>.side-bottom>#musicSlot[hidden]{display:none}
+}

@@ -194,3 +194,12 @@ test('mobile footer aligns the actual contact tracks to the right even when the 
  const css=fs.readFileSync(path.join(root,'styles/refinements.css'),'utf8');
  assert.ok(css.includes('grid-template-columns:max-content minmax(0,max-content) minmax(0,max-content);justify-content:end;justify-self:end;width:fit-content'));
 });
+
+test('compact mobile header keeps auth on the brand row and hides season without losing admin access',()=>{
+ const css=fs.readFileSync(path.join(root,'styles/design-system.css'),'utf8');
+ assert.ok(css.includes('#app>.sidebar>.semester-label{display:none}'));
+ assert.ok(css.includes('#app>.sidebar>.side-bottom{display:contents}'));
+ assert.ok(css.includes('#app>.sidebar>.side-bottom>:is(#guestLogin,#logout){position:static;grid-column:2;grid-row:1;justify-self:end'));
+ assert.ok(css.includes('#app>.sidebar>nav{grid-column:1/-1;grid-row:2'));
+ assert.ok(css.includes('#app>.sidebar>.side-bottom>.userbox #adminNav{margin-inline-start:auto}'));
+});
