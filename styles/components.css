@@ -337,8 +337,8 @@ html[data-theme=dark] .member-genres .profile-chip{background:#303840;color:#dbe
 #app .concert-section h2{font-size:18px;margin:0}
 #app .concert-lineup{padding:14px 18px}
 #app .concert-order-row{gap:14px;padding-block:14px}
-#app .profile-card .profile-fields{gap:12px}
-#app .profile-card .profile-field{border-radius:10px;padding:12px;background:var(--quiet-surface)}
+#app .profile-card .profile-fields{}
+#app .profile-card .profile-field{;;background:var(--quiet-surface)}
 #app .profile-editor,#app .editor{max-width:100%;padding:clamp(18px,3vw,28px)}
 #app .profile-editor form,#app .editor form{gap:14px}
 #app .summary-row{padding:14px;border-radius:10px;box-shadow:none}
@@ -458,11 +458,11 @@ html[data-theme=dark] #app .sidebar nav button.selected{background:#263a48}
 #app .club-page:not(:has(>.club-social .performance-card))>.club-notice-section,#app .club-page:not(:has(>.club-social .performance-card))>#publicNotice{grid-column:1/-1}
 #app .club-page>#publicNotice{display:flex;flex-direction:column}
 #app .club-page .club-notice-section{display:flex;flex-direction:column;flex:1;min-width:0;margin:0}
-#app .club-page .club-notice{position:relative;flex:1;box-sizing:border-box;min-width:0;margin:0;padding:clamp(16px,2vw,24px);min-height:100px}
+#app .club-page .club-notice{position:relative;flex:1;box-sizing:border-box;min-width:0;margin:0;;min-height:100px}
 #app .club-page .club-notice:has(>.notice-edit-control){padding-right:44px}
 #app .club-page .notice-edit-control{position:absolute;right:9px;top:9px;margin:0;min-height:0}
 #app .club-page>.club-social,#app .club-page>.club-social>.club-social-grid{display:contents}
-#app .club-page .performance-card{grid-column:2;align-self:stretch;min-width:0;margin:0;padding:12px;gap:9px}
+#app .club-page .performance-card{grid-column:2;align-self:stretch;min-width:0;margin:0;;}
 #app .club-page .performance-card .performance-stage{min-height:0;max-height:none;aspect-ratio:16/9}
 #app .club-page .home-link-row{grid-column:1/-1;display:flex;align-items:stretch;gap:8px;min-width:0}
 #app .club-page .home-link-row .club-social-links{display:grid;flex:1;min-width:0;grid-template-columns:repeat(var(--link-count),minmax(0,1fr));grid-template-rows:none;grid-auto-rows:1fr;gap:9px;align-self:stretch}
@@ -528,8 +528,8 @@ html[data-theme=dark] #app .sidebar nav button.selected{background:#263a48}
 #app .profile-card .row{gap:10px;align-items:center}
 #app .profile-card .row>div:nth-child(2){min-width:0;flex:1}
 #app .profile-card .row h2{font-size:20px;line-height:1.4;overflow-wrap:anywhere}
-#app .profile-card .profile-fields{margin-top:16px;gap:10px}
-#app .profile-card .profile-field{padding:13px;min-width:0}
+#app .profile-card .profile-fields{margin-top:16px;}
+#app .profile-card .profile-field{;min-width:0}
 #app .member-tile .member-identity{min-width:0;flex:1 1 90px}
 @media(max-width:560px){#app .regular-editor .reg-song .fieldgrid{grid-template-columns:1fr}#app .regular-editor{padding:15px}#app .regular-editor form{gap:14px}#app .regular-tile .people,#app .regular-tile .setlist{padding:7px 9px}}
 
@@ -655,8 +655,8 @@ html[data-theme=dark] #app .genre-option[aria-pressed=true]{background:#263a48;c
 #app #profileForm>.actions{margin:0;padding-top:18px}
 #app .profile-card .profile-field-artists{grid-column:1/-1}
 #app .profile-card .profile-field-artists .profile-value{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;max-height:none;-webkit-line-clamp:unset;display:block}
-#app .profile-card .profile-fields{gap:12px}
-#app .profile-card .profile-field{padding:15px}
+#app .profile-card .profile-fields{}
+#app .profile-card .profile-field{}
 #app .assignment-table-panel{padding:clamp(14px,2vw,24px)}
 #app .assignment-table-head{margin-bottom:14px}
 #app .assignment-table-head h2{font-size:19px;margin:0 0 5px}
@@ -887,7 +887,7 @@ html .album-year-control select{background-image:url("data:image/svg+xml,%3Csvg 
 #app .club-notice .notice-members-only{margin:0;color:var(--muted);font-weight:600;line-height:1.6;word-break:keep-all}
 
 /* Match the home notice heading to the adjacent performance video heading. */
-#app .club-page .club-notice{padding:12px;display:flex;flex-direction:column;gap:0}
+#app .club-page .club-notice{;display:flex;flex-direction:column;}
 #app .club-page .club-notice>.notice-card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;min-height:24px;gap:8px;margin:0;padding:0 0 12px;border-bottom:1px solid var(--line)}
 #app .club-page .notice-card-head h3{margin:0;font-size:17px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
 #app .club-page .notice-card-head>.notice-edit-control{position:static;margin:0;padding:0;display:flex;align-items:center;flex:none}
@@ -985,8 +985,8 @@ body.music-open #app{scrollbar-gutter:stable}
 #app #content .collection-summary{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:center;gap:8px 18px;min-width:0}
 #app #content .collection-summary>span{white-space:nowrap}
 #app #content .collection-toolbar>.collection-controls{display:flex;flex:0 1 auto;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%;margin:0 0 0 auto;padding:0;border:0;background:transparent;border-radius:0;box-shadow:none}
-#app #content .collection-controls input{flex:0 1 260px;width:260px;min-width:150px;max-width:100%;margin:0;min-height:38px}
-#app #content .collection-controls select{flex:0 1 auto;width:auto;min-width:104px;max-width:175px;margin:0;min-height:38px}
+#app #content .collection-controls input{flex:0 1 260px;width:260px;min-width:150px;max-width:100%;margin:0;}
+#app #content .collection-controls select{flex:0 1 auto;width:auto;min-width:104px;max-width:175px;margin:0;}
 #app #content .collection-controls #filter{max-width:180px}
 #app #content .collection-controls :is(#instrument,#memberSort,#profileFilter){min-width:105px}
 @media(max-width:760px){
@@ -1059,7 +1059,7 @@ body.music-open #app{scrollbar-gutter:stable}
 #app :is(.editor,.club-notice,.music-config,.af-settings) form textarea,dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form textarea{min-height:90px;resize:vertical}
 #app #clubForm #clubBody{min-height:180px}
 #app .editor :is(.fieldgrid,.concert-fields,.club-field-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--form-inner-gap);align-items:start}
-#app .editor :is(.editor-song,.concert-song-edit,.reg-song){display:grid;gap:var(--form-inner-gap);margin:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--quiet-surface);min-width:0}
+#app .editor :is(.editor-song,.concert-song-edit,.reg-song){display:grid;gap:var(--form-inner-gap);margin:0;;border:1px solid var(--line);;background:var(--quiet-surface);min-width:0}
 #app .editor :is(.editor-song,.concert-song-edit)>.row{margin:0;min-height:36px;align-items:center}
 #app .editor .concert-song-edit .concert-fields{margin:0}
 #app .editor .editor-song>button,#app .editor #addSong,#app .editor #ctAdd,#app .editor #regAddSong{justify-self:start;margin:0}
@@ -1081,7 +1081,7 @@ body.music-open #app{scrollbar-gutter:stable}
 #app .editor .member-session-picker{margin:0;gap:8px}
 #app .editor .memberGrid label.member{font-size:var(--form-label-size)}
 #app :is(.editor,.club-notice,.music-config,.af-settings) form :is(.profile-hint,.form-hint),dialog form .form-hint{font-size:12px;font-weight:400;line-height:1.55;margin:0}
-#app .editor form>.actions,#app #clubForm>.actions{margin:0!important;padding-top:14px;border-top:1px solid var(--line);gap:8px}
+#app .editor form>.actions,#app #clubForm>.actions{;;border-top:1px solid var(--line);}
 #app :is(.editor,.club-notice,.music-config,.af-settings) form :is(.actions,.concert-footer) button:not(.action-icon),dialog:is(.site-dialog,.bk-dialog,.bk-admin-dialog) form :is(.actions,.site-dialog-actions,.bk-detail-actions) button{min-height:40px;font-size:13px;padding:8px 14px;border-radius:9px}
 #app .music-config #musicForm{gap:var(--form-gap)}
 #app .music-config :is(.music-playlist-settings,.performance-setting){gap:var(--form-gap)}
@@ -1112,7 +1112,7 @@ body.music-open #app{scrollbar-gutter:stable}
 #app .coverage .progress i{height:100%;background:var(--brand);border-radius:999px}
 @media(max-width:760px){
  #app .editor :is(.fieldgrid,.concert-fields,.club-field-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
- #app .editor :is(.editor-song,.concert-song-edit,.reg-song){padding:12px}
+ #app .editor :is(.editor-song,.concert-song-edit,.reg-song){}
  #app .editor .editor-slot{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto}
  #app .editor .editor-slot .role-control,#app .editor .editor-slot>select,#app .editor .editor-slot>button{grid-column:auto}
  #app .editor .profile-song-head,#app .editor .profile-song-row{gap:6px}
@@ -1250,8 +1250,8 @@ body.music-open #app{scrollbar-gutter:stable}
 
 
 /* Team card title hierarchy and shared regular/project editing layout. */
-#app #content :is(.regular-tile,.project-wide-card) .team-name{color:var(--brand);font-size:22px;font-weight:720;line-height:1.35;letter-spacing:-.45px}
-#app #content .project-wide-card .project-card-info>.team-name{font-size:23px;overflow-wrap:anywhere}
+#app #content :is(.regular-tile,.project-wide-card) .team-name{color:var(--brand);;font-weight:720;;letter-spacing:-.45px}
+#app #content .project-wide-card .project-card-info>.team-name{;overflow-wrap:anywhere}
 #app #content .project-detail-hero h1{font-size:26px;font-weight:720;color:var(--brand)}
 #app #content .regular-tile>.team-name{min-height:30px}
 #app #content .project-wide-card .team-track-title{font-size:14px;font-weight:600;color:var(--ink)}
@@ -1268,7 +1268,7 @@ body.music-open #app{scrollbar-gutter:stable}
 #app #content .team-editor .form-section-heading{display:flex;align-items:center;justify-content:flex-start;margin:0;min-height:24px;gap:8px}
 #app #content .team-editor .form-section-heading h3>span{font:inherit}
 #app #content .team-editor .team-song-fields{padding:0;border:0}
-#app #content .team-editor .editor-song{display:grid;gap:12px;margin:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--quiet-surface);min-width:0}
+#app #content .team-editor .editor-song{display:grid;gap:12px;margin:0;;border:1px solid var(--line);;background:var(--quiet-surface);min-width:0}
 #app #content .team-editor .editor-song>.row{min-height:36px;margin:0;align-items:center}
 #app #content .team-editor .editor-song>.row>strong{font-size:13px;font-weight:700;line-height:1.4;letter-spacing:.025em}
 #app #content .team-editor .editor-song .fieldgrid{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1276,7 +1276,7 @@ body.music-open #app{scrollbar-gutter:stable}
 #app #content .team-editor .editor-song>.row>.action-icon{width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important}
 #app #content .team-editor .editor-slot>button{height:42px;min-height:42px}
 #app #content .team-editor .actions{gap:8px;padding-top:14px}
-@media(max-width:560px){#app #content .team-editor{padding:14px}#app #content .team-editor :is(.team-edit-block,.editor-song){padding:12px}#app #content .team-editor .editor-song .fieldgrid{grid-template-columns:minmax(0,1fr)}#app #content .project-wide-card .project-card-info>.team-name{font-size:21px}#app #content .project-detail-hero h1{font-size:24px}}
+@media(max-width:560px){#app #content .team-editor{padding:14px}#app #content .team-editor :is(.team-edit-block,.editor-song){padding:12px}#app #content .team-editor .editor-song .fieldgrid{grid-template-columns:minmax(0,1fr)}#app #content .project-wide-card .project-card-info>.team-name{}#app #content .project-detail-hero h1{font-size:24px}}
 
 
 /* Booking rules and contextual limit controls. */
@@ -1416,9 +1416,9 @@ html[data-theme=dark] #app #content :is(.tile-grid,.member-grid,.concert-grid,.s
 #app #content>.bk-rules{margin-top:var(--card-space)}
 
 /* Give project names stronger visual hierarchy without changing regular team titles. */
-#app #content .project-wide-card .project-card-info>.team-name{font-size:28px;font-weight:750;line-height:1.3;letter-spacing:-.035em;overflow-wrap:anywhere}
+#app #content .project-wide-card .project-card-info>.team-name{;font-weight:750;;letter-spacing:-.035em;overflow-wrap:anywhere}
 #app #content .project-detail-hero h1{font-size:32px;font-weight:750;line-height:1.3;letter-spacing:-.035em}
-@media(max-width:560px){#app #content .project-wide-card .project-card-info>.team-name{font-size:25px}#app #content .project-detail-hero h1{font-size:28px}}
+@media(max-width:560px){#app #content .project-wide-card .project-card-info>.team-name{}#app #content .project-detail-hero h1{font-size:28px}}
 
 /* Compact the vertical whitespace inside project cards; retain inter-card spacing and text sizes. */
 #app #content .project-wide-card{row-gap:8px;column-gap:14px;padding:12px 16px}
@@ -1437,7 +1437,7 @@ html[data-theme=dark] #app #content :is(.tile-grid,.member-grid,.concert-grid,.s
 #app #content :is(.project-wide-card,.team-track-panel) .team-track-index{font-size:13px;font-weight:700;line-height:1.35}
 
 /* Larger project and track headings; align the first session with the leader row on desktop. */
-#app #content .project-wide-card .project-card-info>.team-name{font-size:32px;line-height:1.3}
+#app #content .project-wide-card .project-card-info>.team-name{;}
 #app #content .project-detail-hero h1{font-size:36px}
 #app #content :is(.project-wide-card,.team-track-panel) .team-track-index{font-size:14px;line-height:1.35}
 #app #content .project-wide-card .team-track-title,#app #content .team-track-panel .team-track-title{font-size:16px;line-height:1.45}
@@ -1446,7 +1446,7 @@ html[data-theme=dark] #app #content :is(.tile-grid,.member-grid,.concert-grid,.s
  #app #content .project-wide-card .team-track-head{box-sizing:border-box;min-height:78px;align-content:center;gap:6px}
 }
 @media(max-width:560px){
- #app #content .project-wide-card .project-card-info>.team-name{font-size:28px}
+ #app #content .project-wide-card .project-card-info>.team-name{}
  #app #content .project-detail-hero h1{font-size:32px}
 }
 
@@ -1541,25 +1541,25 @@ body.music-side #musicDock .music-external{margin:0}
 
 /* Personal team slots: one regular team beside two project slots on wide screens. */
 #app #content .my-team-columns .my-team-section{min-width:0}
-#app #content .my-team-columns .tile-grid.my-project-grid{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:minmax(230px,auto);align-items:stretch}
+#app #content .my-team-columns .tile-grid.my-project-grid{grid-template-columns:minmax(0,1fr)!important;;align-items:stretch}
 #app #content .my-team-columns .my-project-grid>.project-wide-card{grid-column:auto;min-width:0;width:100%;box-sizing:border-box;align-content:start}
 #app #content .my-team-columns .my-project-grid .project-card-tracks{grid-template-columns:minmax(0,1fr)}
-#app #content .my-team-columns .my-empty-team-card{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:18px;text-align:center;box-sizing:border-box}
+#app #content .my-team-columns .my-empty-team-card{;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;;text-align:center;box-sizing:border-box}
 #app #content .my-empty-team-card>.project-empty-track{background:transparent;border:0;min-height:0;padding:0;width:100%;pointer-events:none}
 #app #content .my-empty-team-card>.project-empty-track svg{width:clamp(90px,12vw,145px);max-width:75%;opacity:.36}
 #app #content .my-empty-team-card>p{margin:0;font-size:13px;line-height:1.5}
-@container (min-width:1020px){#app #content .my-team-columns .tile-grid.my-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(320px,auto)}#app #content .my-team-columns .my-empty-team-card{min-height:320px}}
+@container (min-width:1020px){#app #content .my-team-columns .tile-grid.my-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}#app #content .my-team-columns .my-empty-team-card{}}
 @media(min-width:1051px){#app #content .my-team-columns{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
-@media(max-width:650px){#app #content .my-team-columns .tile-grid.my-project-grid{grid-auto-rows:minmax(180px,auto)}#app #content .my-team-columns .my-empty-team-card{min-height:180px}}
+@media(max-width:650px){#app #content .my-team-columns .tile-grid.my-project-grid{}#app #content .my-team-columns .my-empty-team-card{}}
 
 /* Shared member activity: regular team's natural height defines the two compact project slots. */
 #app #content .member-activity-season{display:flex;justify-content:flex-end;margin:0 0 12px}
 #app #content .my-team-columns{grid-template-columns:minmax(0,1fr);align-items:start;container-type:normal}
-#app #content .my-team-columns .tile-grid.my-project-grid{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto;gap:var(--card-space,18px);min-height:0}
-#app #content .my-team-columns .my-empty-team-card{min-height:160px}
-#app #content .my-team-columns .my-compact-project{display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:14px 16px;box-sizing:border-box;min-width:0;min-height:0;overflow:auto}
+#app #content .my-team-columns .tile-grid.my-project-grid{grid-template-columns:minmax(0,1fr)!important;;gap:var(--card-space,18px);min-height:0}
+#app #content .my-team-columns .my-empty-team-card{}
+#app #content .my-team-columns .my-compact-project{display:flex;flex-direction:column;justify-content:flex-start;;;box-sizing:border-box;min-width:0;min-height:0;overflow:auto}
 #app #content .my-compact-project-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px}
-#app #content .my-compact-project-head>.team-name{font-size:21px;font-weight:750;line-height:1.3;margin:0;overflow-wrap:anywhere;color:var(--ink)}
+#app #content .my-compact-project-head>.team-name{;font-weight:750;;margin:0;overflow-wrap:anywhere;color:var(--ink)}
 #app #content .my-compact-project-meta{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 #app #content .my-compact-project-songs{border:1px solid var(--line);border-radius:9px;background:var(--quiet-surface,var(--surface));padding:6px 12px;min-width:0}
 #app #content .my-compact-project-songs .regular-setlist-row{min-height:28px;display:flex;align-items:center;gap:10px;line-height:1.45;overflow-wrap:anywhere}
@@ -1573,9 +1573,9 @@ body.music-side #musicDock .music-external{margin:0}
  #app #content .my-team-columns>.my-team-section:first-child>.sectionTitle{grid-column:1}
  #app #content .my-team-columns>.my-team-section:last-child>.sectionTitle{grid-column:2}
  #app #content .my-team-columns .my-regular-grid{grid-column:1;grid-row:2;align-items:stretch}
- #app #content .my-team-columns .my-regular-grid>.my-empty-team-card{min-height:420px}
- #app #content .my-team-columns .tile-grid.my-project-grid{grid-column:2;grid-row:2;contain:size;align-self:stretch;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);overflow:auto}
- #app #content .my-team-columns .my-project-grid>.my-empty-team-card{min-height:0;padding:12px;overflow:hidden}
+ #app #content .my-team-columns .my-regular-grid>.my-empty-team-card{}
+ #app #content .my-team-columns .tile-grid.my-project-grid{grid-column:2;grid-row:2;;align-self:stretch;;;}
+ #app #content .my-team-columns .my-project-grid>.my-empty-team-card{;;}
  #app #content .my-team-columns .my-project-grid[data-project-count="3"],#app #content .my-team-columns .my-project-grid[data-project-count="4"]{contain:none;grid-template-rows:none;grid-auto-rows:auto}
 }
 
@@ -1590,13 +1590,13 @@ body.music-side #musicDock .music-external{margin:0}
 #app #content .my-compact-project-meta>span{color:var(--ink)}
 #app #content .my-compact-project-description{color:var(--muted);white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #app #content .my-compact-project-description .project-description-label{margin-right:4px;font-weight:400;color:var(--muted)}
-#app #content .my-team-columns .my-compact-project{gap:6px;padding:10px 12px}
+#app #content .my-team-columns .my-compact-project{;}
 #app #content .my-compact-project-songs{padding:3px 10px}
 #app #content .my-compact-project-songs .regular-setlist-row{min-height:24px;font-size:13px}
 
 /* Compact activity cards: consistent inset spacing and a setlist that occupies the remaining height. */
 #app #content .my-team-columns .my-project-grid{container-type:inline-size}
-#app #content .my-team-columns .my-compact-project{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(64px,1fr);gap:12px;padding:16px 18px;align-content:stretch;align-items:stretch}
+#app #content .my-team-columns .my-compact-project{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(64px,1fr);;;align-content:stretch;align-items:stretch}
 #app #content .my-compact-project-head{min-width:0;align-self:center;gap:8px}
 #app #content .my-compact-project-info{align-content:start;padding:8px 12px;min-width:0;min-height:0}
 #app #content .my-compact-project-info>*{padding:6px 0;font-size:13px;line-height:1.5}
@@ -1606,13 +1606,13 @@ body.music-side #musicDock .music-external{margin:0}
 #app #content .my-compact-project-songs .regular-setlist-row>a,#app #content .my-compact-project-songs .regular-setlist-row>span:not(.regular-setlist-number){white-space:normal;overflow-wrap:anywhere;font-weight:550;line-height:1.5}
 #app #content .my-compact-project-songs>p{align-self:center;text-align:center}
 @container (min-width:440px){
- #app #content .my-team-columns .my-compact-project{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
+ #app #content .my-team-columns .my-compact-project{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr);}
  #app #content .my-compact-project-head{grid-column:1/-1;grid-row:1}
  #app #content .my-compact-project-info{grid-column:1;grid-row:2;grid-template-rows:auto auto minmax(0,1fr);align-content:stretch;overflow:auto}
  #app #content .my-compact-project-songs{grid-column:2;grid-row:2;min-height:0}
 }
 @media(max-width:560px){
- #app #content .my-team-columns .my-compact-project{padding:12px;gap:10px}
+ #app #content .my-team-columns .my-compact-project{;}
  #app #content .my-compact-project-songs .regular-setlist-row{font-size:14px}
 }
 
