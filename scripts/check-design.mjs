@@ -35,4 +35,12 @@ assert(design.includes('#app>.workspace>#content[data-layout=overview]>*{margin-
 assert(design.includes('.setting-card>.setting-card-actions{display:flex;justify-content:flex-end'));
 assert(!read('styles/components.css').includes('border-left:3px solid var(--brand);margin-bottom:24px'));
 assert(!read('js/bootstrap.js').includes('M90 79 L85 84')&&!html.includes('M90 79 L85 84'));
+assert(design.includes('dialog.site-dialog>.site-dialog-form{display:grid;gap:var(--ds-dialog-gap);margin:0}'));
+assert(design.includes('dialog.site-dialog .site-dialog-form>h2,dialog.bk-dialog .bk-dialog-head>h2'));
+assert(design.includes('.my-team-columns .my-compact-project{padding:var(--ds-card-pad)'));
+assert(design.includes('.my-team-columns .tile-grid.my-project-grid{contain:none;grid-auto-rows:auto'));
+assert(app.includes("ws.insertAdjacentHTML('beforeend',tr(footerContactsHtml(content.dataset.layout==='home')))"));
+assert(!app.includes('${footerContactsHtml()}'),'Footer must be mounted by shared workspace, not home');
+assert(design.includes('#app>.workspace>.site-footer{'));
+assert(app.includes('ALGORHYTHM · KAIST CS Band')&&app.includes('Site by Geon Kang'));
 console.log('Design contract PASS: '+known.size+' tokens, '+managed.length+' aliases. Browser visual QA still required.');
