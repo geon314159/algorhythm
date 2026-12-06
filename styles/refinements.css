@@ -297,3 +297,12 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
  #app #content .guide-entry{grid-template-columns:minmax(0,1fr);gap:4px;padding:11px 0}
 }
 @media(max-width:380px){#app #content .guide-index{grid-template-columns:minmax(0,1fr)}}
+
+/* Regular-team values: readable in the overview and compact inside forms. */
+#app #content .regular-principles{box-sizing:border-box;min-width:0;margin:0 0 16px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-wrap:anywhere}
+#app #content .regular-principles h3{margin:0 0 7px;color:var(--ink);font-size:15px;font-weight:650;line-height:1.5}
+#app #content .regular-principles p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+#app #content .regular-principles p+p{margin-top:5px}
+#app #content .regular-principles-compact{margin:0 0 12px;padding:12px 14px}
+#app #content .regular-principles-compact h3{font-size:13px;margin-bottom:4px}
+@media(max-width:760px){#app #content .regular-principles{padding:12px 14px;margin-bottom:12px}}
