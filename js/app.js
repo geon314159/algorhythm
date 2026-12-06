@@ -68,8 +68,8 @@ function hideBoot(){window.algVinyl.hideBoot();}
 // Show the workspace as soon as authentication is complete.
 
 
-async function finishInitialBoot(){
- const boot=$('bootScreen');if(boot.hidden)return;const shownAt=Number(boot.dataset.shownAt)||Date.now(),minimum=data?.guest?1000:0;const remaining=Math.max(minimum-(Date.now()-shownAt),Math.min(120,Number(boot.dataset.spinReadyAt||0)-Date.now()));if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));if(boot.hidden)return;
+async function finishInitialBoot(minimumOverride){
+ const boot=$('bootScreen');if(boot.hidden)return;const shownAt=Number(boot.dataset.shownAt)||Date.now(),minimum=minimumOverride??(data?.guest?1000:0);const remaining=Math.max(minimum-(Date.now()-shownAt),Math.min(120,Number(boot.dataset.spinReadyAt||0)-Date.now()));if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));if(boot.hidden)return;
  // The album has its own loading state; never block the entire workspace on Drive.
  // Fade the same overlay away; never rebuild or change its record during this wait.
  if(!boot.hidden&&typeof boot.animate==='function'){
@@ -578,23 +578,35 @@ function render(){const existingAlbum=$('albumArchive');if(tab==='club'&&!clubIn
 function guestFallback(){return {guest:true,me:{admin:false,memberId:'',readOnly:true,name:''},config:{semester:''},members:[],projects:[],regularTeams:[],music:{title:'',playlistId:''},clubNotice:null,publicReady:false};}
 function enterGuest(){bkInvalidate();bookingSession='';bookingMonth='';const music=data?.music,previousSocial=data?.social,previousFooter=data?.footerContacts;token='';clearSession();tab='club';semester='';data=guestFallback();if(music)data.music={title:music.title||'',playlistId:music.playlistId||'',performancePlaylistId:music.performancePlaylistId||'',performanceTitle:music.performanceTitle||''};data.clubNotice=null;data.social=previousSocial||null;data.footerContacts=previousFooter||null;data.publicReady=false;return data;}
 async function loadGuest(){enterGuest();try{const r=await startupRPC('publicHome');if(data?.guest){data.music=r.music||data.music;data.clubNotice=r.clubNotice||null;data.social=r.social||data.social;data.footerContacts=r.footerContacts||null;data.publicReady=true;refreshPublicNotice();}}catch(e){err=lang==='en'?'Could not load public information. Reload to try again.':'공개 정보를 불러오지 못했습니다. 새로고침 후 다시 시도하세요.';}return data;}
-function openGuestLogin(){
- if(activeDialog||busy)return;
+function openGuestLogin(initialError=''){
+ if(activeDialog||busy||!$('bootScreen').hidden)return;
  const d=document.createElement('dialog');d.className='site-dialog guest-login-dialog';d.setAttribute('aria-labelledby','guest-login-title');
  const L=albumText;
  d.innerHTML=`<form id="loginForm" class="site-dialog-form"><h2 id="guest-login-title">${L('로그인','Log in')}</h2><label>${L('학번 또는 관리자 비밀번호','Student ID or administrator password')}<input id="password" type="password" required autocomplete="current-password" placeholder="${L('학번 또는 비밀번호','Student ID or password')}"></label><p id="guestLoginError" role="alert" class="muted" style="color:var(--red);margin:0" hidden></p><div class="site-dialog-actions"><button type="button" data-cancel>${L('취소','Cancel')}</button><button class="primary" type="submit">${L('로그인','Log in')}</button></div></form>`;
  activeDialog=d;document.body.append(d);d.querySelector('[data-cancel]').onclick=()=>d.close();d.addEventListener('close',()=>{if(activeDialog===d)activeDialog=null;d.remove();},{once:true});
  d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
  d.querySelector('form').onsubmit=async e=>{e.preventDefault();if(busy)return;
-  const form=d.querySelector('form'),input=d.querySelector('input'),submit=form.querySelector('button.primary'),cancel=form.querySelector('[data-cancel]'),error=$('guestLoginError'),password=input.value;
-  busy=true;error.hidden=true;form.setAttribute('aria-busy','true');submit.disabled=cancel.disabled=input.disabled=true;submit.textContent=L('로그인 중…','Signing in…');
+  const input=d.querySelector('input'),password=input.value;
+  busy=true;
+  // Close the modal before showing the full-screen loader: native dialogs
+  // occupy the top layer and would otherwise cover the vinyl overlay.
+  if(activeDialog===d)activeDialog=null;
+  input.value='';d.close();
+  let loginError='',authenticated=false;
   try{
+   showBoot();
+   await window.algVinyl.afterPaint();
    const r=await startupRPC('login',{password,...refreshSnapshotArgs(pendingLoginRoute)});if(!r?.token||!r?.data)throw new Error(L('로그인에 실패했습니다.','Login failed.'));
-   loginAlbumRoot=$('albumArchive');token=r.token;data=r.data;keepSession(token);semester=data.config.semester;tab='club';if(pendingLoginRoute){const route=pendingLoginRoute;pendingLoginRoute=null;siteRouteApply(route);}consumeBookingSnapshot();err='';notice='';
-   d.close();render();
-  }catch(e){if(d.open){error.textContent=String(e.message||e);error.hidden=false;}else{console.error(e);window.algStartupError(e.message||e);}}
-  finally{busy=false;if(d.open){form.removeAttribute('aria-busy');submit.disabled=cancel.disabled=input.disabled=false;submit.textContent=L('로그인','Log in');input.focus();}else if(data&&!data.guest&&token){bkWarm();maintenanceMaybeReminder();}}
+   loginAlbumRoot=$('albumArchive');token=r.token;data=r.data;keepSession(token);authenticated=true;semester=data.config.semester;tab='club';if(pendingLoginRoute){const route=pendingLoginRoute;pendingLoginRoute=null;siteRouteApply(route);}consumeBookingSnapshot();err='';notice='';
+   render();
+  }catch(e){if(!authenticated)loginError=String(e.message||e);else{console.error(e);window.algStartupError(e.message||e);}}
+  finally{
+   try{await finishInitialBoot(1000);}finally{busy=false;}
+   if(loginError)openGuestLogin(loginError);
+   else if(authenticated){bkWarm();maintenanceMaybeReminder();}
+  }
  };
+ if(typeof initialError==='string'&&initialError){const error=d.querySelector('#guestLoginError');error.textContent=initialError;error.hidden=false;}
  d.showModal();d.querySelector('input').focus();
 }
 let noticeVinylState=null;
