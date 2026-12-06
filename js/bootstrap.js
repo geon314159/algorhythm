@@ -1,11 +1,79 @@
 
 (function(){
-const palette=[{"id":"blue"},{"id":"green"},{"id":"purple"},{"id":"red"},{"id":"teal"}];
+// Steel Blue is the original ALGORHYTHM logo / brand color family.
+// Alternative LP colors are decorative loading themes, not site-wide brand colors.
+const DEFAULT_VINYL_THEME='blue';
+const palette=[
+ {
+  "id": "blue",
+  "name": "Steel Blue"
+ },
+ {
+  "id": "green",
+  "name": "Sage Green"
+ },
+ {
+  "id": "purple",
+  "name": "Dusty Purple"
+ },
+ {
+  "id": "red",
+  "name": "Muted Red"
+ },
+ {
+  "id": "teal",
+  "name": "Soft Teal"
+ },
+ {
+  "id": "olive",
+  "name": "Olive Green",
+  "label": "#858F60"
+ },
+ {
+  "id": "lavender",
+  "name": "Lavender",
+  "label": "#9488B4"
+ },
+ {
+  "id": "rose",
+  "name": "Dusty Rose",
+  "label": "#A67E94"
+ },
+ {
+  "id": "amber",
+  "name": "Amber",
+  "label": "#B08B53"
+ },
+ {
+  "id": "navy",
+  "name": "Midnight Navy",
+  "label": "#647DA6"
+ }
+];
+const activeVinylSvg="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 320\"><defs><radialGradient id=\"disc\"><stop offset=\"0\" stop-color=\"#28333d\" stop-opacity=\"1\"/><stop offset=\".75\" stop-color=\"#202a33\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#293741\" stop-opacity=\"1\"/></radialGradient><linearGradient id=\"shine\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#98b5c7\" stop-opacity=\".10\"/><stop offset=\".45\" stop-color=\"#98b5c7\" stop-opacity=\"0\"/><stop offset=\".65\" stop-color=\"#98b5c7\" stop-opacity=\".09\"/><stop offset=\"1\" stop-color=\"#98b5c7\" stop-opacity=\"0\"/></linearGradient></defs><circle cx=\"160\" cy=\"160\" r=\"156\" fill=\"url(#disc)\" stroke=\"#8297a8\" stroke-opacity=\".75\" stroke-width=\"1.4\"/><circle cx=\"160\" cy=\"160\" r=\"65\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".46\" stroke-width=\"1.1\"/><circle cx=\"160\" cy=\"160\" r=\"68.8\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"72.6\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"76.4\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"80.2\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"84\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".46\" stroke-width=\"1.1\"/><circle cx=\"160\" cy=\"160\" r=\"87.8\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"91.6\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"95.4\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"99.19999999999999\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"103\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".46\" stroke-width=\"1.1\"/><circle cx=\"160\" cy=\"160\" r=\"106.8\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"110.6\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"114.4\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"118.19999999999999\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"122\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".46\" stroke-width=\"1.1\"/><circle cx=\"160\" cy=\"160\" r=\"125.8\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"129.6\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"133.39999999999998\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"137.2\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"141\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".46\" stroke-width=\"1.1\"/><circle cx=\"160\" cy=\"160\" r=\"144.8\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"148.6\" fill=\"none\" stroke=\"#8ca2b3\" stroke-opacity=\".25\" stroke-width=\".65\"/><circle cx=\"160\" cy=\"160\" r=\"154\" fill=\"url(#shine)\"/><circle cx=\"160\" cy=\"160\" r=\"53\" fill=\"#41627a\" fill-opacity=\"1\" stroke=\"#90aaba\" stroke-opacity=\".55\" stroke-width=\"1\"/><circle cx=\"160\" cy=\"160\" r=\"47\" fill=\"none\" stroke=\"#92aabb\" stroke-opacity=\".35\" stroke-width=\".8\"/><path d=\"M128 147h64M137 175h46\" stroke=\"#8da6b8\" stroke-opacity=\".65\" stroke-width=\"1\"/><text x=\"160\" y=\"142\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" letter-spacing=\"1.2\" font-family=\"Arial,sans-serif\" fill=\"#d1e3ee\" fill-opacity=\"1\">ALGORHYTHM</text><text x=\"160\" y=\"186\" text-anchor=\"middle\" font-size=\"6.7\" letter-spacing=\"1\" font-family=\"Arial,sans-serif\" fill=\"#d1e3ee\" fill-opacity=\".9\">KAIST CS BAND</text><circle cx=\"160\" cy=\"160\" r=\"3.1\" fill=\"#b7cbd8\" fill-opacity=\"1\"/></svg>";
+function blendVinylColor(base,accent,weight){
+ return '#'+[1,3,5].map(i=>Math.round(parseInt(base.slice(i,i+2),16)*(1-weight)+parseInt(accent.slice(i,i+2),16)*weight).toString(16).padStart(2,'0')).join('');
+}
+function vinylArt(theme){
+ const label=theme.label;
+ let art=activeVinylSvg;
+ if(label){
+  art=art.replaceAll('#41627a',label)
+   .replaceAll('#28333d',blendVinylColor('#28333d',label,.16))
+   .replaceAll('#202a33',blendVinylColor('#202a33',label,.10))
+   .replaceAll('#293741',blendVinylColor('#293741',label,.18))
+   .replaceAll('#8ca2b3',blendVinylColor('#8ca2b3',label,.55))
+   .replaceAll('#90aaba',blendVinylColor('#90aaba',label,.35))
+   .replaceAll('#d1e3ee','#17212a')
+   .replaceAll('#b7cbd8','#17212a');
+ }
+ return 'data:image/svg+xml,'+encodeURIComponent(art).replace(/'/g,'%27');
+}
 let last='';try{last=sessionStorage.getItem('algLastVinylTheme')||'';}catch(_){}
 let pageTheme=null;
-function standardTheme(){return palette.find(t=>t.id==='blue');}
+function standardTheme(){return palette.find(t=>t.id===DEFAULT_VINYL_THEME);}
 function pick(){const options=palette.filter(t=>t.id!==last);const theme=options[Math.floor(Math.random()*options.length)];last=theme.id;try{sessionStorage.setItem('algLastVinylTheme',last);}catch(_){}return theme;}
-function markup(theme){return `<span class="turntable-loader" data-vinyl-color="${theme.id}" aria-hidden="true"><span class="boot-record"></span><svg class="record-arm" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="101" cy="15" r="8" fill="#4a4d52" stroke="#303338" stroke-width="1.2"/><circle cx="101" cy="15" r="4" fill="#64676c"/><path d="M101 15 L103 54 Q103 62 98 69 L87 81" stroke="#2d3034" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M101 15 L103 54 Q103 62 98 69 L87 81" stroke="#696c71" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 76 L81 85 L86 90 L95 82Z" fill="#292c30" stroke="#66696d" stroke-width=".8"/><path d="M84 89 L81 92" stroke="#55585d" stroke-width="1.3" stroke-linecap="round"/></svg></span>`;}
+function markup(theme){return `<span class="turntable-loader" data-vinyl-color="${theme.id}" aria-hidden="true"><span class="boot-record" style="--alg-active-vinyl:url('${vinylArt(theme)}')"></span><svg class="record-arm" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="101" cy="15" r="8" fill="#4a4d52" stroke="#303338" stroke-width="1.2"/><circle cx="101" cy="15" r="4" fill="#64676c"/><path d="M101 15 L103 54 Q103 62 98 69 L87 81" stroke="#2d3034" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M101 15 L103 54 Q103 62 98 69 L87 81" stroke="#696c71" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 76 L81 85 L86 90 L95 82Z" fill="#292c30" stroke="#66696d" stroke-width=".8"/><path d="M84 89 L81 92" stroke="#55585d" stroke-width="1.3" stroke-linecap="round"/></svg></span>`;}
 
 function spinRecord(record){
  if(!record||record._algCueStarted)return;

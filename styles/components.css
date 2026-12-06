@@ -33,7 +33,7 @@
 @media(max-width:430px){.club-social-links,.has-performance .club-social-links{grid-template-columns:1fr}.club-fee-details div{grid-template-columns:68px minmax(0,1fr)}}
 
 /* Booking v15 — unified interface and accessibility refinements */
-:root{--brand:var(--alg-fg-305f79,#305f79);--ui-gap:clamp(12px,1.15vw,18px);--ui-pad:clamp(15px,1.45vw,22px)}
+:root{--brand:var(--alg-fg-305f79,var(--alg-brand-steel-blue));--ui-gap:clamp(12px,1.15vw,18px);--ui-pad:clamp(15px,1.45vw,22px)}
 #app .pagehead{margin-bottom:var(--ui-gap);gap:12px;align-items:flex-end}
 #app .pagehead h1{line-height:1.14;letter-spacing:-.035em}
 #app .pagehead p{max-width:70ch;line-height:1.55}
