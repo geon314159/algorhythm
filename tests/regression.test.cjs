@@ -141,3 +141,19 @@ test('vinyl parts share a half-unit outline and disc has one outer circle withou
  assert.ok(!fs.readFileSync(path.join(root,'styles/base.css'),'utf8').includes('box-shadow:0 12px 34px #1d1d1f23'));
  assert.ok(html.includes(svg));
 });
+
+test('login dialog has branded header, opt-in device guidance and preserves remember choice on retry',()=>{
+ const login=extract('openGuestLogin');
+ assert.ok(login.includes('guest-login-header')&&login.includes('guest-login-logo')&&login.includes('guest-login-brand'));
+ assert.ok(login.includes('rememberChecked=false')&&login.includes('aria-describedby="rememberLoginHint"'));
+ assert.ok(login.includes('openGuestLogin(loginError,remember)'));
+ assert.ok(login.includes("d.querySelector('#password').focus()"));
+ const css=fs.readFileSync(path.join(root,'styles/design-system.css'),'utf8');
+ assert.ok(css.includes('.guest-login-dialog .site-dialog-actions{display:grid;grid-template-columns:1fr 1fr'));
+});
+test('initial HTML has no visible redundant startup title',()=>{
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ assert.ok(!html.includes('startupFallback'));
+ assert.ok(html.includes('<main id="app"><noscript>'));
+ assert.ok(html.includes('id="bootScreen"'));
+});

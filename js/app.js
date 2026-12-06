@@ -588,15 +588,15 @@ function render(){const existingAlbum=$('albumArchive');if(tab==='club'&&!clubIn
 function guestFallback(){return {guest:true,me:{admin:false,memberId:'',readOnly:true,name:''},config:{semester:''},members:[],projects:[],regularTeams:[],music:{title:'',playlistId:''},clubNotice:null,publicReady:false};}
 function enterGuest(){bkInvalidate();bookingSession='';bookingMonth='';const music=data?.music,previousSocial=data?.social,previousFooter=data?.footerContacts;token='';clearSession();tab='club';semester='';data=guestFallback();if(music)data.music={title:music.title||'',playlistId:music.playlistId||'',performancePlaylistId:music.performancePlaylistId||'',performanceTitle:music.performanceTitle||''};data.clubNotice=null;data.social=previousSocial||null;data.footerContacts=previousFooter||null;data.publicReady=false;return data;}
 async function loadGuest(){enterGuest();try{const r=await startupRPC('publicHome');if(data?.guest){data.music=r.music||data.music;data.clubNotice=r.clubNotice||null;data.social=r.social||data.social;data.footerContacts=r.footerContacts||null;data.publicReady=true;refreshPublicNotice();}}catch(e){err=lang==='en'?'Could not load public information. Reload to try again.':'공개 정보를 불러오지 못했습니다. 새로고침 후 다시 시도하세요.';}return data;}
-function openGuestLogin(initialError=''){
+function openGuestLogin(initialError='',rememberChecked=false){
  if(activeDialog||busy||!$('bootScreen').hidden)return;
  const d=document.createElement('dialog');d.className='site-dialog guest-login-dialog';d.setAttribute('aria-labelledby','guest-login-title');
  const L=albumText;
- d.innerHTML=`<form id="loginForm" class="site-dialog-form"><h2 id="guest-login-title">${L('로그인','Log in')}</h2><label>${L('학번 또는 관리자 비밀번호','Student ID or administrator password')}<input id="password" type="password" required autocomplete="current-password" placeholder="${L('학번 또는 비밀번호','Student ID or password')}"></label><label class="remember-login"><input id="rememberLogin" type="checkbox">${L('로그인 유지','Keep me signed in')}</label><p id="guestLoginError" role="alert" class="form-error" hidden></p><div class="site-dialog-actions"><button type="button" data-cancel>${L('취소','Cancel')}</button><button class="primary" type="submit">${L('로그인','Log in')}</button></div></form>`;
+ d.innerHTML=`<form id="loginForm" class="site-dialog-form"><header class="guest-login-header"><img class="guest-login-logo" src="${LOGO}" alt=""><div class="guest-login-heading"><p class="guest-login-brand">ALGORHYTHM · KAIST CS Band</p><h2 id="guest-login-title">${L('로그인','Log in')}</h2></div></header><label class="guest-login-field" for="password">${L('학번 또는 관리자 비밀번호','Student ID or administrator password')}<input id="password" type="password" required autocomplete="current-password" placeholder="${L('학번 또는 비밀번호','Student ID or password')}"></label><label class="remember-login" for="rememberLogin"><input id="rememberLogin" type="checkbox" aria-describedby="rememberLoginHint" ${rememberChecked?'checked':''}><span class="remember-login-copy"><span class="remember-login-title">${L('로그인 유지','Keep me signed in')}</span><span id="rememberLoginHint" class="remember-login-hint">${L('개인 기기에서만 사용하세요.','Use only on your personal device.')}</span></span></label><p id="guestLoginError" role="alert" class="form-error" hidden></p><div class="site-dialog-actions"><button type="button" data-cancel>${L('취소','Cancel')}</button><button class="primary" type="submit">${L('로그인','Log in')}</button></div></form>`;
  activeDialog=d;document.body.append(d);d.querySelector('[data-cancel]').onclick=()=>d.close();d.addEventListener('close',()=>{if(activeDialog===d)activeDialog=null;d.remove();},{once:true});
  d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
  d.querySelector('form').onsubmit=async e=>{e.preventDefault();if(busy)return;
-  const input=d.querySelector('input'),password=input.value,remember=d.querySelector('#rememberLogin').checked,loginRoute=pendingLoginRoute||siteRouteCurrent();
+  const input=d.querySelector('#password'),password=input.value,remember=d.querySelector('#rememberLogin').checked,loginRoute=pendingLoginRoute||siteRouteCurrent();
   busy=true;
   // Close the modal before showing the full-screen loader: native dialogs
   // occupy the top layer and would otherwise cover the vinyl overlay.
@@ -612,12 +612,12 @@ function openGuestLogin(initialError=''){
   }catch(e){if(!authenticated)loginError=String(e.message||e);else{console.error(e);window.algStartupError(e.message||e);}}
   finally{
    try{await finishInitialBoot(1000);}finally{busy=false;}
-   if(loginError)openGuestLogin(loginError);
+   if(loginError)openGuestLogin(loginError,remember);
    else if(authenticated){bkWarm();maintenanceMaybeReminder();}
   }
  };
  if(typeof initialError==='string'&&initialError){const error=d.querySelector('#guestLoginError');error.textContent=initialError;error.hidden=false;}
- d.showModal();d.querySelector('input').focus();
+ d.showModal();d.querySelector('#password').focus();
 }
 let noticeVinylState=null;
 function noticeVinylPlacement(top,bottom,occupiedBottom,diameter,gap=16){
