@@ -491,3 +491,27 @@ html[data-theme=dark] [data-vinyl-theme="navy"]{--vinyl-bg:#252D40}
  #app .bk-month-day .bk-event-booker{white-space:normal;overflow-wrap:anywhere}
  #app .bk-month-day .bk-event-people{white-space:normal}
 }
+
+/* Reservation type colors and matching calendar/legend typography.
+   Steel Blue = regular, sage green = project, purple = administrator, amber = duty. */
+:root{--bk-regular-dot:#305f79;--bk-project-dot:#438568;--bk-admin-dot:#9575cd;--bk-duty-dot:#b66a20}
+html[data-theme=dark]{--bk-regular-dot:#83bddb;--bk-project-dot:#83c2a1;--bk-admin-dot:#b9a0ed;--bk-duty-dot:#e0a45f}
+#app #content .bk-month-event.bk-regular>i,#app #content .bk-legend .bk-regular-legend>i,.bk-day-detail .bk-month-event.bk-regular>i{background:var(--bk-regular-dot)}
+#app #content .bk-month-event.bk-other>i,#app #content .bk-legend .bk-project-legend>i,.bk-day-detail .bk-month-event.bk-other>i{background:var(--bk-project-dot)}
+#app #content .bk-month-event.bk-admin-free>i,#app #content .bk-legend .bk-admin-legend>i,.bk-day-detail .bk-month-event.bk-admin-free>i{background:var(--bk-admin-dot)}
+#app #content .bk-legend .bk-maintenance-legend>i{background:var(--bk-duty-dot)}
+#app #content .bk-maintenance-day{box-shadow:inset 0 2px 0 var(--bk-duty-dot)}
+#app #bkCalendar{container-name:booking-calendar;container-type:inline-size}
+#app #content #bkCalendar .bk-legend{font-family:inherit;font-size:12px;font-weight:500;line-height:1.35;gap:8px 16px}
+#app #content #bkCalendar .bk-legend>span{gap:4px}
+#app #content #bkCalendar .bk-legend i{width:7px;height:7px;min-width:7px;min-height:7px;max-width:7px;max-height:7px;flex:0 0 7px}
+@container booking-calendar (max-width:1100px){
+ #app #content #bkCalendar .bk-legend{font-size:11px}
+ #app #content #bkCalendar .bk-legend i{width:5px;height:5px;min-width:5px;min-height:5px;max-width:5px;max-height:5px;flex-basis:5px}
+}
+@container booking-calendar (max-width:440px){
+ #app #content #bkCalendar .bk-legend{font-size:9px;gap:6px 12px}
+ #app #content #bkCalendar .bk-legend>span{gap:2px}
+ #app #content #bkCalendar .bk-legend i{width:3px;height:3px;min-width:3px;min-height:3px;max-width:3px;max-height:3px;flex-basis:3px}
+}
+@container booking-calendar (min-width:1100.01px){#app #content #bkCalendar .bk-month-day .bk-month-event{font-size:12px!important}}
