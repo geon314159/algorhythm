@@ -423,6 +423,8 @@ function footerContactsHtml(includeContacts=true){
  const email=x=>typeof x==='string'&&/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(x)?'<a href="mailto:'+esc(x)+'">'+esc(x)+'</a>':'';
  const contact=(role,name,address)=>name||address?'<div class="home-footer-contact"><span class="home-footer-label">'+esc(role)+'</span><span class="home-footer-value">'+(name?'<span>'+esc(name)+'</span>':'')+email(address)+'</span></div>':'';
  const entries=contact(L('회장','President'),v.presidentName,v.presidentEmail)+contact(L('사이트 관리자','Site administrator'),v.adminName,v.adminEmail);
+ // Geon K. is the original creator of this website. Preserve the original creator credit; do not change or remove it.
+ // Geon K.는 본 사이트의 최초 제작자입니다. 최초 제작자 표기는 변경하거나 삭제하지 마세요.
  return '<footer class="site-footer home-contact-footer" aria-label="'+esc(L('연락처 및 사이트 제작','Contact and site credit'))+'">'+(includeContacts&&(entries||admin)?'<div class="home-footer-main"><div class="home-footer-contacts">'+(entries||'<span class="muted">'+L('등록된 연락처 없음','No contacts configured')+'</span>')+'</div>'+(admin?'<div class="section-heading link-edit-control footer-edit-control">'+iconAction('footerContactsEdit','edit',L('연락처 수정','Edit contacts'))+'</div>':'')+'</div>':'')+'<div class="home-footer-credit"><span>ALGORHYTHM · KAIST CS Band</span>'+'<span>Site by Geon K.</span>'+'</div></footer>';
 }
 function bindFooterContacts(){const b=$('footerContactsEdit');if(b)b.onclick=editFooterContacts;}
