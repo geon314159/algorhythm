@@ -350,7 +350,7 @@ html[data-theme=dark] #app #content .maintenance-review-button>.item-task-dot,ht
 
 #app .site-footer .home-footer-main{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--ds-space-2);margin:0;min-width:0;width:max-content;max-width:100%}
 #app .site-footer .home-footer-main:has(.footer-edit-control){grid-template-columns:minmax(0,1fr) auto}
-#app .site-footer .home-footer-contacts{display:grid;grid-template-columns:max-content minmax(0,max-content) minmax(0,1fr);align-items:baseline;column-gap:var(--ds-space-2);row-gap:var(--ds-space-1);min-width:0;max-width:100%}
+#app .site-footer .home-footer-contacts{display:grid;grid-template-columns:max-content minmax(0,max-content) minmax(0,max-content);justify-content:end;justify-self:end;width:fit-content;align-items:baseline;column-gap:var(--ds-space-2);row-gap:var(--ds-space-1);min-width:0;max-width:100%}
 #app .site-footer .home-footer-contact{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline;min-width:0;max-width:100%;text-align:left}
 #app .site-footer .home-footer-label{grid-column:1;font-size:var(--ds-text-caption);font-weight:600;color:var(--muted);white-space:nowrap;text-align:right}
 #app .site-footer .home-footer-value{display:grid;grid-column:2/-1;grid-template-columns:subgrid;align-items:baseline;min-width:0;max-width:100%}

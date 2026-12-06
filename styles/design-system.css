@@ -264,7 +264,7 @@ dialog.site-dialog .form-error{color:var(--red);font-size:var(--ds-text-small)}
 #app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer .home-footer-contacts{row-gap:var(--ds-space-1);column-gap:var(--ds-space-2)}
 @media(max-width:760px){
  #app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer{grid-template-columns:minmax(0,1fr)}
- #app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer>.home-footer-main{grid-column:1;grid-row:2;justify-self:end;text-align:right}
+ #app>.workspace[data-view=club]:has(>#content[data-layout=home])>.site-footer>.home-footer-main{grid-column:1;grid-row:2;justify-self:stretch;width:100%;text-align:right}
 }
 
 /* Branded sign-in: shared shell, typography and controls; no decorative glow. */

@@ -103,7 +103,7 @@ test('home footer pairs credit and contacts without extra scroll clearance',()=>
  assert.ok(css.includes('>#content[data-layout=home]{flex:0 0 auto;margin-block-end:var(--card-space)}'));
  assert.ok(css.includes('>.site-footer>.home-footer-credit{grid-column:1;grid-row:1'));
  assert.ok(css.includes('>.site-footer>.home-footer-main{grid-column:2;grid-row:1;justify-self:end'));
- assert.ok(css.includes('>.site-footer>.home-footer-main{grid-column:1;grid-row:2;justify-self:end;text-align:right}'));
+ assert.ok(css.includes('>.site-footer>.home-footer-main{grid-column:1;grid-row:2;justify-self:stretch;width:100%;text-align:right}'));
 });
 
 test('temporary startup failures retain credentials and only actual auth failures clear them',()=>{
@@ -183,9 +183,14 @@ test('login backdrop dismisses only clicks starting and ending outside the dialo
 
 test('footer contacts use shared role name email columns without double width deduction',()=>{
  const css=fs.readFileSync(path.join(root,'styles/refinements.css'),'utf8');
- assert.ok(css.includes('grid-template-columns:max-content minmax(0,max-content) minmax(0,1fr)'));
+ assert.ok(css.includes('grid-template-columns:max-content minmax(0,max-content) minmax(0,max-content)'));
  assert.ok(css.includes('grid-template-columns:subgrid'));
  assert.ok(!css.includes('max-width:calc(100% - 40px)')||!css.includes('.home-footer-contacts{max-width:calc(100% - 40px)}'));
  assert.ok(css.includes('.home-footer-email{grid-column:1;grid-row:2}'));
  assert.ok(src.includes('class="home-footer-name"')&&src.includes('class="home-footer-email"'));
+});
+
+test('mobile footer aligns the actual contact tracks to the right even when the wrapper fills its row',()=>{
+ const css=fs.readFileSync(path.join(root,'styles/refinements.css'),'utf8');
+ assert.ok(css.includes('grid-template-columns:max-content minmax(0,max-content) minmax(0,max-content);justify-content:end;justify-self:end;width:fit-content'));
 });
