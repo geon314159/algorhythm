@@ -21,4 +21,5 @@ for(const f of ['js/app.js','js/bootstrap.js'])execFileSync(process.execPath,['-
 assert(!app.split('\n').filter(l=>!l.trimStart().startsWith('//')).join('\n').includes('(KST)'),'Visible KST suffix');
 assert(app.includes('class="concert-application-deadline"'));
 assert(design.includes('.concert-application-deadline>strong{color:var(--red)'));
+assert(app.includes('<div id="bkCalendar"></div>${bkRules()}'),'Booking guidelines must follow the calendar');
 console.log('Design contract PASS: '+known.size+' tokens, '+managed.length+' aliases. Browser visual QA still required.');

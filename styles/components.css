@@ -1531,7 +1531,7 @@ body.music-side #musicDock .music-external{margin:0}
 #app #content .bk-rules-chevron{width:20px;height:20px;flex:none;color:var(--brand);transition:transform .18s ease}
 #app #content details.bk-rules-unified[open] .bk-rules-chevron{transform:rotate(180deg)}
 #app #content>details.bk-rules-unified[open]>.bk-rules-heading{margin-bottom:8px;border-bottom:1px solid var(--line)}
-#app>.workspace #content>.bk-month-toolbar:has(+details.bk-rules-unified){margin-bottom:var(--nested-card-space)}
+
 @media(max-width:560px){#app #content>details.bk-rules-unified{padding-inline:14px}#app #content>details.bk-rules-unified>.bk-rules-heading{font-size:15px;padding-block:13px}}
 @media(prefers-reduced-motion:reduce){#app #content .bk-rules-chevron{transition:none}}
 

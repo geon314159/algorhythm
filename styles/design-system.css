@@ -99,3 +99,6 @@ html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){-
 
 /* Deadline emphasis uses the existing light/dark semantic danger color. */
 #app #content .concert-meta>.concert-application-deadline>strong{color:var(--red);font-weight:700}
+
+/* Booking guidelines follow the calendar and legend. */
+#app #content>details.bk-rules-unified{margin:var(--card-space) 0 0}
