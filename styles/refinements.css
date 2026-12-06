@@ -515,3 +515,50 @@ html[data-theme=dark]{--bk-regular-dot:#83bddb;--bk-project-dot:#83c2a1;--bk-adm
  #app #content #bkCalendar .bk-legend i{width:3px;height:3px;min-width:3px;min-height:3px;max-width:3px;max-height:3px;flex-basis:3px}
 }
 @container booking-calendar (min-width:1100.01px){#app #content #bkCalendar .bk-month-day .bk-month-event{font-size:12px!important}}
+
+/* Card rhythm: use explicit row padding, not a fixed-height metadata box
+   or accumulated legacy margins. Preserve established card/section hierarchy. */
+#app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-info-section,
+#app #content .my-compact-project-info{
+ --team-meta-label-width:2.7em;
+ --team-meta-row-padding:8px;
+ padding:0 12px;gap:0;align-content:start;
+}
+html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){--team-meta-label-width:3.7em}
+#app #content .regular-tile>.team-info-section{height:auto;min-height:0;grid-template-rows:auto auto;margin:12px 0 10px;align-items:start;flex:none}
+#app #content .project-wide-card .project-card-info>.team-info-section,
+#app #content .project-detail-hero .team-info-section{padding:0 12px}
+#app #content .my-compact-project-info{grid-template-rows:auto auto minmax(0,1fr);align-content:start}
+#app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-info-section>:is(.team-leader-line,.team-summary-line),
+#app #content .my-compact-project-info>.my-compact-project-meta{
+ display:grid;grid-template-columns:var(--team-meta-label-width) minmax(0,1fr);
+ column-gap:8px;row-gap:2px;align-items:baseline;align-content:center;
+ margin:0;padding:var(--team-meta-row-padding) 0;min-height:0;
+ font-size:13px;line-height:1.5;font-weight:400;overflow:visible;
+}
+#app #content :is(.team-info-section,.my-compact-project-info) .team-meta-label{color:var(--muted);font-weight:400;white-space:nowrap}
+#app #content :is(.team-info-section,.my-compact-project-info) .team-meta-value{color:var(--ink);min-width:0;line-height:inherit;overflow-wrap:anywhere}
+#app #content :is(.team-info-section,.my-compact-project-info) .team-meta-value>.profile-link{display:inline;padding:0;margin:0;min-height:0;height:auto;line-height:inherit;font-size:inherit;vertical-align:baseline;white-space:normal}
+#app #content :is(.team-info-section,.my-compact-project-info) .team-meta-value:is(b){font-weight:600}
+#app #content :is(.team-info-section,.my-compact-project-info) :is(.project-list-description,.full-description,.my-compact-project-description,.blurb){margin:0;padding:8px 0;line-height:1.6}
+#app #content .regular-tile>.sectionLabel{margin:12px 0 8px;line-height:1.5}
+#app #content .regular-tile>.people{margin-bottom:4px}
+#app #content .regular-tile>.setlist .regular-setlist-empty{margin:0;line-height:1.5}
+#app #content .member-tile .member-meta{row-gap:6px;line-height:1.5}
+#app #content .profile-card .profile-field>strong{display:block;margin:0 0 6px;line-height:1.45}
+#app #content .profile-card .profile-field>.profile-value{margin-top:0}
+#app #content .profile-card .profile-field>.profile-chips{margin-top:0}
+#app #content .concert-meta>div{gap:6px}
+#app #content .concert-hero>h2{line-height:1.35;margin:12px 0 16px}
+#app #content .admin-settings-grid>.panel:not(.assignment-admin-panel)>h2{margin-bottom:10px;line-height:1.45}
+#app #content .admin-settings-grid>.panel:not(.assignment-admin-panel)>.description{margin-top:10px}
+#app #content .club-page .club-notice .notice-body-section{padding-block:14px}
+#app #content .club-page .club-notice .notice-summary-card+.notice-body-section{padding-top:14px}
+#app #content .club-page .notice-body-section>:first-child{margin-top:0}
+#app #content .club-page .notice-body-section>:last-child{margin-bottom:0}
+#app #content .guide-section-head{margin-bottom:10px}
+#app #content .guide-entry{line-height:1.65}
+@media(max-width:760px){
+ #app #content :is(.regular-tile,.project-wide-card,.project-detail-hero) .team-info-section,
+ #app #content .my-compact-project-info{--team-meta-row-padding:7px;padding-inline:10px}
+}
