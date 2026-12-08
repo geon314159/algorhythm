@@ -274,3 +274,19 @@ test('authorized reservation viewers see details for other bookings without edit
  const detail=new Function('data','bookingL','bkCanChangeEvent','bkLastDate','bkIsAdminFree','bkDialog','esc','bkTime','bkBooker','bkCount',extract('bkDetail')+';return bkDetail;')(role,L,change,()=> '2099-02-01',admin,(title,body)=>{dialog={title,body}},esc,time,e=>e.booker,n=>n+'명');
  detail(e);assert.equal(dialog.title,'Regular team');assert.ok(dialog.body.includes('Booker')&&dialog.body.includes('3명'));assert.ok(!dialog.body.includes('data-bk-edit')&&!dialog.body.includes('예약 취소'));
 });
+
+test('authorized booking policy omits the unreserved-time row and retains quota',()=>{
+ const policy=new Function('data','bookingL','esc','bkLimitText',extract('bkPolicyContent')+';return bkPolicyContent;');
+ const L=(ko,en)=>ko;
+ const permitted=policy({me:{permitted:true}},L,String,k=>'limit:'+k)();
+ assert.ok(permitted.includes('별도 허가 인원 예약')&&permitted.includes('limit:permitted'));
+ assert.ok(!permitted.includes('미예약 시간')&&!permitted.includes('예약을 확정한 시간에만 이용 가능'));
+ const member=policy({me:{permitted:false}},L,String,k=>'limit:'+k)();
+ assert.ok(member.includes('자유 연습 (미예약 시간)'));
+});
+test('administrator previous-season correction retains confirmation and explicit direction',()=>{
+ const handler=src.slice(src.indexOf("if($('previousSemester'))$('previousSemester').onclick="),src.indexOf("$('advance').onclick=async()=>"));
+ assert.ok(handler.includes('await ask(')&&handler.includes('await askInput('));
+ assert.ok(handler.includes('if(confirmation!==target)'));
+ assert.ok(handler.includes("direction:'previous'")&&handler.includes('data.config.previousSemester!==target'));
+});
