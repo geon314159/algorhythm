@@ -210,7 +210,7 @@ test('compact mobile header keeps auth on the brand row and hides season without
  assert.ok(css.includes('#app>.sidebar>.side-bottom{display:contents}'));
  assert.ok(css.includes('#app>.sidebar>.side-bottom>:is(#guestLogin,#logout){position:static;grid-column:2;grid-row:1;justify-self:end'));
  assert.ok(css.includes('#app>.sidebar>nav{grid-column:1/-1;grid-row:2'));
- assert.ok(css.includes('#app>.sidebar>.side-bottom>.userbox{grid-column:2;grid-row:1'));assert.ok(css.includes('#app>.sidebar>.side-bottom>#logout{grid-column:3}'));
+ assert.ok(css.includes('#app>.sidebar>.side-bottom>.userbox{grid-column:2;grid-row:1'));assert.ok(css.includes('#app>.sidebar>.side-bottom>#logout{grid-column:3;height:var(--ds-small-control-height)'));assert.ok(css.includes('#adminNav{margin-inline-start:0;width:var(--ds-small-control-height);height:var(--ds-small-control-height)'));
 });
 
 test('reference-informed layout keeps desktop sizing but removes fixed list height on mobile',()=>{
