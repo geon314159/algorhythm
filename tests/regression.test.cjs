@@ -310,3 +310,5 @@ test('season transfer labels specify source and destination semester explicitly'
  assert.ok(dialog.includes("esc(source)+' 팀 처리'"));
  assert.ok(dialog.includes("esc(target)+' 기존 팀 삭제'"));
 });
+
+test('season transition describes shared profiles and bookings',()=>{assert.ok(extract('seasonTransferDialog').includes('회원 프로필과 예약은 학기와 관계없이 유지됩니다.'));assert.ok(!extract('renderAdmin').includes('선택한 학기의 팀과 예약이 표시됩니다.'));});
