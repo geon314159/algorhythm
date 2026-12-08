@@ -63,7 +63,7 @@ function readSession(){let current='';try{current=sessionStorage.getItem('algTok
 function keepSession(t,remember=false,expiresAt=0){try{sessionStorage.setItem('algToken',t);}catch(_){}try{if(remember&&Number.isFinite(expiresAt)&&expiresAt>Date.now())localStorage.setItem('algRememberSession',JSON.stringify({token:t,expiresAt}));else localStorage.removeItem('algRememberSession');}catch(_){}}
 function clearSession(){try{sessionStorage.removeItem('algToken');}catch(_){}try{localStorage.removeItem('algRememberSession');}catch(_){}}
 function isAuthFailure(e){const message=String(e?.message||e||'').replace(/^Error:\s*/,'');return e?.code==='SESSION_EXPIRED'||e?.code==='MEMBER_ACCESS_CHANGED'||message==='로그인 세션이 만료되었습니다. 다시 로그인하세요.'||message==='활동 회원 자격이 변경되었습니다. 다시 로그인하세요.'||message==='다시 로그인하세요.';}
-async function restoreSessionSnapshot(route){let error;for(let i=0;i<2;i++){try{const v=await rpc('snapshot',refreshSnapshotArgs(route),{timeout:25000});if(!v?.config?.semester||!v?.me||v.guest)throw Error(albumText('회원 정보를 확인할 수 없습니다.','Invalid member snapshot.'));return v;}catch(e){if(isAuthFailure(e))throw e;error=e;if(i===0)await new Promise(resolve=>setTimeout(resolve,350));}}throw error;}
+async function restoreSessionSnapshot(route){let error;for(let i=0;i<2;i++){try{const args=refreshSnapshotArgs(route),early=i===0?window.algTakeSnapshotPrefetch?.(token,args):null;let v;if(early){const result=await early;if(result.error)throw result.error;v=result.value;}else v=await rpc('snapshot',args,{timeout:25000});if(!v?.config?.semester||!v?.me||v.guest)throw Error(albumText('회원 정보를 확인할 수 없습니다.','Invalid member snapshot.'));return v;}catch(e){if(isAuthFailure(e))throw e;error=e;if(i===0)await new Promise(resolve=>setTimeout(resolve,350));}}throw error;}
 const canWrite=()=>!!data&&!data.guest&&(data.me.admin||data.me.readOnly!==true);
 const selfName=()=>data?.me.name||memberName(data?.me.memberId);
 function vinylLoader(theme){return window.algVinyl.markup(theme||window.algVinyl.pick());}
@@ -73,7 +73,7 @@ function hideBoot(){window.algVinyl.hideBoot();}
 
 
 async function finishInitialBoot(minimumOverride){
- const boot=$('bootScreen');if(boot.hidden)return;const shownAt=Number(boot.dataset.shownAt)||Date.now(),minimum=minimumOverride??(data?.guest?1000:0);const remaining=Math.max(minimum-(Date.now()-shownAt),Math.min(120,Number(boot.dataset.spinReadyAt||0)-Date.now()));if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));if(boot.hidden)return;
+ const boot=$('bootScreen');if(boot.hidden)return;const shownAt=Number(boot.dataset.shownAt)||Date.now(),minimum=minimumOverride??0;const remaining=Math.max(minimum-(Date.now()-shownAt),Math.min(120,Number(boot.dataset.spinReadyAt||0)-Date.now()));if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));if(boot.hidden)return;
  // The album has its own loading state; never block the entire workspace on Drive.
  // Fade the same overlay away; never rebuild or change its record during this wait.
  if(!boot.hidden&&typeof boot.animate==='function'){
@@ -1431,11 +1431,11 @@ const bkOriginalAdmin=renderAdmin;renderAdmin=function(){
  // Both requests are dispatched before either is awaited. Public response never contains member data.
  const homeRequest=saved?null:(window.algTakePublicPrefetch?.('publicHome')||startupRPC('publicHome')).catch(()=>null);
  if(!saved||initialRoute.tab==='club')ensureAlbumBootstrap();
- if(saved){showBoot();try{data=await restoreSessionSnapshot(initialRoute);semester=data.config.semester;siteRouteApply(initialRoute);consumeBookingSnapshot();pendingLoginRoute=null;}catch(e){if(isAuthFailure(e)){enterGuest();err=lang==='en'?'Please log in again.':'다시 로그인해 주세요.';}else{window.algStartupError(albumText('로그인 정보를 확인하지 못했습니다. 로그인 정보는 유지됩니다. 다시 시도해 주세요.','Could not verify your session. Your sign-in is preserved. Please retry.'));return;}}}
+ if(saved){showBoot();try{data=await restoreSessionSnapshot(initialRoute);semester=data.config.semester;siteRouteApply(initialRoute);consumeBookingSnapshot();if(data.actionTasks!==undefined){actionTaskSession=token+'|'+data.config.semester;actionTaskAt=Date.now();}pendingLoginRoute=null;}catch(e){if(isAuthFailure(e)){enterGuest();err=lang==='en'?'Please log in again.':'다시 로그인해 주세요.';}else{window.algStartupError(albumText('로그인 정보를 확인하지 못했습니다. 로그인 정보는 유지됩니다. 다시 시도해 주세요.','Could not verify your session. Your sign-in is preserved. Please retry.'));return;}}}
  else enterGuest();
  if(data?.guest&&initialRoute.tab==='booking')siteRouteApply(initialRoute);
  (homeRequest||Promise.resolve(null)).then(async r=>{
-  if(!data?.guest)return;
+  if(!data?.guest||data.publicReady)return;
   let publicData=r;if(!publicData?.music){try{publicData=await startupRPC('publicHome');}catch(_){} }
   if(data?.guest&&publicData){data.music=publicData.music||data.music;data.clubNotice=publicData.clubNotice||null;data.social=publicData.social||data.social;data.footerContacts=publicData.footerContacts||null;data.publicReady=true;refreshPublicNotice();syncMusicDock();bindMusic();}
  });

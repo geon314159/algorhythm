@@ -325,3 +325,18 @@ test('administrator can manage any concert application even after applications c
  assert.ok(extract('renderConcertSubmit').includes('!canManageConcertApplication('));
  assert.ok(extract('seasonTransferDialog').includes('팀 삭제·이동 시 해당 팀의 예약, 고정 시간 및 공연 신청서도 삭제됩니다.'));
 });
+
+test('refresh starts authenticated request early and keeps existing cross-tab warmups',()=>{
+ const boot=fs.readFileSync(path.join(root,'js/bootstrap.js'),'utf8');
+ assert.ok(boot.includes("action:'snapshot',token:saved,data"));
+ assert.ok(boot.includes('token!==saved||JSON.stringify(payload)!==key'));
+ assert.ok(boot.includes('delete window.algTakeSnapshotPrefetch'));
+ assert.ok(src.includes('window.algTakeSnapshotPrefetch?.(token,args)'));
+ assert.ok(src.includes('if(result.error)throw result.error'));
+ assert.ok(src.includes("if(!saved||initialRoute.tab==='club')ensureAlbumBootstrap();"));
+ assert.ok(boot.includes("prefetch('publicBootstrap'")&&boot.includes("prefetch('publicHome'"));
+ assert.ok(extract('bkWarmNow').includes("(tab==='booking'?[0,1,2]:[0])"));
+ assert.ok(src.includes('minimum=minimumOverride??0'));
+ assert.ok(src.includes('await finishInitialBoot(1000);'));
+ assert.ok(html.includes('<link rel="preload" as="script" href="./js/app.js?v=20261208-refresh-audit78">'));
+});

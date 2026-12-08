@@ -133,6 +133,33 @@ showBoot();
   timer=setTimeout(function(){if(!started&&!ready)report('초기화 응답이 지연되고 있습니다.');},35000);
 })();
 
+/* Start authenticated restore early, only against the configured API. Keep the response in memory. */
+(function(){
+ if(!window.ALG_API_URL||typeof fetch!=='function'||typeof google!=='undefined'&&google.script&&google.script.run)return;
+ let saved='';try{saved=sessionStorage.getItem('algToken')||'';}catch(_){}
+ if(!saved)try{const remembered=JSON.parse(localStorage.getItem('algRememberSession')||'null');if(typeof remembered?.token==='string'&&remembered.expiresAt>Date.now())saved=remembered.token;}catch(_){}
+ if(!saved)return;
+ const route=new URLSearchParams(location.hash.slice(1)),today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),now=today.slice(0,7);
+ const shift=n=>new Date(Date.UTC(Number(now.slice(0,4)),Number(now.slice(5,7))-1+n,1)).toISOString().slice(0,7);
+ const month=route.get('month')||'',data=route.get('tab')==='booking'?{bookingMonth:/^\d{4}-(0[1-9]|1[0-2])$/.test(month)&&month>=shift(-12)&&month<=shift(1)?month:now}:{};
+ const controller=typeof AbortController==='function'?new AbortController():null;
+ let timer,used=false;
+ const key=JSON.stringify(data);
+ const pending=Promise.race([
+  fetch(window.ALG_API_URL,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',signal:controller?.signal,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action:'snapshot',token:saved,data})}).then(async response=>{
+   if(!response.ok)throw Error('Server HTTP '+response.status);
+   const body=await response.json();if(body?.ok!==true)throw Error(typeof body?.error==='string'?body.error:'Invalid API response.');
+   return {value:body.result};
+  }).catch(error=>({error})),
+  new Promise(resolve=>{timer=setTimeout(()=>{resolve({error:Error('서버 응답이 지연되었습니다.')});controller?.abort();},25000);})
+ ]).finally(()=>clearTimeout(timer));
+ window.algTakeSnapshotPrefetch=(token,payload)=>{
+  if(used)return null;used=true;delete window.algTakeSnapshotPrefetch;
+  if(token!==saved||JSON.stringify(payload)!==key){controller?.abort();return null;}
+  return pending;
+ };
+})();
+
 /* Guest startup prefetch. No credentials or member data are requested. */
 (function(){
  let saved=false;try{const remembered=JSON.parse(localStorage.getItem('algRememberSession')||'null');saved=!!sessionStorage.getItem('algToken')||!!(remembered?.token&&remembered.expiresAt>Date.now());}catch(_){}
