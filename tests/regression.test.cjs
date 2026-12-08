@@ -304,3 +304,9 @@ test('season transfer choices explain both seasons and hide irrelevant target de
  assert.match(css,/\.season-transfer-group label\.season-transfer-check\{display:flex;flex-direction:row;align-items:center/);
  assert.match(css,/\.season-transfer-check\[hidden\]\{display:none!important\}/);
 });
+
+test('season transfer labels specify source and destination semester explicitly',()=>{
+ const dialog=extract('seasonTransferDialog');
+ assert.ok(dialog.includes("esc(source)+' 팀 처리'"));
+ assert.ok(dialog.includes("esc(target)+' 기존 팀 삭제'"));
+});
