@@ -338,5 +338,15 @@ test('refresh starts authenticated request early and keeps existing cross-tab wa
  assert.ok(extract('bkWarmNow').includes("(tab==='booking'?[0,1,2]:[0])"));
  assert.ok(src.includes('minimum=minimumOverride??0'));
  assert.ok(src.includes('await finishInitialBoot(1000);'));
- assert.ok(html.includes('<link rel="preload" as="script" href="./js/app.js?v=20261208-refresh-audit78">'));
+ assert.ok(html.match(/<link rel="preload" as="script" href="\.\/js\/app\.js\?v=[^"]+">/));
+});
+
+test('team building responses display regardless of season and reset is administrator-only',()=>{
+ const own=extract('assignmentOwnHtml'),fields=extract('assignmentFields'),table=extract('assignmentTableHtml'),bind=extract('bindAssignmentTable');
+ assert.ok(!own.includes('p.semester===sem')&&!fields.includes('p.semester!==sem'));
+ assert.ok(own.includes('p.avoid&&p.songCount')&&fields.includes('options.push([p.songCount'));
+ assert.ok(table.includes('assignmentReset')&&table.includes('manage?'));
+ assert.ok(bind.includes('if(!b||!data.me.admin)return')&&bind.includes("rpc('resetTeamPreferences'")&&bind.includes('RESET_TEAM_PREFERENCES'));
+ const render=new Function('data','albumText','assignmentCountLabel','afText','esc',own+';return assignmentOwnHtml();')({myTeamPreferences:{semester:'27SS',avoid:'None',songCount:'exact_4',songCountLabel:['4곡','4 songs']},config:{semester:'26FW'}},(ko,en)=>ko,(v,label)=>label[0],String,String);
+ assert.ok(render.includes('None')&&render.includes('4곡')&&!render.includes('아직 완료하지 않았습니다'));
 });
