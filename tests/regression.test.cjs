@@ -127,7 +127,14 @@ test('tonearm cartridge and stylus preserve separate outlines with cartridge pai
  for(const cls of ['tonearm-outline','tonearm-fill','stylus-outline','stylus-fill','cartridge-body'])assert.equal((a.match(new RegExp('class="'+cls+'"','g'))||[]).length,1);
  assert.ok(a.indexOf('class="tonearm-outline"')<a.indexOf('class="cartridge-body"'));
  assert.ok(a.indexOf('class="stylus-outline"')<a.indexOf('class="cartridge-body"'));
- assert.ok(a.includes('92.5 79 L91.3 80')&&a.includes('M90 76 L81 85 L86 90 L95 82Z'));
+ assert.ok(a.includes('92.5 79 L91.3 80')&&a.includes('M90 76.5 L81.5 85 L86.5 90 L95 81.5Z'));
+ const points=cls=>a.match(new RegExp('class="'+cls+'"[^>]* d="([^"]+)"'))[1].match(/-?\d+(?:\.\d+)?/g).map(Number);
+ const [x1,y1,x2,y2,x3,y3,x4,y4]=points('cartridge-body');
+ const [sx,sy,ex,ey]=points('stylus-outline');
+ assert.deepEqual([(x1+x4)/2,(y1+y4)/2],[92.5,79]);
+ assert.deepEqual([sx,sy],[(x2+x3)/2,(y2+y3)/2]);
+ assert.equal((sx-(x1+x4)/2)*(ey-sy)-(sy-(y1+y4)/2)*(ex-sx),0,'stylus extends along the cartridge centerline');
+ assert.deepEqual(points('stylus-fill'),[sx,sy,ex,ey]);
 });
 
 test('vinyl parts share a half-unit outline and disc has one outer circle without legacy shadows',()=>{
