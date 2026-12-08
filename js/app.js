@@ -415,7 +415,76 @@ function renderNoticeMarkdown(value){
  }
  return out.join('');
 }
-function bindNoticeMarkdown(){const input=$('clubBody'),preview=$('clubMarkdownPreview');if(!input||!preview)return;const update=()=>{preview.innerHTML=renderNoticeMarkdown(input.value)||'<p class="muted">'+albumText('내용을 입력하면 미리보기가 표시됩니다.','Write to preview your notice.')+'</p>';};input.oninput=update;update();}
+function noticeEditorMarkdown(root){
+ const tag=n=>String(n?.tagName||'').toLowerCase(),children=n=>Array.from(n?.childNodes||[]),fence=String.fromCharCode(96).repeat(3);
+ const inline=n=>{
+  if(n.nodeType===3)return String(n.nodeValue||'').replace(/\u00a0/g,' ').replace(/\u200b/g,'');
+  const k=tag(n);if(k==='br')return '\n';
+  if(k==='span'&&n.classList?.contains('notice-task'))return n.getAttribute('aria-label')==='Done'?'[x]':'[ ]';
+  if(k==='script'||k==='style'||k==='img')return '';
+  const body=children(n).map(inline).join('');if(!body)return '';
+  if(k==='a'){const url=n.getAttribute('href')||'';return /^https?:\/\/[^\s<>"'()]+$/i.test(url)?'['+body+']('+url+')':body;}
+  if(k==='code')return String.fromCharCode(96)+body.replace(/\n/g,' ')+String.fromCharCode(96);
+  if(k==='strong'||k==='b'||/^(bold|[6-9]00)$/.test(n.style?.fontWeight||''))return '**'+body+'**';
+  if(k==='em'||k==='i'||n.style?.fontStyle==='italic')return '*'+body+'*';
+  if(k==='s'||k==='strike'||k==='del'||/line-through/.test(n.style?.textDecoration||''))return '~~'+body+'~~';
+  return body;
+ };
+ const textOf=n=>{const nodes=children(n);return nodes.length===1&&tag(nodes[0])==='br'?'':nodes.map(inline).join('');};
+ const cell=n=>textOf(n).trim().replace(/\n/g,'<br>').replace(/\|/g,'&#124;');
+ const block=n=>{
+  const k=tag(n),text=textOf(n);
+  if(/^h[1-6]$/.test(k))return text.trim()?'#'.repeat(Math.max(1,Number(k[1])-2))+' '+text.replace(/\n/g,' '):'';
+  if(k==='hr')return '---';
+  if(k==='pre')return fence+'\n'+String(n.textContent||'').replace(/\u00a0/g,' ').replace(/\n$/,'')+'\n'+fence;
+  if(k==='blockquote')return children(n).some(x=>['p','div'].includes(tag(x)))?children(n).map(x=>['p','div'].includes(tag(x))?textOf(x):inline(x)).join('\n').split('\n').map(x=>'> '+x).join('\n'):text.split('\n').map(x=>'> '+x).join('\n');
+  if(k==='ul'||k==='ol'){const start=Math.max(1,Number(n.getAttribute('start'))||1);return Array.from(n.children||[]).filter(x=>tag(x)==='li').map((li,i)=>(k==='ol'?(start+i)+'. ':'- ')+textOf(li).trim().replace(/\n/g,'<br>')).filter(x=>x.trim()!=='-').join('\n');}
+  const table=k==='table'?n:k==='div'&&n.classList?.contains('notice-table-scroll')?n.querySelector('table'):null;
+  if(table){const rows=Array.from(table.querySelectorAll('tr')).map(r=>Array.from(r.children).filter(x=>['th','td'].includes(tag(x))).map(cell));if(!rows.length)return '';const width=rows[0].length;if(!width)return '';const line=r=>'| '+Array.from({length:width},(_,i)=>r[i]||'').join(' | ')+' |';return [line(rows[0]),line(Array(width).fill('---')),...rows.slice(1).map(line)].join('\n');}
+  if(k==='div'&&children(n).some(x=>['p','div','ul','ol','pre','blockquote','hr','table'].includes(tag(x))||/^h[1-6]$/.test(tag(x))))return collect(n);
+  return text;
+ };
+ const collect=n=>{const lines=[];let buffer='',hasInline=false;const flush=()=>{if(hasInline){lines.push(buffer);buffer='';hasInline=false;}};
+  for(const x of children(n)){const k=tag(x);if(['p','div','ul','ol','pre','blockquote','hr','table'].includes(k)||/^h[1-6]$/.test(k)){flush();lines.push(block(x));}else{buffer+=inline(x);hasInline=true;}}flush();return lines.join('\n');};
+ return collect(root).trim();
+}
+function noticeEditorControls(){
+ const L=albumText,actions=[['p',L('본문','Text')],['h3',L('제목','Heading 1')],['h4',L('소제목','Heading 2')],['ul',L('글머리 목록','Bulleted list')],['ol',L('번호 목록','Numbered list')],['blockquote',L('인용','Quote')],['pre',L('코드 블록','Code block')],['hr',L('구분선','Divider')]];
+ const controls=[['bold','B',L('굵게','Bold')],['italic','I',L('기울임','Italic')],['strike','S',L('취소선','Strikethrough')],['link',L('링크','Link'),L('링크 삽입','Insert link')]];
+ return '<div class="notice-editor-shell" id="noticeEditorShell"><div class="notice-editor-toolbar" role="toolbar" aria-label="'+esc(L('본문 서식','Text formatting'))+'"><select id="noticeBlockType" aria-label="'+esc(L('블록 유형','Block type'))+'"><option value="">'+esc(L('블록 유형','Block type'))+'</option>'+actions.map(([id,label])=>'<option value="'+id+'">'+esc(label)+'</option>').join('')+'</select>'+controls.map(([id,label,title])=>'<button type="button" data-notice-command="'+id+'" data-keep-text title="'+esc(title)+'" aria-label="'+esc(title)+'">'+esc(label)+'</button>').join('')+'<span class="spacer"></span><button type="button" id="noticeSourceToggle" data-keep-text aria-pressed="false">'+L('원문','Source')+'</button></div><div id="noticeVisual" class="notice-markdown notice-editor-visual" contenteditable="true" role="textbox" aria-multiline="true" aria-label="'+esc(L('공지 본문','Notice body'))+'" data-placeholder="'+esc(L('내용을 입력하거나 / 를 눌러 블록을 추가하세요.','Write something or type / to add a block.'))+'"></div><div id="noticeSlashMenu" class="notice-slash-menu" role="group" aria-label="'+esc(L('블록 추가','Add block'))+'" hidden>'+actions.map(([id,label])=>'<button type="button" data-notice-block="'+id+'" data-keep-text>'+esc(label)+'</button>').join('')+'</div></div>';
+}
+function bindNoticeMarkdown(){
+ const source=$('clubBody'),editor=$('noticeVisual'),shell=$('noticeEditorShell'),toggle=$('noticeSourceToggle'),menu=$('noticeSlashMenu'),type=$('noticeBlockType'),counter=$('noticeLength');if(!source||!editor||!shell||!toggle||!menu||!type||!counter)return;
+ const L=albumText,form=$('clubForm'),toolbar=shell.querySelector('.notice-editor-toolbar'),submit=form.querySelector('[type=submit]');let sourceMode=false,lastRange=null,slashRange=null,composing=false;
+ const remember=()=>{const sel=window.getSelection();if(sel?.rangeCount&&editor.contains(sel.anchorNode)&&editor.contains(sel.focusNode))lastRange=sel.getRangeAt(0).cloneRange();};
+ const restore=()=>{editor.focus();const sel=window.getSelection();if(lastRange&&editor.contains(lastRange.startContainer)&&editor.contains(lastRange.endContainer)){sel.removeAllRanges();sel.addRange(lastRange);}else{const r=document.createRange();r.selectNodeContents(editor);r.collapse(false);sel.removeAllRanges();sel.addRange(r);}};
+ const exec=(command,value=null)=>document.execCommand(command,false,value);
+ const refreshCount=()=>{const n=source.value.length;counter.textContent=n+' / 2,500'+(n>2500?' · '+L('길이 제한 초과','Over limit'):'');counter.classList.toggle('form-error',n>2500);submit.disabled=n>2500;};
+ const sync=()=>{source.value=noticeEditorMarkdown(editor);if(clubEdit)clubEdit.body=source.value;refreshCount();remember();};
+ const fromSource=()=>{editor.innerHTML=renderNoticeMarkdown(source.value)||'<p><br></p>';for(const p of Array.from(editor.children)){if(p.tagName==='P'&&p.nextElementSibling?.tagName==='P'){const blank=document.createElement('p');blank.append(document.createElement('br'));p.after(blank);}}lastRange=null;};
+ const closeMenu=()=>{menu.hidden=true;slashRange=null;};
+ const currentBlock=()=>{const s=window.getSelection();if(!s?.isCollapsed||!s.anchorNode||!editor.contains(s.anchorNode))return null;let el=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement;while(el&&el!==editor&&el.parentElement!==editor)el=el.parentElement;return el&&el!==editor&&/^(P|DIV)$/.test(el.tagName)?el:null;};
+ const apply=(id)=>{if(sourceMode)return;restore();if(['p','h3','h4','blockquote','pre'].includes(id))exec('formatBlock','<'+id+'>');else if(id==='ul'||id==='ol')exec(id==='ul'?'insertUnorderedList':'insertOrderedList');else if(id==='hr')exec('insertHorizontalRule');else if(['bold','italic','strike'].includes(id))exec(id==='strike'?'strikeThrough':id);sync();};
+ const blockAtCaret=()=>{const b=currentBlock();if(!b)return null;const sel=window.getSelection(),r=document.createRange();r.selectNodeContents(b);r.setEnd(sel.anchorNode,sel.anchorOffset);return {block:b,before:r.toString().replace(/\u00a0/g,' '),range:r};};
+ const replacePrefix=(entry,id)=>{const sel=window.getSelection();sel.removeAllRanges();sel.addRange(entry.range);exec('delete');remember();closeMenu();apply(id);};
+ const checkShortcut=()=>{if(composing||sourceMode)return;const at=blockAtCaret();if(!at||at.before!==at.block.textContent.replace(/\u00a0/g,' ')){closeMenu();return;}if(at.before==='/'){slashRange=at.range.cloneRange();const rect=at.block.getBoundingClientRect(),frame=shell.getBoundingClientRect();menu.style.top=Math.max(toolbar.offsetHeight,rect.bottom-frame.top)+'px';menu.hidden=false;return;}closeMenu();const id=({'# ':'h3','## ':'h4','- ':'ul','* ':'ul','1. ':'ol','> ':'blockquote'})[at.before];if(id)replacePrefix(at,id);};
+ fromSource();refreshCount();
+ editor.addEventListener('focus',()=>{exec('defaultParagraphSeparator','p');});
+ editor.addEventListener('mouseup',remember);editor.addEventListener('keyup',remember);
+ editor.addEventListener('compositionstart',()=>{composing=true;});editor.addEventListener('compositionend',()=>{composing=false;sync();});
+ editor.addEventListener('input',e=>{if(composing||e.isComposing)return;sync();if(e.inputType==='insertText')checkShortcut();else closeMenu();});
+ editor.addEventListener('keydown',e=>{if(e.isComposing||composing)return;if(e.key==='Escape'&&!menu.hidden){e.preventDefault();closeMenu();}else if(e.key==='Enter'&&!menu.hidden){e.preventDefault();const first=menu.querySelector('button');first?.focus();}else if(e.key==='Tab'&&!menu.hidden){closeMenu();}});
+ editor.addEventListener('paste',e=>{e.preventDefault();exec('insertText',e.clipboardData?.getData('text/plain')||'');sync();closeMenu();});
+ editor.addEventListener('drop',e=>e.preventDefault());
+ editor.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();});
+ shell.addEventListener('mousedown',e=>{if(e.target.closest('[data-notice-command],[data-notice-block]'))e.preventDefault();});
+ type.onchange=()=>{const id=type.value;type.value='';closeMenu();if(id)apply(id);};
+ toolbar.addEventListener('click',async e=>{const b=e.target.closest('[data-notice-command]');if(!b||sourceMode)return;const id=b.dataset.noticeCommand;closeMenu();if(id!=='link'){apply(id);return;}remember();const url=await askInput(L('링크 주소를 입력하세요.','Enter link URL.'),'https://');if(!url)return;if(!/^https?:\/\/[^\s<>"'()]+$/i.test(url)){await tell(L('http 또는 https 링크만 사용할 수 있습니다.','Only http or https links are supported.'));return;}if(!editor.isConnected)return;restore();const sel=window.getSelection();if(sel.isCollapsed)exec('insertHTML','<a href="'+esc(url)+'">'+esc(url)+'</a>');else exec('createLink',url);sync();});
+ menu.addEventListener('click',e=>{const b=e.target.closest('[data-notice-block]');if(!b||!slashRange||!editor.contains(slashRange.startContainer))return;lastRange=slashRange.cloneRange();restore();exec('delete');remember();closeMenu();apply(b.dataset.noticeBlock);});
+ toggle.onclick=()=>{closeMenu();if(sourceMode){fromSource();sourceMode=false;}else{sourceMode=true;}editor.hidden=sourceMode;source.hidden=!sourceMode;for(const b of toolbar.querySelectorAll('button[data-notice-command],select'))b.disabled=sourceMode;toggle.setAttribute('aria-pressed',String(sourceMode));toggle.textContent=sourceMode?L('시각적 편집','Visual editor'):L('원문','Source');(sourceMode?source:editor).focus();};
+ source.oninput=()=>{if(clubEdit)clubEdit.body=source.value;refreshCount();};
+ for(const [id,key] of [['clubTitle','title'],['clubDate','date'],['clubVisibility','visibility']])$(id)?.addEventListener('input',e=>{if(clubEdit)clubEdit[key]=e.target.value;});
+}
 function performancePlaylist(){const id=String(data?.music?.performancePlaylistId||'');return /^[A-Za-z0-9_-]{10,100}$/.test(id)?id:'';}
 function clubResourceHtml(kind,url){
  const L=albumText,label=kind==='ledger'?L('회비 장부','Fee ledger'):L('운영 규정','Club regulations'),sub=kind==='ledger'?L('납부 내역 확인','Payment records'):L('동아리 운영 기준','Operating rules'),path=kind==='ledger'?'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M11 9v12"/>':'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>',icon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
@@ -536,12 +605,12 @@ function renderClub(){
  const c=data.clubInfo,n=data.clubNotice||{rev:0,title:'',date:'',body:'',updatedAt:''};
  if(!c&&!data.me.permitted){$('content').localizedHTML=empty('동아리 정보를 불러올 수 없습니다. 서버 코드를 업데이트하세요.');return;}
  const controls=data.me.admin&&!clubEdit?iconAction('clubEdit','edit',albumText('공지 수정','Edit notice')):'';
- const noticeHtml=clubEdit&&data.me.admin?`<form id="clubForm"><label class="notice-visibility-field">${albumText('공개 범위','Visibility')}<select id="clubVisibility" required><option value="public" ${clubEdit.visibility!=='members'?'selected':''}>${albumText('전체 공개','Public')}</option><option value="members" ${clubEdit.visibility==='members'?'selected':''}>${albumText('활동 회원 전용','Active members only')}</option></select></label><label>${albumText('제목 (선택)','Title (optional)')}<input id="clubTitle" maxlength="100" value="${esc(clubEdit.title)}" placeholder="예: 정규 공연 리허설 안내"></label><label>일정 / 일시 (선택)<input id="clubDate" maxlength="100" value="${esc(clubEdit.date)}" placeholder="예: 12월 5일 오후 6시"></label><label>상세 내용 (선택)<textarea id="clubBody" maxlength="2500" rows="9" placeholder="장소, 준비사항, 전달사항 등">${esc(clubEdit.body)}</textarea><span class="profile-hint">${albumText('엔터로 줄바꿈 · 빈 줄로 문단 구분 · Markdown 지원: # 제목, **강조**, - 목록, [링크](https://...), 인용, 표 등 · 최대 2,500자','Enter for a line break · Blank line for a new paragraph · Markdown: headings, emphasis, lists, links, quotes, tables · up to 2,500 characters')}</span></label><p class="muted form-hint">${albumText('제목, 일정, 내용을 모두 비운 상태로 저장하면 공지가 삭제됩니다.','Save with all fields empty to clear the notice.')}</p><div class="notice-preview-box"><div class="preview-heading">${albumText('미리보기','Preview')}</div><div id="clubMarkdownPreview" class="notice-markdown"></div></div><div class="actions"><span class="spacer"></span><button type="button" id="clubCancel">돌아가기</button><button class="primary" type="submit">공지 저장</button></div></form>`:noticeContentHtml(n);
+ const noticeHtml=clubEdit&&data.me.admin?`<form id="clubForm"><label class="notice-visibility-field">${albumText('공개 범위','Visibility')}<select id="clubVisibility" required><option value="public" ${clubEdit.visibility!=='members'?'selected':''}>${albumText('전체 공개','Public')}</option><option value="members" ${clubEdit.visibility==='members'?'selected':''}>${albumText('활동 회원 전용','Active members only')}</option></select></label><label>${albumText('제목 (선택)','Title (optional)')}<input id="clubTitle" maxlength="100" value="${esc(clubEdit.title)}" placeholder="예: 정규 공연 리허설 안내"></label><label>일정 / 일시 (선택)<input id="clubDate" maxlength="100" value="${esc(clubEdit.date)}" placeholder="예: 12월 5일 오후 6시"></label><div class="notice-editor-field"><label for="noticeVisual">${albumText('상세 내용 (선택)','Details (optional)')}</label>${noticeEditorControls()}<textarea id="clubBody" hidden maxlength="2500" rows="9" aria-label="${albumText('공지 원문','Notice source')}">${esc(clubEdit.body)}</textarea><div class="notice-editor-meta"><span class="profile-hint">${albumText('/ 명령으로 블록 추가 · 선택 후 서식 적용','Type / to add a block · Select text to format')}</span><span id="noticeLength" class="profile-hint" aria-live="polite"></span></div></div><p class="muted form-hint">${albumText('제목, 일정, 내용을 모두 비운 상태로 저장하면 공지가 삭제됩니다.','Save with all fields empty to clear the notice.')}</p><div class="actions"><span class="spacer"></span><button type="button" id="clubCancel">돌아가기</button><button class="primary" type="submit">공지 저장</button></div></form>`:noticeContentHtml(n);
  $('content').localizedHTML=`<div class="club-page">${heading('','홈','')}<section class="club-card album-archive" id="albumArchive"></section><div class="home-section-divider" aria-hidden="true"></div><section class="club-notice-section" aria-label="${albumText('공지','Notice')}"><div class="club-notice"><div class="performance-head notice-card-head"><h3>${albumText('공지','Notice')}</h3>${controls?`<div class="notice-edit-control">${controls}</div>`:''}</div><div class="notice-card-content">${noticeHtml}</div></div></section>${clubSocialHtml()}</div>`;
  mountAlbums();
  if($('clubEdit'))$('clubEdit').onclick=()=>{clubEdit={...n};render()};
  if($('clubCancel'))$('clubCancel').onclick=()=>{clubEdit=null;render()};
- if($('clubForm'))$('clubForm').onsubmit=e=>{e.preventDefault();clubEdit={...clubEdit,visibility:$('clubVisibility').value,title:$('clubTitle').value,date:$('clubDate').value,body:$('clubBody').value};run(async()=>{const clearing=!noticeHasContent(clubEdit);data=await rpc('saveClubNotice',clubEdit);clubEdit=null;notice=clearing?albumText('공지를 비웠습니다.','Notice cleared.'):albumText('공지를 저장했습니다.','Notice saved.')})};
+ if($('clubForm'))$('clubForm').onsubmit=e=>{e.preventDefault();if($('clubBody').value.length>2500){tell(albumText('공지 본문은 최대 2,500자입니다.','Notice body is limited to 2,500 characters.'));return;}clubEdit={...clubEdit,visibility:$('clubVisibility').value,title:$('clubTitle').value,date:$('clubDate').value,body:$('clubBody').value};run(async()=>{const clearing=!noticeHasContent(clubEdit);data=await rpc('saveClubNotice',clubEdit);clubEdit=null;notice=clearing?albumText('공지를 비웠습니다.','Notice cleared.'):albumText('공지를 저장했습니다.','Notice saved.')})};
 
 }
 

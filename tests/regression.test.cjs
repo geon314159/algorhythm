@@ -375,3 +375,18 @@ test('notice markdown preserves typed line breaks and paragraph boundaries witho
  assert.equal(render(fence+'\na\nb\n'+fence),'<pre><code>a\nb</code></pre>');
  assert.equal(render('<script>\n본문'),'<p>&lt;script&gt;<br>본문</p>');
 });
+
+test('notice visual editor serializes supported document blocks and retains source compatibility',()=>{
+ const serialize=new Function(extract('noticeEditorMarkdown')+';return noticeEditorMarkdown;')();
+ const text=v=>({nodeType:3,nodeValue:v,textContent:v}),el=(tag,...childNodes)=>({nodeType:1,tagName:tag.toUpperCase(),childNodes,children:childNodes.filter(n=>n.nodeType===1),textContent:childNodes.map(n=>n.textContent||'').join(''),getAttribute:()=>null});
+ const root=el('div',el('h3',text('제목')),el('p',text('첫 줄'),el('br'),el('strong',text('강조'))),el('p',el('br')),el('p',text('새 문단')),el('ul',el('li',text('항목'))),el('blockquote',text('인용')),el('hr'));
+ assert.equal(serialize(root),'# 제목\n첫 줄\n**강조**\n\n새 문단\n- 항목\n> 인용\n---');
+ const code=el('pre',text('a\nb')),fence=String.fromCharCode(96).repeat(3);assert.equal(serialize(el('div',code)),fence+'\na\nb\n'+fence);
+ assert.equal(serialize(el('div',el('p',el('br')))),'');
+ const bind=extract('bindNoticeMarkdown'),controls=extract('noticeEditorControls');
+ assert.ok(controls.includes('contenteditable="true"')&&controls.includes('noticeSlashMenu')&&controls.includes('noticeSourceToggle'));
+ assert.ok(bind.includes('renderNoticeMarkdown(source.value)')&&bind.includes('noticeEditorMarkdown(editor)'));
+ assert.ok(bind.includes("getData('text/plain')")&&bind.includes('e.isComposing'));
+ assert.ok(!extract('renderClub').includes('clubMarkdownPreview'));
+ assert.ok(extract('renderClub').includes("body:$('clubBody').value"));
+});
