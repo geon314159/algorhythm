@@ -311,7 +311,7 @@ test('season transfer labels specify source and destination semester explicitly'
  assert.ok(dialog.includes("esc(target)+' 기존 팀 삭제'"));
 });
 
-test('season transition describes shared profiles and bookings',()=>{assert.ok(extract('seasonTransferDialog').includes('회원 프로필과 예약은 학기와 관계없이 유지됩니다.'));assert.ok(!extract('renderAdmin').includes('선택한 학기의 팀과 예약이 표시됩니다.'));});
+test('season transition describes shared profiles and bookings',()=>{assert.ok(extract('seasonTransferDialog').includes('회원 프로필과 편성 응답은 유지됩니다.'));assert.ok(!extract('renderAdmin').includes('선택한 학기의 팀과 예약이 표시됩니다.'));});
 
 test('administrator can manage any concert application even after applications close',()=>{
  const team={id:'t',leaderId:'a'};
@@ -323,7 +323,7 @@ test('administrator can manage any concert application even after applications c
  assert.equal(make({admin:true},{finalized:true},false)(team),false);
  assert.equal(make({admin:true},null,false)(team),false);
  assert.ok(extract('renderConcertSubmit').includes('!canManageConcertApplication('));
- assert.ok(extract('seasonTransferDialog').includes('팀 삭제·이동 시 해당 팀의 예약, 고정 시간 및 공연 신청서도 삭제됩니다.'));
+ assert.ok(extract('seasonTransferDialog').includes('팀 삭제 시 연결 예약도 삭제되며, 이동 시 기존 공연 신청서는 삭제됩니다.'));
 });
 
 test('refresh starts authenticated request early and keeps existing cross-tab warmups',()=>{
@@ -350,3 +350,5 @@ test('team building responses display regardless of season and reset is administ
  const render=new Function('data','albumText','assignmentCountLabel','afText','esc',own+';return assignmentOwnHtml();')({myTeamPreferences:{semester:'27SS',avoid:'None',songCount:'exact_4',songCountLabel:['4곡','4 songs']},config:{semester:'26FW'}},(ko,en)=>ko,(v,label)=>label[0],String,String);
  assert.ok(render.includes('None')&&render.includes('4곡')&&!render.includes('아직 완료하지 않았습니다'));
 });
+
+test('season transfer explains carried reservations and cleaning duty reset',()=>{const dialog=extract('seasonTransferDialog');assert.ok(dialog.includes('팀 복사·이동 시 예약과 고정 합주 시간은 새 팀으로 연결됩니다.'));assert.ok(dialog.includes('청소 당번·완료·경고 기록은 초기화되며 새 학기의 인원으로 다시 배정됩니다.'));assert.ok(dialog.includes('예약은 중복 생성되지 않습니다.'));});
