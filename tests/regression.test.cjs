@@ -248,3 +248,17 @@ test('tonearm bend has tangent continuity into the centered cartridge',()=>{
  assert.ok(Math.abs((x1-x0)*(c1y-y1)-(y1-y0)*(c1x-x1))<1e-8);
  assert.ok(Math.abs((x2-c2x)*(y3-y2)-(y2-c2y)*(x3-x2))<1e-8);
 });
+
+test('booking clock offers five-minute steps and preserves existing off-grid values',()=>{
+ const options=new Function(extract('bkMinuteOptions')+';return bkMinuteOptions;')();
+ const values=s=>[...s.matchAll(/<option value="(\d+)"/g)].map(m=>Number(m[1]));
+ assert.deepEqual(values(options(0)),[0,5,10,15,20,25,30,35,40,45,50,55]);
+ assert.deepEqual(values(options(17)),[0,5,10,15,17,20,25,30,35,40,45,50,55]);
+ assert.match(options(17),/value="17" selected/);
+ const fields=new Function('bookingL','bkTime',extract('bkMinuteOptions')+'\n'+extract('bkClockFields')+';return bkClockFields;')((ko,en)=>ko,n=>n===1440?'24:00':'00:00');
+ assert.match(fields('end',1440),/name="end" value="24:00"/);
+ assert.match(fields('start',600),/value="0" selected/);
+ const clamp=new Function('bkParse','bkSetClock',extract('bkUpdateEnd')+';return bkUpdateEnd;')(Number,(f,n,v)=>{f.elements[n].value=v});
+ const f={elements:{start:{value:600},end:{value:730}}};clamp(f,122);assert.equal(f.elements.end.value,720);
+ assert.ok(extract('bkFreeDialog').includes("bkClockFields('start',start)"));
+});
