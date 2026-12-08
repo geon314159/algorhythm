@@ -351,3 +351,95 @@ dialog.guest-login-dialog .site-dialog-actions>button[data-cancel]:hover{backgro
  #app>.workspace[data-view=booking] #content .maintenance-card .maintenance-person-controls>:is(.maintenance-person-status,.maintenance-person-actions){max-width:100%;white-space:normal}
  #app>.workspace[data-view=booking] #content .maintenance-card .maintenance-person-controls>.maintenance-person-actions{flex-wrap:wrap}
 }
+
+/* Spotify-inspired content library experiment: use only the existing ALGORHYTHM
+   palette. Separate content emphasis from form, booking and admin semantics.
+   Kept together for a clean single-commit rollback. No artwork changes. */
+:root{
+ --ds-library-surface:color-mix(in srgb,var(--surface) 95%,var(--brand) 5%);
+ --ds-library-hover:color-mix(in srgb,var(--surface) 88%,var(--brand) 12%);
+ --ds-library-hero:color-mix(in srgb,var(--surface) 79%,var(--brand) 21%);
+ --ds-library-edge:color-mix(in srgb,var(--line) 50%,transparent);
+ --ds-library-title:clamp(30px,3.2vw,44px);
+ --ds-library-section:22px;
+ --ds-library-track-radius:6px;
+}
+html[data-theme=dark]{
+ --ds-library-surface:color-mix(in srgb,var(--surface) 96%,var(--ink) 4%);
+ --ds-library-hover:color-mix(in srgb,var(--surface) 90%,var(--ink) 10%);
+ --ds-library-hero:color-mix(in srgb,var(--surface) 82%,var(--brand) 18%);
+}
+/* Library-like navigation: readable icon/label hierarchy, quiet inactive
+   controls and a solid active surface; retain scroll and pending-task dots. */
+#app>.sidebar nav button{font-weight:600;border-radius:var(--ds-radius-inner)}
+#app>.sidebar nav button.selected{background:var(--brand-soft,var(--accent));color:var(--brand);font-weight:750}
+#app>.sidebar nav button:not(.selected):is(:hover,:focus-visible){background:var(--ds-library-hover)}
+/* Home and music collections use editorial headings. No new imagery or copy. */
+#app>.workspace:is([data-view=club],[data-view=regular],[data-view=projects],[data-view=concert],[data-view=mine]) #content .pagehead h1{
+ font-size:var(--ds-library-title);font-weight:800;letter-spacing:-.045em;line-height:1.12
+}
+#app #content .club-page :is(.performance-head,.notice-card-head) h3{
+ font-size:var(--ds-library-section);font-weight:750;letter-spacing:-.025em
+}
+#app #content .club-page>.album-archive{
+ background:transparent;border:0;box-shadow:none;padding:0;min-width:0
+}
+#app #content .club-page .album-stage{border-radius:var(--ds-radius-card)}
+/* Media and library cards: tonal surfaces rather than nested outlined boxes.
+   Keep card dimensions and existing track/member grid contracts. */
+#app #content :is(.tile-grid,.concert-grid,.my-project-grid) > :is(.regular-tile,.project-wide-card,.concert-tile,.my-compact-project),
+#app #content .club-page :is(.club-notice,.performance-card){
+ background:var(--ds-library-surface);border-color:var(--ds-library-edge);box-shadow:none
+}
+#app #content .club-page .home-link-row .club-social-link{
+ background:var(--ds-library-surface);border-color:var(--ds-library-edge);border-radius:var(--ds-radius-inner)
+}
+#app #content .club-page .home-link-row .club-social-link:is(:hover,:focus-visible){
+ background:var(--ds-library-hover);border-color:var(--brand)
+}
+#app #content .club-page .club-notice .notice-summary-card{
+ background:transparent;border:0;border-radius:0;padding-inline:0
+}
+#app #content .club-page .club-notice .notice-body-section,
+#app #content .club-page .club-notice .club-body.notice-markdown{
+ background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding-inline:0
+}
+/* Concert event as an editorial hero using the original brand family. */
+#app #content .concert-hero{
+ background:linear-gradient(155deg,var(--ds-library-hero),var(--surface) 72%);
+ border-color:var(--ds-library-edge);box-shadow:none
+}
+#app #content .concert-hero>h2{font-size:clamp(24px,2.7vw,36px);font-weight:800;letter-spacing:-.035em}
+#app #content .concert-meta{background:transparent;box-shadow:none}
+#app #content :is(.regular-tile .team-name,.project-wide-card .project-card-info>.team-name,.my-compact-project-head>.team-name,.concert-tile h3){
+ font-weight:750;letter-spacing:-.025em
+}
+#app #content .regular-tile>.sectionLabel{font-size:var(--ds-text-small);font-weight:700;color:var(--ink)}
+#app #content .regular-tile>:is(.people,.setlist){
+ background:transparent;border-color:transparent;box-shadow:none
+}
+#app #content .project-wide-card .project-card-tracks>.mini-track{
+ background:var(--surface);border-color:var(--ds-library-edge);box-shadow:none
+}
+#app #content :is(.regular-tile,.my-compact-project) .regular-setlist-row{
+ border-radius:var(--ds-library-track-radius);font-variant-numeric:tabular-nums
+}
+#app #content :is(.regular-tile,.my-compact-project) .regular-setlist-row .regular-setlist-number{
+ color:var(--muted);font-size:var(--ds-text-caption);font-weight:400
+}
+#app #content :is(.regular-tile,.my-compact-project) .regular-setlist-row>:is(a,span:not(.regular-setlist-number)){
+ font-weight:600
+}
+#app #content :is(.regular-tile,.my-compact-project) .regular-setlist-row>a{color:var(--ink)}
+#app #content :is(.regular-tile,.my-compact-project) .regular-setlist-row>a:is(:hover,:focus-visible){color:var(--brand)}
+#app #content :is(.regular-tile,.my-compact-project) .regular-setlist-row:focus-within{background:var(--ds-library-hover)}
+#app #content :is(.project-wide-card,.team-track-panel) .team-track-title{font-weight:700;letter-spacing:-.015em}
+#app #content .concert-songs>li b{font-weight:650;color:var(--ink)}
+#app #content .concert-songs>li span{color:var(--muted)}
+@media(hover:hover){
+ #app #content :is(.regular-tile,.my-compact-project) .regular-setlist-row:has(a:hover){background:var(--ds-library-hover)}
+}
+@media(max-width:760px){
+ :root{--ds-library-title:30px;--ds-library-section:20px}
+ #app #content .concert-hero>h2{font-size:24px}
+}
