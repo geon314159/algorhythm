@@ -23,7 +23,7 @@ test('administrator reservation terminology and maintenance snapshot reuse',()=>
 
 test('performance playlist name is independent and optional',()=>{const heading=new Function('data','albumText','performancePlaylist',extract('performanceHeading')+';return performanceHeading();');const ko=(a,b)=>a;assert.equal(heading({music:{title:'BGM',performanceTitle:'  Fall Concert  '}},ko,()=> 'PL1234567890'),'공연 영상 - Fall Concert');assert.equal(heading({music:{title:'BGM'}},ko,()=> 'PL1234567890'),'공연 영상');assert.equal(heading({music:{performanceTitle:'Fall Concert'}},ko,()=> ''),'공연 영상');assert.ok(src.includes('esc(performanceHeading())'));assert.ok(src.includes('id="performanceName"'));assert.ok(src.includes('title,url,performanceUrl,performanceTitle'));});
 
-test('semester advance requires confirmation and exact typed code',()=>{const start=src.indexOf("$('advance').onclick=async()=>");const handler=src.slice(start,src.indexOf("\n",start));assert.ok(handler.includes('if(!await ask('));assert.ok(handler.indexOf('await ask(')<handler.indexOf('await askInput('));assert.ok(handler.includes('if(confirmation!==c.nextSemester)'));assert.ok(handler.includes("rpc('advanceSemester',{semester:c.semester,next:c.nextSemester,confirmation})"));});
+test('semester advance requires confirmation and exact typed code',()=>{const handler=extract('seasonTransferDialog');assert.ok(handler.includes('confirmation!==target'));assert.ok(handler.includes("rpc('advanceSemester',payload)"));assert.ok(handler.includes('teamActions'));assert.ok(extract('renderAdmin').includes("seasonTransferDialog(c,c.semester,c.nextSemester)"));});
 
 test('assignment table disclosure survives reload and separates admin and regular views',()=>{const code=src.slice(src.indexOf('function assignmentDisclosureState(){'),src.indexOf('function bindAssignmentDisclosure(){'));const values=new Map(),storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)};const init=store=>new Function('localStorage',code+';return {state:assignmentExpanded,save:saveAssignmentDisclosure};')(store);const initial=init(storage);assert.deepEqual(initial.state,{admin:true,regular:false});initial.save('admin',false);const restored=init(storage);assert.deepEqual(restored.state,{admin:false,regular:false});restored.save('regular',true);assert.deepEqual(init(storage).state,{admin:false,regular:true});assert.deepEqual(init({getItem(){throw Error('blocked')}}).state,{admin:true,regular:false});assert.ok(src.includes('saveAssignmentDisclosure(key,show)'));});
 
@@ -284,9 +284,13 @@ test('authorized booking policy omits the unreserved-time row and retains quota'
  const member=policy({me:{permitted:false}},L,String,k=>'limit:'+k)();
  assert.ok(member.includes('자유 연습 (미예약 시간)'));
 });
-test('administrator previous-season correction retains confirmation and explicit direction',()=>{
- const handler=src.slice(src.indexOf("if($('previousSemester'))$('previousSemester').onclick="),src.indexOf("$('advance').onclick=async()=>"));
- assert.ok(handler.includes('await ask(')&&handler.includes('await askInput('));
- assert.ok(handler.includes('if(confirmation!==target)'));
- assert.ok(handler.includes("direction:'previous'")&&handler.includes('data.config.previousSemester!==target'));
+test('administrator previous-season correction and import preserve explicit direction',()=>{const handler=extract('seasonTransferDialog');assert.ok(handler.includes("direction:'previous'"));assert.ok(handler.includes('importOnly:true'));assert.ok(extract('renderAdmin').includes('seasonTransferDialog(c,c.nextSemester,c.semester,true)'));});
+
+test('season transfer defaults to keep and protects unrelated records with version checks',()=>{
+ const version=new Function(extract('seasonTeamVersion')+';return seasonTeamVersion;')();
+ assert.equal(version([{id:'b',rev:2,semester:'27SS'},{id:'a',rev:1,semester:'26FW'},{id:'c',rev:1,semester:'25FW'},{id:'d',deleted:true,semester:'26FW'}],'27SS','26FW'),'a:1|b:2');
+ const dialog=extract('seasonTransferDialog');
+ for(const action of ['keep','copy','move','delete'])assert.ok(dialog.includes('value="'+action+'"'));
+ assert.ok(dialog.indexOf('value="keep"')<dialog.indexOf('value="copy"'));
+ assert.ok(dialog.includes('clearTarget:f.elements.regularClear.checked'));
 });
