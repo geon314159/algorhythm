@@ -203,3 +203,12 @@ test('compact mobile header keeps auth on the brand row and hides season without
  assert.ok(css.includes('#app>.sidebar>nav{grid-column:1/-1;grid-row:2'));
  assert.ok(css.includes('#app>.sidebar>.side-bottom>.userbox #adminNav{margin-inline-start:auto}'));
 });
+
+test('reference-informed layout keeps desktop sizing but removes fixed list height on mobile',()=>{
+ const css=fs.readFileSync(path.join(root,'styles/design-system.css'),'utf8');
+ assert.ok(css.includes('height:var(--ds-setlist-height);min-height:var(--ds-setlist-height)'));
+ assert.ok(css.includes('grid-auto-rows:minmax(var(--ds-mobile-list-row),auto)'));
+ assert.ok(css.includes('height:auto;min-height:0;max-height:none;grid-auto-rows:minmax(var(--ds-mobile-list-row),auto)'));
+ assert.ok(css.includes('my-empty-project-card>.project-empty-track>.static-vinyl{width:76px}'));
+ assert.ok(css.includes('background:transparent;border:0;border-radius:0;padding-inline:0'));
+});

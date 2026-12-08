@@ -9,3 +9,6 @@ Static GitHub Pages frontend. Apps Script is the authoritative backend and is de
 - `tests/regression.test.cjs`: source/asset and pure-function regression checks (`node --test tests/regression.test.cjs`).
 
 Update asset version query strings when modifying assets. Never automatically retry a timed-out write: it may already have reached the backend. Browser E2E tests should use a staging backend and test accounts, not live member data.
+
+- `AGENTS.md` and `DESIGN.md`: local agent instructions and design contract, including the reference-inspired information hierarchy and immutable LP/theme identity.
+- `tests/mobile-layout.cjs`: Chromium/WebKit layout checks using representative non-production markup and the actual stylesheet cascade. Run `npm install --no-save --package-lock=false playwright`, `npx playwright install chromium webkit`, then `node tests/mobile-layout.cjs`.

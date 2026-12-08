@@ -11,7 +11,7 @@
  --ds-card-pad:var(--ds-space-4);--ds-panel-pad:var(--ds-space-6);--ds-compact-pad:var(--ds-space-3);
  --ds-action-gap:var(--ds-space-3);
  --ds-control-height:42px;--ds-action-height:40px;--ds-small-control-height:36px;
- --ds-roster-row-height:42px;--ds-setlist-row-height:24px;--ds-setlist-height:162px;
+ --ds-roster-row-height:42px;--ds-setlist-row-height:24px;--ds-setlist-height:162px;--ds-mobile-list-row:28px;--ds-mobile-empty-slot:100px;
  --card-space:var(--ds-space-6);--group-space:var(--ds-space-8);--nested-card-space:var(--ds-space-4);
  --card-edge:color-mix(in srgb,var(--line) 88%,var(--ink) 12%);
  --panel-radius:var(--ds-radius-card);--quiet-surface:var(--alg-bg-f7f7f9,#f7f7f9);
@@ -21,7 +21,7 @@
  --form-gap:var(--ds-space-4);--form-inner-gap:var(--ds-space-3);--form-control-radius:var(--ds-radius-control);--status-track-width:280px;--status-track-height:6px;
 }
 @media(max-width:900px){:root{--card-space:18px;--group-space:26px;--nested-card-space:14px;--ds-panel-pad:18px}}
-@media(max-width:560px){:root{--card-space:var(--ds-space-4);--group-space:var(--ds-space-6);--nested-card-space:var(--ds-space-3);--ds-card-pad:var(--ds-space-3);--ds-panel-pad:var(--ds-space-4)}}
+@media(max-width:560px){:root{--card-space:var(--ds-space-4);--group-space:var(--ds-space-5);--nested-card-space:var(--ds-space-3);--ds-card-pad:var(--ds-space-3);--ds-panel-pad:var(--ds-space-4)}}
 #app #content :is(.regular-tile,.project-wide-card,.member-tile,.concert-tile,.my-compact-project,.my-empty-team-card){border-radius:var(--ds-radius-card);padding:var(--ds-card-pad);min-width:0;box-sizing:border-box}
 #app #content :is(.profile-card,.concert-hero,.project-detail-hero,.team-track-panel,.guide-intro,.guide-section){border-radius:var(--ds-radius-card);padding:var(--ds-panel-pad);min-width:0;box-sizing:border-box}
 #app #content :is(.team-info-section,.my-compact-project-info,.my-compact-project-songs,.regular-tile>.people,.regular-tile>.setlist,.mini-track,.detail-slots,.profile-field,.notice-summary-card,.notice-body-section,.concert-meta>div){border-radius:var(--ds-radius-inner)}
@@ -41,7 +41,7 @@
  padding:0 var(--ds-inner-pad);gap:0;align-content:start;
 }
 html[lang="en"] #app #content :is(.team-info-section,.my-compact-project-info){--team-meta-label-width:3.7em}
-#app #content .regular-tile>.team-info-section{height:auto;min-height:0;grid-template-rows:auto auto;margin:12px 0 10px;align-items:start;flex:none}
+#app #content .regular-tile>.team-info-section{height:auto;min-height:0;grid-template-rows:auto auto;margin:var(--ds-space-2) 0;align-items:start;flex:none}
 #app #content .project-wide-card .project-card-info>.team-info-section,
 #app #content .project-detail-hero .team-info-section{padding:0 var(--ds-inner-pad)}
 #app #content .my-compact-project-info{grid-template-rows:auto auto auto;align-content:start}
@@ -299,4 +299,55 @@ dialog.guest-login-dialog .site-dialog-actions>button[data-cancel]:hover{backgro
  body:not(.music-side) #app>.sidebar>.side-bottom>.userbox{grid-column:1/-1;grid-row:3;margin:0;padding:var(--ds-space-1) 0 var(--ds-space-2);min-width:0;display:flex;align-items:center;gap:var(--ds-space-2);border-top:1px solid var(--line)}
  body:not(.music-side) #app>.sidebar>.side-bottom>.userbox #adminNav{margin-inline-start:auto}
  body:not(.music-side) #app>.sidebar>.side-bottom>#musicSlot[hidden]{display:none}
+}
+
+/* Reference-informed information hierarchy. Brand, theme colors and all artwork
+   remain owned by the existing assets. Only non-interactive metadata is flattened. */
+#app #content .regular-tile>.team-info-section,
+#app #content .project-wide-card .project-card-info>.team-info-section,
+#app #content .my-team-columns .my-compact-project-info{
+ background:transparent;border:0;border-radius:0;padding-inline:0;overflow:visible;
+ border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+#app #content .regular-tile>.team-name{white-space:normal;overflow:visible;text-overflow:clip;height:auto;min-height:0}
+#app #content .regular-tile>.team-info-section .subline{overflow:visible;-webkit-line-clamp:unset}
+#app #content .regular-tile>.sectionLabel{font-size:var(--ds-text-caption);font-weight:600;letter-spacing:0}
+#app #content .regular-tile>.setlist .regular-setlist-row{font-size:var(--ds-text-small)}
+#app #content .my-compact-project-songs .regular-setlist-row{font-size:var(--ds-text-small);font-weight:500}
+#app #content .setting-card>.setting-card-values>div{background:transparent;border-radius:0;padding:var(--ds-space-1) 0}
+#app #content .setting-card>.setting-card-values>div>strong{font-weight:600}
+
+/* Mobile is a content-first list, not a shrunken desktop card. Do not hide
+   member/track information, warnings, management buttons or existing empty LPs. */
+@media(max-width:760px){
+ #app #content :is(.regular-tile .team-name,.project-wide-card .project-card-info>.team-name,.my-compact-project-head>.team-name,.concert-tile h3){font-size:var(--ds-text-section);font-weight:650}
+ #app #content .regular-tile>.people{height:auto;min-height:0;max-height:none;grid-template-rows:none;grid-auto-rows:minmax(var(--ds-mobile-list-row),auto);padding:0;margin:0;border:0;border-radius:0;background:transparent;overflow:visible}
+ #app #content .regular-tile>.people>.person{height:auto;min-height:var(--ds-mobile-list-row);padding:var(--ds-space-1) 0}
+ #app #content .regular-tile>.people .person-name{display:block;max-height:none;overflow:visible;white-space:normal;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+ #app #content .regular-tile>.setlist{height:auto;min-height:0;max-height:none;grid-auto-rows:minmax(var(--ds-mobile-list-row),auto);padding:0;margin:0;overflow:visible;border:0;border-radius:0;background:transparent}
+ #app #content .regular-tile>.setlist .regular-setlist-row{padding-block:var(--ds-space-1);min-height:var(--ds-mobile-list-row)}
+ #app #content .regular-tile>.setlist .regular-setlist-row>:is(a,span:not(.regular-setlist-number)){white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+ #app #content .regular-tile>.setlist .regular-setlist-row+.regular-setlist-row{border-top:1px solid var(--line)}
+ #app #content .regular-tile>.sectionLabel{margin:var(--ds-space-2) 0 var(--ds-space-1)}
+ #app #content .regular-tile>.people+.sectionLabel{padding-top:var(--ds-space-2);border-top:1px solid var(--line)}
+ #app #content .member-directory .member-tile .member-meta{margin-top:var(--ds-space-2);padding-top:var(--ds-space-2);row-gap:var(--ds-space-1)}
+ #app #content .member-directory .member-tile .compact-profile{margin-top:var(--ds-space-2);padding-top:var(--ds-space-2);gap:var(--ds-space-1)}
+ #app #content .my-team-columns .my-compact-project{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:var(--ds-space-2);align-content:start}
+ #app #content .my-team-columns .my-compact-project-head,
+ #app #content .my-team-columns .my-compact-project-info,
+ #app #content .my-team-columns .my-compact-project-songs{grid-column:1;grid-row:auto;min-height:0;align-content:start;overflow:visible}
+ #app #content .my-team-columns .my-compact-project-songs{grid-auto-rows:minmax(var(--ds-mobile-list-row),auto);padding:0;border:0;border-radius:0;background:transparent}
+ #app #content .my-team-columns .my-compact-project-songs .regular-setlist-row{min-height:var(--ds-mobile-list-row);padding:var(--ds-space-1) 0}
+ #app #content .my-team-columns .my-empty-project-card{height:auto;min-height:var(--ds-mobile-empty-slot);max-height:none}
+ #app #content .my-team-columns .my-empty-project-card>.project-empty-track>.static-vinyl{width:76px}
+ #app #content .project-wide-card .project-card-tracks{gap:var(--ds-space-2)}
+ #app #content .project-wide-card .project-card-tracks>.mini-track{padding:var(--ds-space-2)}
+ #app #content .project-wide-card .team-track-head{min-height:0}
+ #app #content .project-wide-card .project-empty-track{min-height:var(--ds-mobile-empty-slot);padding:var(--ds-space-2)}
+ #app #content .setting-card{grid-template-rows:auto auto auto;gap:var(--ds-space-3)}
+ #app #content .setting-card>.setting-card-values{padding-top:var(--ds-space-2);gap:var(--ds-space-2)}
+ #app #content .concert-meta{gap:var(--ds-space-2)}
+ #app>.workspace[data-view=booking] #content>.maintenance-card{gap:var(--ds-space-2)}
+ #app>.workspace[data-view=booking] #content .maintenance-card .maintenance-person-controls>:is(.maintenance-person-status,.maintenance-person-actions){max-width:100%;white-space:normal}
+ #app>.workspace[data-view=booking] #content .maintenance-card .maintenance-person-controls>.maintenance-person-actions{flex-wrap:wrap}
 }

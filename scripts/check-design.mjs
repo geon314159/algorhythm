@@ -43,4 +43,8 @@ assert(app.includes("ws.insertAdjacentHTML('beforeend',tr(footerContactsHtml(con
 assert(!app.includes('${footerContactsHtml()}'),'Footer must be mounted by shared workspace, not home');
 assert(design.includes('#app>.workspace>.site-footer{'));
 assert(app.includes('ALGORHYTHM · KAIST CS Band')&&app.includes('Site by Geon K.'));
+assert(design.includes('--ds-mobile-list-row:28px'));
+assert(design.includes('my-empty-project-card>.project-empty-track>.static-vinyl{width:76px}'));
+assert(read('tests/mobile-layout.cjs').includes("'refinements.css','design-system.css'"));
+assert(read('AGENTS.md').includes('multicolor loading LP'));
 console.log('Design contract PASS: '+known.size+' tokens, '+managed.length+' aliases. Browser visual QA still required.');
