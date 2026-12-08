@@ -398,3 +398,16 @@ test('Notion-style notice shortcuts and scheduled expiry',()=>{
  const n={expiresAt:'2026-12-08T22:30'};const at=Date.parse(n.expiresAt+'+09:00');assert.equal(expired(n,at-1),false);assert.equal(expired(n,at),true);assert.equal(expired({},at),false);assert.equal(label(n),'2026-12-08 22:30');
  const bind=extract('bindNoticeMarkdown');assert.ok(bind.includes("e.key==='ArrowDown'")&&bind.includes("e.key==='Escape'")&&bind.includes("e.inputType==='insertText'")&&bind.includes('dataset.noticeKeys'));assert.ok(extract('renderClub').includes('datetime-local')&&extract('renderClub').includes("expiresAt:$('clubExpiresAt').value"));
 });
+
+test('compact calendar preview and complete day list preserve booking information',()=>{
+ const L=(ko,en)=>ko,esc=String,compact=new Function('bookingL','bkIsAdminFree','bkTime','esc',extract('bkCompactDay')+';return bkCompactDay;')(L,e=>e.type==='admin',String,esc);
+ const events=[{type:'regular',start:600},{type:'project',start:720},{type:'permitted',start:840},{type:'admin',start:960}];
+ const html=compact('2026-12-09',events,true,true,'2026-12-09','2026-12-09');
+ assert.equal((html.match(/class="bk-compact-event /g)||[]).length,2);assert.ok(html.includes('>+2<'));assert.ok(html.includes('예약 4건'));assert.ok(html.includes('bk-compact-duty'));assert.ok(!html.includes('>840<'));
+ const paint=src.slice(src.indexOf('function bkPaint('),src.indexOf('function bkDayDetail('));
+ assert.ok(paint.includes('bkCompactDay(day,es,canAdd,isDuty'));assert.ok(paint.indexOf('[data-bk-compact-day]')<paint.indexOf('if(guest)return'));
+ const detail=extract('bkDayDetail');assert.ok(detail.includes('sorted.map(bkEventLine)')&&detail.includes('if(!guest)')&&detail.includes('bkCanWrite()'));
+});
+test('notice list Enter supports explicit item splitting and empty item exit',()=>{
+ const bind=extract('bindNoticeMarkdown');assert.ok(bind.includes('const listEnter=')&&bind.includes('rest.extractContents()')&&bind.includes('li.after(next)')&&bind.includes('list.after(p)'));assert.ok(bind.includes("e.inputType==='insertParagraph'")&&bind.includes("e.key==='Enter'&&!e.shiftKey&&listEnter()"));
+});
