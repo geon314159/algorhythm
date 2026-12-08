@@ -519,3 +519,6 @@ html[data-theme=dark]{--bk-regular-dot:#83bddb;--bk-project-dot:#83c2a1;--bk-adm
 }
 @container booking-calendar (min-width:1100.01px){#app #content #bkCalendar .bk-month-day .bk-month-event{font-size:12px!important}}
 
+
+/* Authorized non-member reservations use a neutral semantic marker. */
+#app .bk-month-event.bk-permitted i,#app .bk-permitted-legend i{background:var(--muted)}

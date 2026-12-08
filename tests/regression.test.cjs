@@ -212,3 +212,14 @@ test('reference-informed layout keeps desktop sizing but removes fixed list heig
  assert.ok(css.includes('my-empty-project-card>.project-empty-track>.static-vinyl{width:76px}'));
  assert.ok(css.includes('background:transparent;border:0;border-radius:0;padding-inline:0'));
 });
+
+
+test('authorized non-members have only home and booking, and own-booking actions',()=>{
+ const role={me:{permitted:true,restricted:true,readOnly:true,memberId:'a'}};
+ const allowed=new Function('data','bkAllowed',extract('siteRouteAllowed')+';return siteRouteAllowed;')(role,()=>true);
+ assert.ok(allowed('club')&&allowed('booking'));for(const tab of ['concert','mine','members','regular','projects','admin','guide'])assert.equal(allowed(tab),false);
+ const write=new Function('data','bkAllowed','canWrite',extract('bkCanWrite')+';return bkCanWrite();')(role,()=>true,()=>false);assert.equal(write,true);
+ const edit=new Function('data','bkCanWrite',extract('bkCanChangeEvent')+';return bkCanChangeEvent;')(role,()=>true);
+ assert.equal(edit({type:'permitted',own:true}),true);assert.equal(edit({type:'permitted',own:false}),false);assert.equal(edit({type:'regular',own:true}),false);
+ assert.ok(src.includes("if(data.me.permitted){$('content').localizedHTML="));assert.ok(src.includes("['regular','project','permitted'].map"));
+});
