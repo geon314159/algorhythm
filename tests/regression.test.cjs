@@ -262,3 +262,15 @@ test('booking clock offers five-minute steps and preserves existing off-grid val
  const f={elements:{start:{value:600},end:{value:730}}};clamp(f,122);assert.equal(f.elements.end.value,720);
  assert.ok(extract('bkFreeDialog').includes("bkClockFields('start',start)"));
 });
+
+test('authorized reservation viewers see details for other bookings without edit controls',()=>{
+ const role={me:{permitted:true,restricted:true,readOnly:true,memberId:'a'}};
+ const e={id:'other',title:'Regular team',booker:'Booker',headcount:3,type:'regular',date:'2099-01-04',start:600,end:720,own:false};
+ const esc=s=>String(s),L=(ko,en)=>ko,time=n=>String(n),admin=e=>e.type==='admin';
+ const line=new Function('data','bkTime','bkIsAdminFree','bkBooker','bkCount','esc',extract('bkEventLine')+';return bkEventLine;')(role,time,admin,e=>e.booker,n=>n+'명',esc)(e);
+ assert.ok(line.includes('data-bk-id="other"')&&line.includes('Booker')&&line.includes('3명'));
+ const change=new Function('data','bkCanWrite',extract('bkCanChangeEvent')+';return bkCanChangeEvent;')(role,()=>true);
+ let dialog=null;
+ const detail=new Function('data','bookingL','bkCanChangeEvent','bkLastDate','bkIsAdminFree','bkDialog','esc','bkTime','bkBooker','bkCount',extract('bkDetail')+';return bkDetail;')(role,L,change,()=> '2099-02-01',admin,(title,body)=>{dialog={title,body}},esc,time,e=>e.booker,n=>n+'명');
+ detail(e);assert.equal(dialog.title,'Regular team');assert.ok(dialog.body.includes('Booker')&&dialog.body.includes('3명'));assert.ok(!dialog.body.includes('data-bk-edit')&&!dialog.body.includes('예약 취소'));
+});
