@@ -51,7 +51,7 @@ test('maintenance replacements require member agreement and administrator approv
 
 test('admin adjustments, project limit modal and semester placeholder',()=>{assert.ok(extract('maintenanceAdjustDialog').includes('maintenanceWarningAdjust'));assert.ok(extract('maintenanceAdjustDialog').includes('missedAdjustment'));assert.ok(extract('maintenanceAdjustDialog').includes('expected:'));assert.ok(extract('renderAdmin').includes('c.nextSemester)'));assert.ok(src.includes('if(input)input.placeholder=placeholder'));assert.ok(extract('renderConcert').indexOf('id="ctHide"')<extract('renderConcert').indexOf('id="ctOrder"'));});
 
-test('team requests are restricted to the corresponding regular team leader',()=>{const fn=new Function('data','canWrite',extract('ownRegularLeader')+';return ownRegularLeader');const team={leaderId:'a'};assert.equal(fn({me:{memberId:'a',admin:false}},()=>true)(team),true);for(const me of [{memberId:'b',admin:false},{memberId:'',admin:true},{memberId:'a',admin:true}])assert.equal(fn({me},()=>true)(team),false);assert.equal(fn({me:{memberId:'a',admin:false}},()=>false)(team),false);assert.ok(extract('regularCard').includes('fixed=now&&bkCanWrite()&&ownRegularLeader(t)'));assert.ok(extract('concertSubmitEditor').includes('!ownRegularLeader(t)||!concertAccepting()'));assert.ok(extract('renderConcert').includes('can=open&&ownRegularLeader(t)'));assert.ok(extract('bkPreference').includes('const editAllowed=ownRegularLeader(t)'));});
+test('team requests are restricted to the corresponding regular team leader',()=>{const fn=new Function('data','canWrite',extract('ownRegularLeader')+';return ownRegularLeader');const team={leaderId:'a'};assert.equal(fn({me:{memberId:'a',admin:false}},()=>true)(team),true);for(const me of [{memberId:'b',admin:false},{memberId:'',admin:true},{memberId:'a',admin:true}])assert.equal(fn({me},()=>true)(team),false);assert.equal(fn({me:{memberId:'a',admin:false}},()=>false)(team),false);assert.ok(extract('regularCard').includes('fixed=now&&bkCanWrite()&&ownRegularLeader(t)'));assert.ok(extract('concertSubmitEditor').includes('!canManageConcertApplication(t)'));assert.ok(extract('renderConcert').includes('can=canManageConcertApplication(t)'));assert.ok(extract('bkPreference').includes('const editAllowed=ownRegularLeader(t)'));});
 
 test('action dots follow role-specific outstanding tasks and pending replacement state',()=>{const f=new Function(extract('actionDotReasons')+';return actionDotReasons')();const me={memberId:'a'},flags={response:true,fixedPreference:true,concertSubmission:true,concertOrder:true,fixedAssignment:true,unpublish:true},v={active:true,deadline:'2099-01-05',people:[{id:'a',request:{id:'b'}}]};assert.deepEqual(Object.keys(f(flags,v,me,'2099-01-01')).sort(),['booking','concert','mine','regular']);assert.deepEqual(Object.keys(f(flags,v,{admin:true},'2099-01-01')).sort(),['admin','booking','concert']);assert.deepEqual(f({},v,{...me,readOnly:true},'2099-01-01'),{});assert.deepEqual(f({}, {...v,people:[{id:'a',done:true}]},me,'2099-01-01'),{});assert.ok(src.includes('p.request?\'disabled\':\'\''));assert.ok(src.includes("submit('maintenanceReject')"));});
 
@@ -312,3 +312,16 @@ test('season transfer labels specify source and destination semester explicitly'
 });
 
 test('season transition describes shared profiles and bookings',()=>{assert.ok(extract('seasonTransferDialog').includes('회원 프로필과 예약은 학기와 관계없이 유지됩니다.'));assert.ok(!extract('renderAdmin').includes('선택한 학기의 팀과 예약이 표시됩니다.'));});
+
+test('administrator can manage any concert application even after applications close',()=>{
+ const team={id:'t',leaderId:'a'};
+ const make=(me,event,open,writable=true)=>new Function('data','concertData','canWrite','ownRegularLeader','concertAccepting',extract('canManageConcertApplication')+';return canManageConcertApplication;')({me},()=>({event}),()=>writable,t=>t.leaderId===me.memberId,()=>open);
+ assert.equal(make({admin:true},{finalized:false},false)(team),true);
+ assert.equal(make({admin:false,memberId:'a'},{finalized:false},true)(team),true);
+ assert.equal(make({admin:false,memberId:'a'},{finalized:false},false)(team),false);
+ assert.equal(make({admin:false,memberId:'b'},{finalized:false},true)(team),false);
+ assert.equal(make({admin:true},{finalized:true},false)(team),false);
+ assert.equal(make({admin:true},null,false)(team),false);
+ assert.ok(extract('renderConcertSubmit').includes('!canManageConcertApplication('));
+ assert.ok(extract('seasonTransferDialog').includes('팀 삭제·이동 시 해당 팀의 예약, 고정 시간 및 공연 신청서도 삭제됩니다.'));
+});
