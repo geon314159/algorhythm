@@ -352,3 +352,13 @@ test('team building responses display regardless of season and reset is administ
 });
 
 test('season transfer explains carried reservations and cleaning duty reset',()=>{const dialog=extract('seasonTransferDialog');assert.ok(dialog.includes('팀 복사·이동 시 예약과 고정 합주 시간은 새 팀으로 연결됩니다.'));assert.ok(dialog.includes('청소 당번·완료·경고 기록은 초기화되며 새 학기의 인원으로 다시 배정됩니다.'));assert.ok(dialog.includes('예약은 중복 생성되지 않습니다.'));});
+
+test('fixed booking pause control is admin-only, independent from assignment save and invalidates calendar cache',()=>{
+ const admin=extract('bkAdmin');
+ assert.ok(admin.includes('!data?.me?.admin||bkAdminDialog?.open'));
+ assert.ok(admin.includes('data-bk-fixed-toggle')&&admin.includes("r.fixedEnabled===false"));
+ assert.ok(admin.includes("rpc('bookingFixedToggle'")&&admin.includes("rpc('bookingFixedSave'"));
+ assert.ok(admin.includes('bookingView=null;d.close();bkReload();bkWarm();'));
+ assert.ok(src.includes("'bookingFixedSave','bookingFixedToggle','bookingSettingsSave'"));
+ assert.ok(extract('bkPreference').includes('고정 예약 비활성화'));
+});
