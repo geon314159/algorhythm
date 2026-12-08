@@ -127,7 +127,7 @@ test('tonearm cartridge and stylus preserve separate outlines with cartridge pai
  for(const cls of ['tonearm-outline','tonearm-fill','stylus-outline','stylus-fill','cartridge-body'])assert.equal((a.match(new RegExp('class="'+cls+'"','g'))||[]).length,1);
  assert.ok(a.indexOf('class="tonearm-outline"')<a.indexOf('class="cartridge-body"'));
  assert.ok(a.indexOf('class="stylus-outline"')<a.indexOf('class="cartridge-body"'));
- assert.ok(a.includes('92.5 79 L91.3 80')&&a.includes('M90 76.5 L81.5 85 L86.5 90 L95 81.5Z'));
+ assert.ok(a.includes('92.5 79 L91.3 80.2')&&a.includes('M90 76.5 L81.5 85 L86.5 90 L95 81.5Z'));
  const points=cls=>a.match(new RegExp('class="'+cls+'"[^>]* d="([^"]+)"'))[1].match(/-?\d+(?:\.\d+)?/g).map(Number);
  const [x1,y1,x2,y2,x3,y3,x4,y4]=points('cartridge-body');
  const [sx,sy,ex,ey]=points('stylus-outline');
@@ -228,5 +228,23 @@ test('authorized non-members have only home and booking, and own-booking actions
  const write=new Function('data','bkAllowed','canWrite',extract('bkCanWrite')+';return bkCanWrite();')(role,()=>true,()=>false);assert.equal(write,true);
  const edit=new Function('data','bkCanWrite',extract('bkCanChangeEvent')+';return bkCanChangeEvent;')(role,()=>true);
  assert.equal(edit({type:'permitted',own:true}),true);assert.equal(edit({type:'permitted',own:false}),false);assert.equal(edit({type:'regular',own:true}),false);
- assert.ok(src.includes("if(data.me.permitted){$('content').localizedHTML="));assert.ok(src.includes("['regular','project','permitted'].map"));
+ assert.ok(!src.includes("if(data.me.permitted){$('content').localizedHTML="));assert.ok(src.includes("['regular','project','permitted'].map"));
+});
+
+test('authorized home shares the notice section and excludes only the fixed-booking guideline',()=>{
+ const home=extract('renderClub');
+ assert.ok(home.includes('noticeContentHtml(n)')&&home.includes('class="club-notice-section"')&&home.includes('clubSocialHtml()'));
+ const render=new Function('data','bookingL','bkRulesOpen','bkPolicyNotice',extract('bkRules')+';return bkRules();');
+ const ko=(a,b)=>a;
+ assert.ok(!render({me:{permitted:true}},ko,false,()=>'<p>policy</p>').includes('고정 예약 변경'));
+ assert.ok(render({me:{permitted:false}},ko,false,()=>'<p>policy</p>').includes('고정 예약 변경'));
+});
+test('tonearm bend has tangent continuity into the centered cartridge',()=>{
+ const boot=fs.readFileSync(path.join(root,'js/bootstrap.js'),'utf8');
+ const svg=boot.match(/<svg class="record-arm"[\s\S]*?<\/svg>/)[0];
+ const d=cls=>svg.match(new RegExp('class="'+cls+'" d="([^"]+)"'))[1];
+ assert.equal(d('tonearm-outline'),d('tonearm-fill'));
+ const [x0,y0,x1,y1,c1x,c1y,c2x,c2y,x2,y2,x3,y3]=d('tonearm-outline').match(/-?\d+(?:\.\d+)?/g).map(Number);
+ assert.ok(Math.abs((x1-x0)*(c1y-y1)-(y1-y0)*(c1x-x1))<1e-8);
+ assert.ok(Math.abs((x2-c2x)*(y3-y2)-(y2-c2y)*(x3-x2))<1e-8);
 });
