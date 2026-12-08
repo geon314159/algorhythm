@@ -175,17 +175,19 @@ test('login form uses shared spacing and a subordinate unboxed remember row',()=
  assert.ok(css.includes('.remember-login-title{font-size:var(--ds-text-small);font-weight:500'));
 });
 
-test('login backdrop dismisses only clicks starting and ending outside the dialog',()=>{
- const login=extract('openGuestLogin');
- const code=login.slice(login.indexOf(' const outside=e=>'),login.indexOf(" d.querySelector('form').onsubmit"));
- const handlers={};let closed=0;const d={open:true,getBoundingClientRect:()=>({left:10,right:100,top:20,bottom:120}),addEventListener:(n,fn)=>handlers[n]=fn,close:()=>closed++};
- const run=new Function('d','busy',code);run(d,false);
- const inside={target:d,clientX:30,clientY:40,button:0},outside={target:d,clientX:5,clientY:10,button:0};
+test('all modal backdrops dismiss only deliberate outside clicks and honor cancel guards',()=>{
+ const bind=new Function(extract('bindDialogBackdrop')+';return bindDialogBackdrop;')();
+ const handlers={};let closed=0,blocked=false;
+ const d={open:true,getBoundingClientRect:()=>({left:10,right:100,top:20,bottom:120}),addEventListener:(n,fn)=>handlers[n]=fn,dispatchEvent:()=>!blocked,close:()=>closed++};
+ bind(d);
+ const inside={target:d,clientX:30,clientY:40,button:0},outside={target:d,clientX:5,clientY:10,button:0,preventDefault(){},stopPropagation(){}};
  handlers.pointerdown(inside);handlers.click(outside);assert.equal(closed,0);
  handlers.pointerdown(outside);handlers.click(inside);assert.equal(closed,0);
  handlers.pointerdown(outside);handlers.pointercancel();handlers.click(outside);assert.equal(closed,0);
+ handlers.pointerdown(outside);handlers.click({...outside,clientX:150});assert.equal(closed,0);
  handlers.pointerdown(outside);handlers.click(outside);assert.equal(closed,1);
- run(d,true);handlers.pointerdown(outside);handlers.click(outside);assert.equal(closed,1);
+ blocked=true;handlers.pointerdown(outside);handlers.click(outside);assert.equal(closed,1);
+ assert.equal((src.match(/bindDialogBackdrop\(d\);d\.showModal\(\)/g)||[]).length,5);
 });
 
 test('footer contacts use shared role name email columns without double width deduction',()=>{
@@ -208,7 +210,7 @@ test('compact mobile header keeps auth on the brand row and hides season without
  assert.ok(css.includes('#app>.sidebar>.side-bottom{display:contents}'));
  assert.ok(css.includes('#app>.sidebar>.side-bottom>:is(#guestLogin,#logout){position:static;grid-column:2;grid-row:1;justify-self:end'));
  assert.ok(css.includes('#app>.sidebar>nav{grid-column:1/-1;grid-row:2'));
- assert.ok(css.includes('#app>.sidebar>.side-bottom>.userbox #adminNav{margin-inline-start:auto}'));
+ assert.ok(css.includes('#app>.sidebar>.side-bottom>.userbox{grid-column:2;grid-row:1'));assert.ok(css.includes('#app>.sidebar>.side-bottom>#logout{grid-column:3}'));
 });
 
 test('reference-informed layout keeps desktop sizing but removes fixed list height on mobile',()=>{
@@ -394,9 +396,9 @@ test('notice visual editor serializes supported document blocks and retains sour
 test('Notion-style notice shortcuts and scheduled expiry',()=>{
  const shortcut=new Function(extract('noticeBlockShortcut')+';return noticeBlockShortcut;')();
  assert.equal(shortcut('#'),'h3');assert.equal(shortcut('##'),'h4');assert.equal(shortcut('###'),'h5');assert.equal(shortcut('+'),'ul');assert.equal(shortcut('[]'),'todo');assert.equal(shortcut('ordinary'),'');
- const expired=new Function(extract('noticeExpired')+';return noticeExpired;')(),label=new Function(extract('noticeScheduleLabel')+';return noticeScheduleLabel;')();
- const n={expiresAt:'2026-12-08T22:30'};const at=Date.parse(n.expiresAt+'+09:00');assert.equal(expired(n,at-1),false);assert.equal(expired(n,at),true);assert.equal(expired({},at),false);assert.equal(label(n),'2026-12-08 22:30');
- const bind=extract('bindNoticeMarkdown');assert.ok(bind.includes("e.key==='ArrowDown'")&&bind.includes("e.key==='Escape'")&&bind.includes("e.inputType==='insertText'")&&bind.includes('dataset.noticeKeys'));assert.ok(extract('renderClub').includes('datetime-local')&&extract('renderClub').includes("expiresAt:$('clubExpiresAt').value"));
+ const expired=new Function(extract('noticeExpiryAt')+'\n'+extract('noticeExpired')+';return noticeExpired;')(),label=new Function(extract('noticeScheduleLabel')+';return noticeScheduleLabel;')();
+ const n={expiresAt:'2026-12-08'};const at=Date.parse('2026-12-09T00:00:00+09:00');assert.equal(expired(n,at-1),false);assert.equal(expired(n,at),true);assert.equal(expired({},at),false);assert.equal(label(n),'2026-12-08');assert.equal(label({expiresAt:'2026-12-08T22:30'}),'2026-12-08');assert.equal(expired({expiresAt:'2026-12-08T22:30'},at-1),false);assert.equal(expired({expiresAt:'2026-02-30'},at),false);
+ const bind=extract('bindNoticeMarkdown');assert.ok(bind.includes("e.key==='ArrowDown'")&&bind.includes("e.key==='Escape'")&&bind.includes("e.inputType==='insertText'")&&bind.includes('dataset.noticeKeys'));assert.ok(extract('renderClub').includes('type="date" id="clubExpiresAt"')&&extract('renderClub').includes("expiresAt:$('clubExpiresAt').value"));
 });
 
 test('compact calendar preview and complete day list preserve booking information',()=>{

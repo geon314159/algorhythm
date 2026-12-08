@@ -296,8 +296,17 @@ dialog.guest-login-dialog .site-dialog-actions>button[data-cancel]:hover{backgro
  body:not(.music-side) #app>.sidebar>nav{grid-column:1/-1;grid-row:2;min-width:0;width:100%}
  body:not(.music-side) #app>.sidebar>.side-bottom{display:contents}
  body:not(.music-side) #app>.sidebar>.side-bottom>:is(#guestLogin,#logout){position:static;grid-column:2;grid-row:1;justify-self:end;align-self:center;width:auto;min-width:0;min-height:var(--ds-small-control-height);height:auto;margin:0;padding:var(--ds-space-1) var(--ds-space-2);font-size:var(--ds-text-caption);white-space:nowrap}
- body:not(.music-side) #app>.sidebar>.side-bottom>.userbox{grid-column:1/-1;grid-row:3;margin:0;padding:var(--ds-space-1) 0 var(--ds-space-2);min-width:0;display:flex;align-items:center;gap:var(--ds-space-2);border-top:1px solid var(--line)}
- body:not(.music-side) #app>.sidebar>.side-bottom>.userbox #adminNav{margin-inline-start:auto}
+ body:not(.music-side) #app>.sidebar:not(.guest-sidebar){grid-template-columns:minmax(0,1fr) minmax(0,auto) auto;column-gap:6px}
+ body:not(.music-side) #app>.sidebar>.side-bottom>#logout{grid-column:3}
+ body:not(.music-side) #app>.sidebar>.side-bottom>.userbox{grid-column:2;grid-row:1;margin:0;padding:0;min-width:0;max-width:42vw;display:flex;align-items:center;gap:5px;border:0;justify-self:end}
+ body:not(.music-side) #app>.sidebar>.side-bottom>.userbox>div:nth-child(2){min-width:0;flex:0 1 auto}
+ body:not(.music-side) #app>.sidebar>.side-bottom>.userbox b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+ body:not(.music-side) #app>.sidebar>.side-bottom>.userbox small{display:none}
+ body:not(.music-side) #app>.sidebar>.side-bottom>.userbox :is(.avatar,.instrument-avatar){width:26px;height:26px}
+ body:not(.music-side) #app>.sidebar>.side-bottom>.userbox #adminNav{margin-inline-start:0;width:30px;height:30px;min-width:30px;min-height:30px;max-width:30px;max-height:30px;flex:0 0 30px}
+ body:not(.music-side) #app>.sidebar:not(.guest-sidebar)>.brand{gap:5px}
+ body:not(.music-side) #app>.sidebar:not(.guest-sidebar)>.brand>div{font-size:12px;overflow-wrap:normal}
+ body:not(.music-side) #app>.sidebar:not(.guest-sidebar)>.brand .logo-mark{width:32px;height:32px}
  body:not(.music-side) #app>.sidebar>.side-bottom>#musicSlot[hidden]{display:none}
 }
 
