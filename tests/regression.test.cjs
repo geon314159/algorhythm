@@ -362,3 +362,16 @@ test('fixed booking pause control is admin-only, independent from assignment sav
  assert.ok(src.includes("'bookingFixedSave','bookingFixedToggle','bookingSettingsSave'"));
  assert.ok(extract('bkPreference').includes('고정 예약 비활성화'));
 });
+
+test('notice markdown preserves typed line breaks and paragraph boundaries without duplicating legacy breaks',()=>{
+ const start=src.indexOf('function markdownInline('),end=src.indexOf('function bindNoticeMarkdown(',start);
+ const render=new Function('esc',src.slice(start,end)+';return renderNoticeMarkdown;')(s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'));
+ assert.equal(render('첫 줄\n둘째 줄'),'<p>첫 줄<br>둘째 줄</p>');
+ assert.equal(render('첫 줄\r\n\r\n둘째 줄'),'<p>첫 줄</p><p>둘째 줄</p>');
+ assert.equal(render('첫 줄<br>\n둘째 줄'),'<p>첫 줄<br>둘째 줄</p>');
+ assert.equal(render('> 첫 줄\n> 둘째 줄'),'<blockquote>첫 줄<br>둘째 줄</blockquote>');
+ assert.equal(render('# 제목\n**강조**\n다음 줄\n- 항목 1\n- 항목 2'),'<h3>제목</h3><p><strong>강조</strong><br>다음 줄</p><ul><li>항목 1</li><li>항목 2</li></ul>');
+ const fence=String.fromCharCode(96).repeat(3);
+ assert.equal(render(fence+'\na\nb\n'+fence),'<pre><code>a\nb</code></pre>');
+ assert.equal(render('<script>\n본문'),'<p>&lt;script&gt;<br>본문</p>');
+});
