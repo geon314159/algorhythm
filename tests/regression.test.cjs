@@ -384,9 +384,17 @@ test('notice visual editor serializes supported document blocks and retains sour
  const code=el('pre',text('a\nb')),fence=String.fromCharCode(96).repeat(3);assert.equal(serialize(el('div',code)),fence+'\na\nb\n'+fence);
  assert.equal(serialize(el('div',el('p',el('br')))),'');
  const bind=extract('bindNoticeMarkdown'),controls=extract('noticeEditorControls');
- assert.ok(controls.includes('contenteditable="true"')&&controls.includes('noticeSlashMenu')&&controls.includes('noticeSourceToggle'));
+ assert.ok(controls.includes('contenteditable="true"')&&controls.includes('noticeSlashMenu')&&!controls.includes('noticeBlockType'));
  assert.ok(bind.includes('renderNoticeMarkdown(source.value)')&&bind.includes('noticeEditorMarkdown(editor)'));
  assert.ok(bind.includes("getData('text/plain')")&&bind.includes('e.isComposing'));
  assert.ok(!extract('renderClub').includes('clubMarkdownPreview'));
  assert.ok(extract('renderClub').includes("body:$('clubBody').value"));
+});
+
+test('Notion-style notice shortcuts and scheduled expiry',()=>{
+ const shortcut=new Function(extract('noticeBlockShortcut')+';return noticeBlockShortcut;')();
+ assert.equal(shortcut('#'),'h3');assert.equal(shortcut('##'),'h4');assert.equal(shortcut('###'),'h5');assert.equal(shortcut('+'),'ul');assert.equal(shortcut('[]'),'todo');assert.equal(shortcut('ordinary'),'');
+ const expired=new Function(extract('noticeExpired')+';return noticeExpired;')(),label=new Function(extract('noticeScheduleLabel')+';return noticeScheduleLabel;')();
+ const n={expiresAt:'2026-12-08T22:30'};const at=Date.parse(n.expiresAt+'+09:00');assert.equal(expired(n,at-1),false);assert.equal(expired(n,at),true);assert.equal(expired({},at),false);assert.equal(label(n),'2026-12-08 22:30');
+ const bind=extract('bindNoticeMarkdown');assert.ok(bind.includes("e.key==='ArrowDown'")&&bind.includes("e.key==='Escape'")&&bind.includes("e.inputType==='insertText'")&&bind.includes('dataset.noticeKeys'));assert.ok(extract('renderClub').includes('datetime-local')&&extract('renderClub').includes("expiresAt:$('clubExpiresAt').value"));
 });
