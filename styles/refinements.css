@@ -522,3 +522,18 @@ html[data-theme=dark]{--bk-regular-dot:#83bddb;--bk-project-dot:#83c2a1;--bk-adm
 
 /* Authorized non-member reservations use a neutral semantic marker. */
 #app .bk-month-event.bk-permitted i,#app .bk-permitted-legend i{background:var(--muted)}
+
+/* Season change: compact field groups and inline checkbox, following the shared dialog metrics. */
+.bk-dialog.season-transfer-dialog .season-transfer-form{gap:var(--ds-dialog-gap)}
+.bk-dialog .season-transfer-form p{margin:0;font-size:var(--ds-text-small);line-height:var(--ds-leading-body)}
+.bk-dialog .season-transfer-intro{display:grid;gap:var(--ds-space-1)}
+.bk-dialog .season-transfer-intro strong{font-size:var(--ds-text-section);line-height:var(--ds-leading-tight)}
+.bk-dialog .season-transfer-group{display:grid;gap:var(--ds-space-2);min-width:0;margin:0;padding:var(--ds-inner-pad);border:1px solid var(--line);border-radius:var(--ds-radius-inner)}
+.bk-dialog .season-transfer-group legend{padding:0 var(--ds-space-1);font-size:var(--ds-text-body);font-weight:650;line-height:var(--ds-leading-tight)}
+.bk-dialog .season-transfer-count{display:flex;gap:var(--ds-space-4);flex-wrap:wrap;font-size:var(--ds-text-small);color:var(--muted);line-height:var(--ds-leading-body)}
+.bk-dialog .season-transfer-count b{color:var(--ink);font-weight:650;margin-inline-start:var(--ds-space-1)}
+.bk-dialog .season-transfer-group label.season-transfer-check{display:flex;flex-direction:row;align-items:center;gap:var(--ds-space-2);margin:0;padding:0;font-size:var(--ds-text-small);font-weight:400;line-height:var(--ds-leading-body);cursor:pointer;min-width:0}
+.bk-dialog .season-transfer-check[hidden]{display:none!important}
+.bk-dialog .season-transfer-check>input[type=checkbox]{width:16px;height:16px;min-width:16px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--brand)}
+.bk-dialog .season-transfer-check>span{min-width:0;overflow-wrap:anywhere}
+.bk-dialog .season-transfer-notes{display:grid;gap:var(--ds-space-1)}

@@ -284,7 +284,7 @@ test('authorized booking policy omits the unreserved-time row and retains quota'
  const member=policy({me:{permitted:false}},L,String,k=>'limit:'+k)();
  assert.ok(member.includes('자유 연습 (미예약 시간)'));
 });
-test('administrator previous-season correction and import preserve explicit direction',()=>{const handler=extract('seasonTransferDialog');assert.ok(handler.includes("direction:'previous'"));assert.ok(handler.includes('importOnly:true'));assert.ok(extract('renderAdmin').includes('seasonTransferDialog(c,c.nextSemester,c.semester,true)'));});
+test('administrator season changes preserve explicit direction without separate import buttons',()=>{const handler=extract('seasonTransferDialog'),admin=extract('renderAdmin');assert.ok(handler.includes("direction:'previous'"));assert.ok(!admin.includes('importNextSeason')&&!admin.includes('importPreviousSeason'));assert.ok(admin.includes('seasonTransferDialog(c,c.semester,c.previousSemester)'));});
 
 test('season transfer defaults to keep and protects unrelated records with version checks',()=>{
  const version=new Function(extract('seasonTeamVersion')+';return seasonTeamVersion;')();
@@ -293,4 +293,14 @@ test('season transfer defaults to keep and protects unrelated records with versi
  for(const action of ['keep','copy','move','delete'])assert.ok(dialog.includes('value="'+action+'"'));
  assert.ok(dialog.indexOf('value="keep"')<dialog.indexOf('value="copy"'));
  assert.ok(dialog.includes('clearTarget:f.elements.regularClear.checked'));
+});
+
+test('season transfer choices explain both seasons and hide irrelevant target deletion controls',()=>{
+ const dialog=extract('seasonTransferDialog');
+ for(const label of ['보관 (기존 학기에만 유지)','복사 (두 학기에 모두 유지)','이동 (대상 학기에만 유지)','삭제 (기존 팀 삭제, 이관 없음)'])assert.ok(dialog.includes(label));
+ assert.ok(dialog.includes('class="season-transfer-check"'));
+ assert.ok(dialog.includes("to===0?'hidden':''")&&dialog.includes("to===0?'disabled':''"));
+ const css=fs.readFileSync(path.join(root,'styles/refinements.css'),'utf8');
+ assert.match(css,/\.season-transfer-group label\.season-transfer-check\{display:flex;flex-direction:row;align-items:center/);
+ assert.match(css,/\.season-transfer-check\[hidden\]\{display:none!important\}/);
 });
