@@ -422,3 +422,5 @@ test('faculty account can view every ordinary tab but cannot enter guide or sett
  assert.equal(check.booking,true);assert.equal(check.write,false);
  assert.ok(extract('renderMine').includes('data.me.professor'));
 });
+
+test('faculty advisor has a role label and no read-only banner',()=>{const fn=extract('renderCore');assert.ok(fn.includes("data.me.professor?'FACULTY ADVISOR'"));assert.ok(fn.includes('data.me.readOnly&&!data.me.professor&&!data.me.permitted'));assert.ok(extract('renderMine').includes('Faculty Advisor'));});
