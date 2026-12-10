@@ -413,3 +413,12 @@ test('compact calendar preview and complete day list preserve booking informatio
 test('notice list Enter supports explicit item splitting and empty item exit',()=>{
  const bind=extract('bindNoticeMarkdown');assert.ok(bind.includes('const listEnter=')&&bind.includes('rest.extractContents()')&&bind.includes('li.after(next)')&&bind.includes('list.after(p)'));assert.ok(bind.includes("e.inputType==='insertParagraph'")&&bind.includes("e.key==='Enter'&&!e.shiftKey&&listEnter()"));
 });
+
+test('faculty account can view every ordinary tab but cannot enter guide or settings or book',()=>{
+ const data={me:{professor:true,admin:false,readOnly:true,memberId:''}};
+ const check=new Function('data',extract('bkAllowed')+'\n'+extract('siteRouteAllowed')+'\n'+extract('bkCanWrite')+'\nconst canWrite=()=>false;return {allowed:siteRouteAllowed,booking:bkAllowed(),write:bkCanWrite()};')(data);
+ for(const tab of ['club','booking','members','regular','projects','concert','mine'])assert.equal(check.allowed(tab),true,tab);
+ for(const tab of ['guide','admin'])assert.equal(check.allowed(tab),false,tab);
+ assert.equal(check.booking,true);assert.equal(check.write,false);
+ assert.ok(extract('renderMine').includes('data.me.professor'));
+});
